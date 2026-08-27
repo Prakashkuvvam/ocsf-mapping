@@ -1,0 +1,658 @@
+{
+  "attributes": {
+    "name": {
+      "type": "string_t",
+      "description": "The name of the product.",
+      "requirement": "recommended",
+      "caption": "Name",
+      "type_name": "String"
+    },
+    "version": {
+      "type": "string_t",
+      "description": "The version of the product, as defined by the event source. For example: <code>2013.1.3-beta</code>.",
+      "requirement": "recommended",
+      "caption": "Version",
+      "type_name": "String"
+    },
+    "path": {
+      "type": "string_t",
+      "description": "The installation path of the product.",
+      "requirement": "optional",
+      "caption": "Path",
+      "type_name": "String"
+    },
+    "uid": {
+      "type": "string_t",
+      "description": "The unique identifier of the product.",
+      "requirement": "recommended",
+      "caption": "Unique ID",
+      "type_name": "String"
+    },
+    "feature": {
+      "type": "object_t",
+      "description": "The feature that reported the event.",
+      "requirement": "optional",
+      "caption": "Feature",
+      "object_type": "feature",
+      "object_name": "Feature"
+    },
+    "lang": {
+      "type": "string_t",
+      "description": "The two letter lower case language codes, as defined by <a target='_blank' href='https://en.wikipedia.org/wiki/ISO_639-1'>ISO 639-1</a>. For example: <code>en</code> (English), <code>de</code> (German), or <code>fr</code> (French).",
+      "requirement": "optional",
+      "caption": "Language",
+      "type_name": "String"
+    },
+    "cpe_name": {
+      "type": "string_t",
+      "description": "The Common Platform Enumeration (CPE) name as described by (<a target='_blank' href='https://nvd.nist.gov/products/cpe'>NIST</a>) For example: <code>cpe:/a:apple:safari:16.2</code>.",
+      "requirement": "optional",
+      "caption": "The product CPE identifier",
+      "type_name": "String"
+    },
+    "data_classification": {
+      "type": "object_t",
+      "description": "The Data Classification object includes information about data classification levels and data category types.",
+      "group": "context",
+      "requirement": "recommended",
+      "profiles": [
+        "data_classification"
+      ],
+      "caption": "Data Classification",
+      "object_type": "data_classification",
+      "@deprecated": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0"
+      },
+      "object_name": "Data Classification"
+    },
+    "data_classifications": {
+      "type": "object_t",
+      "description": "A list of Data Classification objects, that include information about data classification levels and data category types, identified by a classifier.",
+      "group": "context",
+      "is_array": true,
+      "requirement": "recommended",
+      "profiles": [
+        "data_classification"
+      ],
+      "caption": "Data Classification",
+      "object_type": "data_classification",
+      "object_name": "Data Classification"
+    },
+    "url_string": {
+      "type": "url_t",
+      "description": "The URL pointing towards the product.",
+      "requirement": "optional",
+      "caption": "URL String",
+      "type_name": "URL String"
+    },
+    "vendor_name": {
+      "type": "string_t",
+      "description": "The name of the vendor of the product.",
+      "requirement": "recommended",
+      "caption": "Vendor Name",
+      "type_name": "String"
+    }
+  },
+  "name": "product",
+  "description": "The Product object describes characteristics of a software product.",
+  "extends": "_entity",
+  "objects": {
+    "group": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The group name.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String",
+          "observable": 32
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the group.",
+          "requirement": "optional",
+          "caption": "Group Type",
+          "type_name": "String"
+        },
+        "domain": {
+          "type": "string_t",
+          "description": "The domain where the group is defined. For example: the LDAP or Active Directory domain.",
+          "requirement": "optional",
+          "caption": "Domain",
+          "type_name": "String"
+        },
+        "desc": {
+          "type": "string_t",
+          "description": "The group description.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the group. For example, for Windows events this is the security identifier (SID) of the group. Another example, pool id or desktop id that the device belongs to.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String",
+          "observable": 33
+        },
+        "privileges": {
+          "type": "string_t",
+          "description": "The group privileges.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Privileges",
+          "type_name": "String"
+        },
+        "uid_alt": {
+          "type": "string_t",
+          "description": "The alternate unique identifier.",
+          "requirement": "optional",
+          "caption": "Alternate ID",
+          "type_name": "String"
+        }
+      },
+      "name": "group",
+      "description": "The Group object represents a collection or association of entities, such as users, policies, or devices. It serves as a logical grouping mechanism to organize and manage entities with similar characteristics or permissions within a system or organization, including but not limited to purposes of access control.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:AccessControlGroup.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:AccessControlGroup/"
+        }
+      ],
+      "caption": "Group"
+    },
+    "feature": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the feature.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The version of the feature.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the feature.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        }
+      },
+      "name": "feature",
+      "description": "The Feature object provides information about the software product feature that generated a specific event. It encompasses details related to the capabilities, components, user interface (UI) design, and performance upgrades associated with the feature.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Feature"
+    },
+    "classifier_details": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the classifier.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the classifier.",
+          "requirement": "required",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the classifier.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        }
+      },
+      "name": "classifier_details",
+      "description": "The Classifier Details object describes details about the classifier used for data classification.",
+      "extends": "object",
+      "caption": "Classifier Details"
+    },
+    "data_classification": {
+      "attributes": {
+        "size": {
+          "type": "long_t",
+          "description": "Size of the data classified.",
+          "requirement": "optional",
+          "caption": "Size",
+          "type_name": "Long"
+        },
+        "status": {
+          "type": "string_t",
+          "description": "The resultant status of the classification job normalized to the caption of the <code>status_id</code> value. In the case of 'Other', it is defined by the event source.",
+          "requirement": "recommended",
+          "caption": "Status",
+          "type_name": "String"
+        },
+        "total": {
+          "type": "integer_t",
+          "description": "The total count of discovered entities, by the classification job.",
+          "requirement": "optional",
+          "caption": "Total",
+          "type_name": "Integer"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the classification job.",
+          "requirement": "optional",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "category": {
+          "type": "string_t",
+          "description": "The name of the data classification category that data matched into, e.g. Financial, Personal, Governmental, etc.",
+          "requirement": "optional",
+          "caption": "Category",
+          "type_name": "String"
+        },
+        "category_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Any financially-related sensitive information or Cardholder Data (CHD). E.g., banking account numbers, credit card numbers, International Banking Account Numbers (IBAN), SWIFT codes, etc.",
+              "caption": "Financial"
+            },
+            "6": {
+              "description": "Any sensitive security-related data such as passwords, passkeys, IP addresses, API keys, credentials and similar secrets. E.g., AWS Access Secret Key, SaaS API Keys, user passwords, database credentials, etc.",
+              "caption": "Security"
+            },
+            "0": {
+              "description": "The type is not mapped. See the <code>data_type</code> attribute, which contains a data source specific value.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "Any Personally Identifiable Information (PII), Electronic Personal Health Information (ePHI), or similarly personal information. E.g., full name, home address, date of birth, etc.",
+              "caption": "Personal"
+            },
+            "2": {
+              "description": "Any sensitive government identification number related to a person or other classified material. E.g., Passport numbers, driver license numbers, business identification, taxation identifiers, etc.",
+              "caption": "Governmental"
+            },
+            "99": {
+              "description": "Any other type of data classification or a multi-variate classification made up of several other classification categories.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Any business-specific sensitive data such as intellectual property, trademarks, copyrights, human resource data, Board of Directors meeting minutes, and similar.",
+              "caption": "Business"
+            },
+            "5": {
+              "description": "Any mission-specific sensitive data for military, law enforcement, or other government agencies such as specifically classified data, weapon systems information, or other planning data.",
+              "caption": "Military and Law Enforcement"
+            }
+          },
+          "description": "The normalized identifier of the data classification category.",
+          "requirement": "recommended",
+          "caption": "Category ID",
+          "sibling": "category",
+          "type_name": "Integer"
+        },
+        "classifier_details": {
+          "type": "object_t",
+          "description": "Describes details about the classifier used for data classification.",
+          "requirement": "recommended",
+          "caption": "Classifier Details",
+          "object_type": "classifier_details",
+          "object_name": "Classifier Details"
+        },
+        "confidentiality": {
+          "type": "string_t",
+          "description": "The file content confidentiality, normalized to the confidentiality_id value. In the case of 'Other', it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Confidentiality",
+          "type_name": "String"
+        },
+        "confidentiality_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "caption": "Secret"
+            },
+            "6": {
+              "caption": "Restricted"
+            },
+            "0": {
+              "description": "The confidentiality is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "caption": "Not Confidential"
+            },
+            "2": {
+              "caption": "Confidential"
+            },
+            "99": {
+              "description": "The confidentiality is not mapped. See the <code>confidentiality</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "caption": "Top Secret"
+            },
+            "5": {
+              "caption": "Private"
+            }
+          },
+          "description": "The normalized identifier of the file content confidentiality indicator.",
+          "requirement": "recommended",
+          "caption": "Confidentiality ID",
+          "sibling": "confidentiality",
+          "type_name": "Integer"
+        },
+        "discovery_details": {
+          "type": "object_t",
+          "description": "Details about the data discovered by classification job.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Discovery Details",
+          "object_type": "discovery_details",
+          "object_name": "Discovery Details"
+        },
+        "policy": {
+          "type": "object_t",
+          "description": "Details about the data policy that governs data handling and security measures related to classification.",
+          "requirement": "optional",
+          "caption": "Policy",
+          "object_type": "policy",
+          "object_name": "Policy"
+        },
+        "src_url": {
+          "type": "url_t",
+          "description": "The source URL pointing towards the full classification job details.",
+          "requirement": "optional",
+          "caption": "Source URL",
+          "type_name": "URL String"
+        },
+        "status_details": {
+          "type": "string_t",
+          "description": "The contextual description of the <code>status, status_id</code> value.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Status Details",
+          "type_name": "String"
+        },
+        "status_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "The classification job failed for the evaluated resource.",
+              "caption": "Fail"
+            },
+            "0": {
+              "description": "The status is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "The classification job completed for the evaluated resource.",
+              "caption": "Complete"
+            },
+            "2": {
+              "description": "The classification job partially completed for the evaluated resource.",
+              "caption": "Partial"
+            },
+            "99": {
+              "description": "The classification job type id is not mapped.",
+              "caption": "Other"
+            }
+          },
+          "description": "The normalized status identifier of the classification job.",
+          "requirement": "recommended",
+          "caption": "Status ID",
+          "sibling": "status",
+          "type_name": "Integer"
+        }
+      },
+      "name": "data_classification",
+      "description": "The Data Classification object includes information about data classification levels and data category types.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "category_id",
+          "confidentiality_id"
+        ]
+      },
+      "caption": "Data Classification"
+    },
+    "discovery_details": {
+      "attributes": {
+        "count": {
+          "type": "integer_t",
+          "description": "The number of discovered entities of the specified type.",
+          "requirement": "recommended",
+          "caption": "Count",
+          "type_name": "Integer"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The specific type of information that was discovered. e.g.<code> name, phone_number, etc.</code>",
+          "requirement": "recommended",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "value": {
+          "type": "string_t",
+          "description": "Optionally, the specific value of discovered information.",
+          "requirement": "optional",
+          "caption": "Value",
+          "type_name": "String"
+        },
+        "occurrence_details": {
+          "type": "object_t",
+          "description": "Details about where in the target entity, specified information was discovered. Only the attributes, relevant to the target entity type should be populated.",
+          "requirement": "optional",
+          "caption": "Occurrence Details",
+          "object_type": "occurrence_details",
+          "@deprecated": {
+            "message": "Use <code>occurrences</code> instead.",
+            "since": "1.4.0"
+          },
+          "object_name": "Occurrence Details"
+        },
+        "occurrences": {
+          "type": "object_t",
+          "description": "Details about where in the target entity, specified information was discovered. Only the attributes, relevant to the target entity type should be populated.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Occurrences",
+          "object_type": "occurrence_details",
+          "object_name": "Occurrence Details"
+        }
+      },
+      "name": "discovery_details",
+      "description": "The Discovery Details object describes results of a discovery task/job.",
+      "extends": "object",
+      "caption": "Discovery Details"
+    },
+    "occurrence_details": {
+      "attributes": {
+        "end_line": {
+          "type": "integer_t",
+          "description": "The line number of the last line of the file, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "End Line",
+          "type_name": "Integer"
+        },
+        "cell_name": {
+          "type": "string_t",
+          "description": "The cell name/reference in a spreadsheet. e.g <code>A2</code>",
+          "requirement": "optional",
+          "caption": "Cell Name",
+          "type_name": "String"
+        },
+        "column_name": {
+          "type": "string_t",
+          "description": "The column name in a spreadsheet, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "Column Name",
+          "type_name": "String"
+        },
+        "column_number": {
+          "type": "integer_t",
+          "description": "The column number in a spreadsheet or a plain text document, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "Column Number",
+          "type_name": "Integer"
+        },
+        "json_path": {
+          "type": "string_t",
+          "description": "The JSON path of the attribute in a json record, where the information was discovered",
+          "requirement": "optional",
+          "caption": "JSON Path",
+          "type_name": "String"
+        },
+        "page_number": {
+          "type": "integer_t",
+          "description": "The page number in a document, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "Page Number",
+          "type_name": "Integer"
+        },
+        "record_index_in_array": {
+          "type": "integer_t",
+          "description": "The index of the record in the array of records, where the information was discovered. e.g. the index of a record in an array of JSON records in a file.",
+          "requirement": "optional",
+          "caption": "Record Index in Array",
+          "type_name": "Integer"
+        },
+        "row_number": {
+          "type": "integer_t",
+          "description": "The row number in a spreadsheet, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "Row Number",
+          "type_name": "Integer"
+        },
+        "start_line": {
+          "type": "integer_t",
+          "description": "The line number of the first line of the file, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "Start Line",
+          "type_name": "Integer"
+        }
+      },
+      "name": "occurrence_details",
+      "description": "Details about where in the target entity, specified information was discovered. Only the attributes, relevant to the target entity type should be populated.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "cell_name",
+          "column_name",
+          "column_number",
+          "end_line",
+          "json_path",
+          "page_number",
+          "record_index_in_array",
+          "row_number",
+          "start_line"
+        ]
+      },
+      "caption": "Occurrence Details"
+    },
+    "policy": {
+      "attributes": {
+        "data": {
+          "type": "json_t",
+          "description": "Additional data about the policy such as the underlying JSON policy itself or other details.",
+          "requirement": "optional",
+          "caption": "Data",
+          "type_name": "JSON"
+        },
+        "name": {
+          "type": "string_t",
+          "description": "The policy name. For example: <code>AdministratorAccess Policy</code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The policy type. For example: <code>Identity Policy, Resource Policy, Service Control Policy, etc.</code>.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The policy version number.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "group": {
+          "type": "object_t",
+          "description": "The policy group.",
+          "requirement": "optional",
+          "caption": "Group",
+          "object_type": "group",
+          "object_name": "Group"
+        },
+        "desc": {
+          "type": "string_t",
+          "description": "The description of the policy.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "A unique identifier of the policy instance.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "is_applied": {
+          "type": "boolean_t",
+          "description": "A determination if the content of a policy was applied to a target or request, or not.",
+          "requirement": "recommended",
+          "caption": "Applied",
+          "type_name": "Boolean"
+        }
+      },
+      "name": "policy",
+      "description": "The Policy object describes the policies that are applicable. <p>Policy attributes provide traceability to the operational state of the security product at the time that the event was captured, facilitating forensics, troubleshooting, and policy tuning/adjustments.</p>",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "type",
+          "uid"
+        ]
+      },
+      "caption": "Policy"
+    }
+  },
+  "constraints": {
+    "at_least_one": [
+      "name",
+      "uid"
+    ]
+  },
+  "profiles": [
+    "data_classification"
+  ],
+  "caption": "Product"
+}

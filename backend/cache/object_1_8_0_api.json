@@ -1,0 +1,880 @@
+{
+  "attributes": {
+    "version": {
+      "type": "string_t",
+      "description": "The version of the API service.",
+      "requirement": "optional",
+      "caption": "Version",
+      "type_name": "String"
+    },
+    "request": {
+      "type": "object_t",
+      "description": "Details pertaining to the API request.",
+      "requirement": "recommended",
+      "caption": "API Request Details",
+      "object_type": "request",
+      "object_name": "Request Elements"
+    },
+    "service": {
+      "type": "object_t",
+      "description": "The information pertaining to the API service.",
+      "requirement": "optional",
+      "caption": "Service",
+      "object_type": "service",
+      "object_name": "Service"
+    },
+    "group": {
+      "type": "object_t",
+      "description": "The information pertaining to the API group.",
+      "requirement": "optional",
+      "caption": "Group",
+      "object_type": "group",
+      "object_name": "Group"
+    },
+    "response": {
+      "type": "object_t",
+      "description": "Details pertaining to the API response.",
+      "requirement": "recommended",
+      "caption": "API Response Details",
+      "object_type": "response",
+      "object_name": "Response Elements"
+    },
+    "operation": {
+      "type": "string_t",
+      "description": "Verb/Operation associated with the request",
+      "requirement": "required",
+      "caption": "Operation",
+      "type_name": "String"
+    },
+    "token": {
+      "type": "object_t",
+      "description": "The API or client token used to authenticate or authorize the API request. This attribute contains the base <code>token</code> object that represents: (1) IdP-issued client tokens (type_id: 6) such as Okta API tokens or Microsoft Entra ID Application Registration client secrets, or (2) generic API tokens/keys (type_id: 7) used for SaaS application authentication. Use this attribute when the API request was authenticated using a token that should be tracked as part of the API activity event. Note: Protocol-specific authentication tokens (Kerberos, OIDC, SAML) should be represented using <code>authentication_token</code> in authentication events, not in API activity events.",
+      "requirement": "optional",
+      "caption": "Token",
+      "object_type": "token",
+      "object_name": "Token"
+    }
+  },
+  "name": "api",
+  "description": "The API, or Application Programming Interface, object represents  information pertaining to an API request and response.",
+  "extends": "object",
+  "objects": {
+    "request": {
+      "attributes": {
+        "data": {
+          "type": "json_t",
+          "description": "The additional data that is associated with the api request.",
+          "requirement": "optional",
+          "caption": "Data",
+          "type_name": "JSON"
+        },
+        "flags": {
+          "type": "string_t",
+          "description": "The communication flags that are associated with the api request.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Flags",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique request identifier.",
+          "requirement": "required",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "containers": {
+          "type": "object_t",
+          "description": "When working with containerized applications, the set of containers which write to the standard the output of a particular logging driver. For example, this may be the set of containers involved in handling api requests and responses for a containerized application.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Containers",
+          "object_type": "container",
+          "object_name": "Container"
+        }
+      },
+      "name": "request",
+      "description": "The Request Elements object describes characteristics of an API request.",
+      "extends": "object",
+      "caption": "Request Elements"
+    },
+    "service": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the service.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The version of the service.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the service.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "labels": {
+          "type": "string_t",
+          "description": "The list of labels associated with the service.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Labels",
+          "type_name": "String"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the service.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        }
+      },
+      "name": "service",
+      "description": "The Service object describes characteristics of a service, <code> e.g. AWS EC2. </code>",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:ServiceApplication.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:ServiceApplication/"
+        }
+      ],
+      "caption": "Service"
+    },
+    "group": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The group name.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String",
+          "observable": 32
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the group.",
+          "requirement": "optional",
+          "caption": "Group Type",
+          "type_name": "String"
+        },
+        "domain": {
+          "type": "string_t",
+          "description": "The domain where the group is defined. For example: the LDAP or Active Directory domain.",
+          "requirement": "optional",
+          "caption": "Domain",
+          "type_name": "String"
+        },
+        "desc": {
+          "type": "string_t",
+          "description": "The group description.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the group. For example, for Windows events this is the security identifier (SID) of the group. Another example, pool id or desktop id that the device belongs to.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String",
+          "observable": 33
+        },
+        "privileges": {
+          "type": "string_t",
+          "description": "The group privileges.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Privileges",
+          "type_name": "String"
+        },
+        "uid_alt": {
+          "type": "string_t",
+          "description": "The alternate unique identifier.",
+          "requirement": "optional",
+          "caption": "Alternate ID",
+          "type_name": "String"
+        }
+      },
+      "name": "group",
+      "description": "The Group object represents a collection or association of entities, such as users, policies, or devices. It serves as a logical grouping mechanism to organize and manage entities with similar characteristics or permissions within a system or organization, including but not limited to purposes of access control.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:AccessControlGroup.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:AccessControlGroup/"
+        }
+      ],
+      "caption": "Group"
+    },
+    "response": {
+      "attributes": {
+        "error": {
+          "type": "string_t",
+          "description": "Error Code",
+          "requirement": "recommended",
+          "caption": "Error Code",
+          "type_name": "String"
+        },
+        "code": {
+          "type": "integer_t",
+          "description": "The numeric response sent to a request.",
+          "requirement": "recommended",
+          "caption": "Response Code",
+          "type_name": "Integer"
+        },
+        "data": {
+          "type": "json_t",
+          "description": "The additional data that is associated with the api response.",
+          "requirement": "optional",
+          "caption": "Data",
+          "type_name": "JSON"
+        },
+        "flags": {
+          "type": "string_t",
+          "description": "The communication flags that are associated with the api response.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Flags",
+          "type_name": "String"
+        },
+        "message": {
+          "type": "string_t",
+          "description": "The description of the event/finding, as defined by the source.",
+          "requirement": "recommended",
+          "caption": "Message",
+          "type_name": "String"
+        },
+        "containers": {
+          "type": "object_t",
+          "description": "When working with containerized applications, the set of containers which write to the standard the output of a particular logging driver. For example, this may be the set of containers involved in handling api requests and responses for a containerized application.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Containers",
+          "object_type": "container",
+          "object_name": "Container"
+        },
+        "error_message": {
+          "type": "string_t",
+          "description": "Error Message",
+          "requirement": "recommended",
+          "caption": "Error Message",
+          "type_name": "String"
+        }
+      },
+      "name": "response",
+      "description": "The Response Elements object describes characteristics of an API response.",
+      "extends": "object",
+      "caption": "Response Elements"
+    },
+    "image": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The image name. For example: <code>elixir</code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "tag": {
+          "type": "string_t",
+          "description": "The image tag. For example: <code>1.11-alpine</code>.",
+          "requirement": "optional",
+          "caption": "Image Tag",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Use the <code>labels or tags</code> attribute instead.",
+            "since": "1.4.0"
+          }
+        },
+        "path": {
+          "type": "file_path_t",
+          "description": "The full path to the image file.",
+          "requirement": "optional",
+          "caption": "Path",
+          "type_name": "File Path"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique image ID. For example: <code>77af4d6b9913</code>.",
+          "requirement": "required",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "labels": {
+          "type": "string_t",
+          "description": "The list of labels associated to the image.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Labels",
+          "type_name": "String"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the image.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        }
+      },
+      "name": "image",
+      "description": "The Image object provides a description of a specific Virtual Machine (VM) or Container image.",
+      "extends": "_entity",
+      "constraints": {},
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:ContainerImage",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:ContainerImage/"
+        }
+      ],
+      "caption": "Image"
+    },
+    "token": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The human-friendly name of a token or key, if available, such as the <code>name</code> from the Okta API Token API.",
+          "requirement": "optional",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the token, normalized to the caption of the <code>type_id</code> value. This indicates whether the token is a Client Token, API Token, or one of the protocol-specific token types.",
+          "requirement": "recommended",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique ID of a token or key, if available, such as the <code>Secret ID</code> of Entra ID Application Registration Client Secrets.",
+          "requirement": "optional",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Identity (ID) Token for OIDC.",
+              "caption": "Identity Token"
+            },
+            "6": {
+              "description": "Client Token issued by an Identity Provider (IdP) for application authentication. Use this value for IdP-issued tokens used for service-to-service authentication. Examples: Microsoft Entra ID Application Registration client secrets, Okta API tokens, Auth0 Machine-to-Machine tokens. Key characteristic: These tokens are issued by Identity Providers, not by individual services.",
+              "caption": "Client Token"
+            },
+            "0": {
+              "description": "The token type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "Ticket Granting Ticket (TGT) for Kerberos.",
+              "caption": "Ticket Granting Ticket"
+            },
+            "2": {
+              "description": "Service Ticket (ST) for Kerberos.",
+              "caption": "Service Ticket"
+            },
+            "99": {
+              "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Refresh Token for OIDC.",
+              "caption": "Refresh Token"
+            },
+            "5": {
+              "description": "Authentication Assertion for SAML.",
+              "caption": "SAML Assertion"
+            },
+            "7": {
+              "description": "A generic API token or API key used for authenticating API requests. Use this value for service-specific API authentication tokens that are NOT issued by Identity Providers. Examples: REST API keys, GraphQL API keys, Stripe API keys, Twilio API keys, AWS API keys. Key characteristic: These tokens are issued by individual services/platforms, not by Identity Providers.",
+              "caption": "API Token"
+            }
+          },
+          "description": "The normalized token type identifier. Valid values: 0 (Unknown), 1 (Ticket Granting Ticket - Kerberos), 2 (Service Ticket - Kerberos), 3 (Identity Token - OIDC), 4 (Refresh Token - OIDC), 5 (SAML Assertion), 6 (Client Token - IdP-issued), 7 (API Token - generic API keys), 99 (Other).",
+          "requirement": "recommended",
+          "caption": "Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "created_time": {
+          "type": "timestamp_t",
+          "description": "The time that the token was created.",
+          "requirement": "recommended",
+          "caption": "Created Time",
+          "type_name": "Timestamp"
+        },
+        "expiration_time": {
+          "type": "timestamp_t",
+          "description": "The expiration time of the token.",
+          "requirement": "optional",
+          "caption": "Expiration Time",
+          "type_name": "Timestamp"
+        },
+        "is_renewable": {
+          "type": "boolean_t",
+          "description": "Indicates whether the token is renewable.",
+          "requirement": "optional",
+          "caption": "Renewable",
+          "type_name": "Boolean"
+        },
+        "modified_time": {
+          "type": "timestamp_t",
+          "description": "The last time the token was updated.",
+          "requirement": "optional",
+          "caption": "Modified Time",
+          "type_name": "Timestamp"
+        },
+        "tenant_uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the tenant or organization that owns the token or key, or the tenant context in which the token is authorized for use. This is particularly relevant in multi-tenant Identity Provider scenarios where tokens are scoped to specific tenants.",
+          "requirement": "optional",
+          "caption": "Tenant UID",
+          "type_name": "String"
+        },
+        "zone": {
+          "type": "string_t",
+          "description": "The network zone or geographic region that the token or key is authorized to be used from. This may represent network-based access restrictions, geographic limitations, or other zone-based authorization policies. Examples include Okta's network zone restrictions or cloud provider region restrictions.",
+          "requirement": "optional",
+          "caption": "Network Zone",
+          "type_name": "String"
+        },
+        "created_time_dt": {
+          "type": "datetime_t",
+          "description": "The time that the token was created.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Created Time",
+          "type_name": "Datetime"
+        },
+        "expiration_time_dt": {
+          "type": "datetime_t",
+          "description": "The expiration time of the token.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Expiration Time",
+          "type_name": "Datetime"
+        },
+        "modified_time_dt": {
+          "type": "datetime_t",
+          "description": "The last time the token was updated.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Modified Time",
+          "type_name": "Datetime"
+        }
+      },
+      "name": "token",
+      "description": "The Token object is the base object for representing tokens, API keys, and authentication credentials used across different contexts. This object provides common attributes for all token types, including protocol-specific authentication tokens (Kerberos, OIDC, SAML) and API/client tokens used for service authentication. When to use this object: Use the base <code>token</code> object directly in API activity events to represent API tokens, client tokens, or API keys used to authenticate API requests. Examples include: Okta API tokens, Microsoft Entra ID Application Registration client secrets, Stripe API keys, AWS API keys. When NOT to use this object: Do NOT use the base <code>token</code> object for protocol-specific authentication tokens in authentication events - use <code>authentication_token</code> instead (which extends this object). Do NOT use <code>token</code> for tracking credential lifecycle and usage patterns - use <code>programmatic_credential</code> instead.",
+      "extends": "object",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Token"
+    },
+    "fingerprint": {
+      "attributes": {
+        "value": {
+          "type": "file_hash_t",
+          "description": "The fingerprint value.<p><b>Note:</b> This uses type <code>file_hash_t</code> (&quot;Hash&quot;), which has been generalized for all fingerprints but retains the same name and caption for backwards compatibility.</p>",
+          "requirement": "required",
+          "caption": "Value",
+          "type_name": "Hash"
+        },
+        "algorithm": {
+          "type": "string_t",
+          "description": "The algorithm or scheme used to create the fingerprint, normalized to the caption of <code>algorithm_id</code>. In the case of <code>Other</code>, it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Algorithm",
+          "type_name": "String"
+        },
+        "algorithm_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-256"
+            },
+            "6": {
+              "description": "The TLSH fuzzy hashing algorithm.",
+              "caption": "TLSH"
+            },
+            "0": {
+              "description": "The algorithm is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "RFC 1321",
+                  "url": "https://www.rfc-editor.org/rfc/rfc1321"
+                }
+              ],
+              "caption": "MD5"
+            },
+            "2": {
+              "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-1"
+            },
+            "99": {
+              "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512"
+            },
+            "5": {
+              "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+              "caption": "CTPH"
+            },
+            "7": {
+              "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+              "caption": "quickXorHash"
+            },
+            "8": {
+              "description": "Secure Hash Algorithm 2 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-224"
+            },
+            "9": {
+              "description": "Secure Hash Algorithm 2 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-384"
+            },
+            "10": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/224"
+            },
+            "11": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/256"
+            },
+            "12": {
+              "description": "Secure Hash Algorithm 3 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-224"
+            },
+            "14": {
+              "description": "Secure Hash Algorithm 3 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-384"
+            },
+            "15": {
+              "description": "Secure Hash Algorithm 3 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-512"
+            },
+            "16": {
+              "description": "xxHash H3 producing a 64-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 64-bit"
+            },
+            "17": {
+              "description": "xxHash H3 producing a 128-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 128-bit"
+            },
+            "18": {
+              "description": "Import hash (imphash) based on the import table of a Portable Executable (PE) file producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "Tracking Malware with Import Hashing",
+                  "url": "https://cloud.google.com/blog/topics/threat-intelligence/tracking-malware-import-hashing/"
+                }
+              ],
+              "caption": "Imphash"
+            },
+            "20": {
+              "description": "HASSH is a network fingerprinting standard which can be used to identify specific SSH client and server implementations.",
+              "caption": "HASSH"
+            },
+            "13": {
+              "description": "Secure Hash Algorithm 3 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-256"
+            },
+            "19": {
+              "description": "Network Protocol Fingerprint (NPF) used to identify network protocols and applications.",
+              "references": [
+                {
+                  "description": "Mercury Network Protocol Fingerprint Documentation",
+                  "url": "https://github.com/cisco/mercury/blob/main/doc/npf.md"
+                }
+              ],
+              "caption": "NPF"
+            }
+          },
+          "description": "The identifier of the normalized algorithm or scheme, which was used to create the fingerprint.",
+          "requirement": "required",
+          "caption": "Algorithm ID",
+          "sibling": "algorithm",
+          "type_name": "Integer"
+        }
+      },
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key, file content, or application implementation. It contains the algorithm or scheme and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:DigitalFingerprint.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:DigitalFingerprint/"
+        }
+      ],
+      "caption": "Fingerprint",
+      "observable": 30
+    },
+    "container": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The container name.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "runtime": {
+          "type": "string_t",
+          "description": "The backend running the container, such as containerd or cri-o.",
+          "requirement": "optional",
+          "caption": "Runtime",
+          "type_name": "String"
+        },
+        "size": {
+          "type": "long_t",
+          "description": "The size of the container image.",
+          "requirement": "recommended",
+          "caption": "Size",
+          "type_name": "Long"
+        },
+        "tag": {
+          "type": "string_t",
+          "description": "The tag used by the container. It can indicate version, format, OS.",
+          "requirement": "optional",
+          "caption": "Image Tag",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Use the <code>labels or tags</code> attribute instead.",
+            "since": "1.4.0"
+          }
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The full container unique identifier for this instantiation of the container. For example: <code>ac2ea168264a08f9aaca0dfc82ff3551418dfd22d02b713142a6843caa2f61bf</code>.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "image": {
+          "type": "object_t",
+          "description": "The container image used as a template to run the container.",
+          "requirement": "recommended",
+          "caption": "Image",
+          "object_type": "image",
+          "object_name": "Image"
+        },
+        "hash": {
+          "type": "object_t",
+          "description": "Commit hash of image created for docker or the SHA256 hash of the container. For example: <code>13550340a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de</code>.",
+          "requirement": "recommended",
+          "caption": "Hash",
+          "object_type": "fingerprint",
+          "object_name": "Fingerprint"
+        },
+        "labels": {
+          "type": "string_t",
+          "description": "The list of labels associated to the container.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Labels",
+          "type_name": "String"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the container.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        },
+        "network_driver": {
+          "type": "string_t",
+          "description": "The network driver used by the container. For example, bridge, overlay, host, none, etc.",
+          "requirement": "optional",
+          "caption": "Network Driver",
+          "type_name": "String"
+        },
+        "orchestrator": {
+          "type": "string_t",
+          "description": "The orchestrator managing the container, such as ECS, EKS, K8s, or OpenShift.",
+          "requirement": "optional",
+          "caption": "Orchestrator",
+          "type_name": "String"
+        },
+        "pod_uuid": {
+          "type": "uuid_t",
+          "description": "The unique identifier of the pod (or equivalent) that the container is executing on.",
+          "requirement": "optional",
+          "caption": "Pod UUID",
+          "type_name": "UUID"
+        }
+      },
+      "name": "container",
+      "description": "The Container object describes an instance of a specific container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "uid",
+          "name"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:ContainerProcess.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:ContainerProcess/"
+        }
+      ],
+      "caption": "Container",
+      "observable": 27
+    },
+    "key_value_object": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the key.",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "value": {
+          "type": "string_t",
+          "description": "The value associated to the key.",
+          "requirement": "recommended",
+          "caption": "Value",
+          "type_name": "String"
+        },
+        "values": {
+          "type": "string_t",
+          "description": "Optional, the values associated to the key. You can populate this attribute, when you have multiple values for the same key.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Values",
+          "type_name": "String"
+        }
+      },
+      "name": "key_value_object",
+      "description": "A generic object allowing to define a <code>{key:value}</code> pair.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "value",
+          "values"
+        ]
+      },
+      "caption": "Key:Value object"
+    }
+  },
+  "caption": "API"
+}

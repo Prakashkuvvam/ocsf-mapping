@@ -1,0 +1,532 @@
+{
+  "attributes": [
+    {
+      "version": {
+        "type": "string_t",
+        "description": "The TLS protocol version.",
+        "requirement": "required",
+        "caption": "Version",
+        "type_name": "String",
+        "_source": "tls"
+      }
+    },
+    {
+      "alert": {
+        "type": "integer_t",
+        "description": "The integer value of TLS alert if present. The alerts are defined in the TLS specification in <a target='_blank' href='https://datatracker.ietf.org/doc/html/rfc2246'>RFC-2246</a>.",
+        "requirement": "optional",
+        "caption": "Client TLS Alert",
+        "type_name": "Integer",
+        "_source": "tls"
+      }
+    },
+    {
+      "key_length": {
+        "type": "integer_t",
+        "description": "The length of the encryption key.",
+        "requirement": "optional",
+        "caption": "Key Length",
+        "type_name": "Integer",
+        "_source": "tls"
+      }
+    },
+    {
+      "certificate": {
+        "type": "object_t",
+        "description": "The certificate object containing information about the digital certificate.",
+        "requirement": "recommended",
+        "caption": "Certificate",
+        "object_name": "Digital Certificate",
+        "object_type": "certificate",
+        "_source": "tls"
+      }
+    },
+    {
+      "cipher": {
+        "type": "string_t",
+        "description": "The negotiated cipher suite.",
+        "requirement": "recommended",
+        "caption": "Cipher Suite",
+        "type_name": "String",
+        "_source": "tls"
+      }
+    },
+    {
+      "sni": {
+        "type": "string_t",
+        "description": " The Server Name Indication (SNI) extension sent by the client.",
+        "requirement": "recommended",
+        "caption": "Server Name Indication",
+        "type_name": "String",
+        "_source": "tls"
+      }
+    },
+    {
+      "certificate_chain": {
+        "type": "string_t",
+        "description": "The Chain of Certificate Serial Numbers field provides a chain of Certificate Issuer Serial Numbers leading to the Root Certificate Issuer.",
+        "is_array": true,
+        "requirement": "recommended",
+        "caption": "Certificate Chain",
+        "type_name": "String",
+        "_source": "tls"
+      }
+    },
+    {
+      "client_ciphers": {
+        "type": "string_t",
+        "description": "The client cipher suites that were exchanged during the TLS handshake negotiation.",
+        "is_array": true,
+        "requirement": "recommended",
+        "caption": "Client Cipher Suites",
+        "type_name": "String",
+        "_source": "tls"
+      }
+    },
+    {
+      "extension_list": {
+        "type": "object_t",
+        "description": "The list of TLS extensions.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Extension List",
+        "object_name": "TLS Extension",
+        "object_type": "tls_extension",
+        "@deprecated": {
+          "message": "Use the <code> tls_extension_list </code> attribute instead.",
+          "since": "1.1.0"
+        },
+        "_source": "tls"
+      }
+    },
+    {
+      "handshake_dur": {
+        "type": "integer_t",
+        "description": "The amount of total time for the TLS handshake to complete after the TCP connection is established, including client-side delays, in milliseconds.",
+        "requirement": "optional",
+        "caption": "Handshake Duration",
+        "type_name": "Integer",
+        "_source": "tls"
+      }
+    },
+    {
+      "ja3_hash": {
+        "type": "object_t",
+        "description": "The MD5 hash of a JA3 string.",
+        "requirement": "recommended",
+        "caption": "JA3 Hash",
+        "object_name": "Fingerprint",
+        "object_type": "fingerprint",
+        "_source": "tls"
+      }
+    },
+    {
+      "ja3s_hash": {
+        "type": "object_t",
+        "description": "The MD5 hash of a JA3S string.",
+        "requirement": "recommended",
+        "caption": "JA3S Hash",
+        "object_name": "Fingerprint",
+        "object_type": "fingerprint",
+        "_source": "tls"
+      }
+    },
+    {
+      "sans": {
+        "type": "object_t",
+        "description": "The list of subject alternative names that are secured by a specific certificate.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Subject Alternative Names",
+        "object_name": "Subject Alternative Name",
+        "object_type": "san",
+        "_source": "tls"
+      }
+    },
+    {
+      "server_ciphers": {
+        "type": "string_t",
+        "description": "The server cipher suites that were exchanged during the TLS handshake negotiation.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Server Cipher Suites",
+        "type_name": "String",
+        "_source": "tls"
+      }
+    },
+    {
+      "tls_extension_list": {
+        "type": "object_t",
+        "description": "The list of TLS extensions.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "TLS Extension List",
+        "object_name": "TLS Extension",
+        "object_type": "tls_extension",
+        "_source": "tls"
+      }
+    }
+  ],
+  "name": "tls",
+  "description": "The Transport Layer Security (TLS) object describes the negotiated TLS protocol used for secure communications over an establish network connection.",
+  "extends": "object",
+  "objects": {
+    "certificate": {
+      "attributes": [
+        {
+          "version": {
+            "type": "string_t",
+            "description": "The certificate version.",
+            "requirement": "recommended",
+            "caption": "Version",
+            "type_name": "String",
+            "_source": "certificate"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the certificate.",
+            "requirement": "optional",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "certificate"
+          }
+        },
+        {
+          "subject": {
+            "type": "string_t",
+            "description": "The certificate subject distinguished name.",
+            "requirement": "recommended",
+            "caption": "Subject Distinguished Name",
+            "type_name": "String",
+            "_source": "certificate"
+          }
+        },
+        {
+          "issuer": {
+            "type": "string_t",
+            "description": "The certificate issuer distinguished name.",
+            "requirement": "required",
+            "caption": "Issuer Distinguished Name",
+            "type_name": "String",
+            "_source": "certificate"
+          }
+        },
+        {
+          "fingerprints": {
+            "type": "object_t",
+            "description": "The fingerprint list of the certificate.",
+            "is_array": true,
+            "requirement": "required",
+            "caption": "Fingerprints",
+            "object_name": "Fingerprint",
+            "object_type": "fingerprint",
+            "_source": "certificate"
+          }
+        },
+        {
+          "created_time": {
+            "type": "timestamp_t",
+            "description": "The time when the certificate was created.",
+            "requirement": "recommended",
+            "caption": "Created Time",
+            "type_name": "Timestamp",
+            "_source": "certificate"
+          }
+        },
+        {
+          "expiration_time": {
+            "type": "timestamp_t",
+            "description": "The expiration time of the certificate.",
+            "requirement": "recommended",
+            "caption": "Expiration Time",
+            "type_name": "Timestamp",
+            "_source": "certificate"
+          }
+        },
+        {
+          "serial_number": {
+            "type": "string_t",
+            "description": "The serial number of the certificate used to create the digital signature.",
+            "requirement": "required",
+            "caption": "Certificate Serial Number",
+            "type_name": "String",
+            "_source": "certificate"
+          }
+        },
+        {
+          "expiration_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The expiration time of the certificate.",
+            "requirement": "optional",
+            "caption": "Expiration Time",
+            "type_name": "Datetime",
+            "_source": "certificate"
+          }
+        },
+        {
+          "created_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The time when the certificate was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Datetime",
+            "_source": "certificate"
+          }
+        }
+      ],
+      "name": "certificate",
+      "description": "The Digital Certificate, also known as a Public Key Certificate, object contains information about the ownership and usage of a public key. It serves as a means to establish trust in the authenticity and integrity of the public key and the associated entity. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Certificate/'>d3f:Certificate</a>.",
+      "extends": "object",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Digital Certificate"
+    },
+    "fingerprint": {
+      "attributes": [
+        {
+          "value": {
+            "type": "file_hash_t",
+            "description": "The digital fingerprint value.",
+            "requirement": "required",
+            "caption": "Value",
+            "type_name": "String",
+            "_source": "fingerprint"
+          }
+        },
+        {
+          "algorithm": {
+            "type": "string_t",
+            "description": "The hash algorithm used to create the digital fingerprint, normalized to the caption of 'algorithm_id'. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Algorithm",
+            "type_name": "String",
+            "_source": "fingerprint",
+            "_sibling_of": "algorithm_id"
+          }
+        },
+        {
+          "algorithm_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+                "caption": "SHA-256"
+              },
+              "6": {
+                "description": "The TLSH fuzzy hashing algorithm.",
+                "caption": "TLSH"
+              },
+              "99": {
+                "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The algorithm is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+                "caption": "MD5"
+              },
+              "2": {
+                "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+                "caption": "SHA-1"
+              },
+              "4": {
+                "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+                "caption": "SHA-512"
+              },
+              "5": {
+                "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+                "caption": "CTPH"
+              },
+              "7": {
+                "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+                "caption": "quickXorHash"
+              }
+            },
+            "description": "The identifier of the normalized hash algorithm, which was used to create the digital fingerprint.",
+            "requirement": "required",
+            "caption": "Algorithm ID",
+            "type_name": "Integer",
+            "sibling": "algorithm",
+            "_source": "fingerprint"
+          }
+        }
+      ],
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a digital fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key or file content. It contains the algorithm and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "caption": "Fingerprint",
+      "observable": 30
+    },
+    "san": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "Name of SAN (e.g. The actual IP Address or domain.)",
+            "requirement": "required",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "san"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "Type descriptor of SAN (e.g. IP Address/domain/etc.)",
+            "requirement": "required",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "san"
+          }
+        }
+      ],
+      "name": "san",
+      "description": "The Subject Alternative name (SAN) object describes a SAN secured by a digital certificate",
+      "extends": "object",
+      "caption": "Subject Alternative Name"
+    },
+    "tls_extension": {
+      "attributes": [
+        {
+          "data": {
+            "type": "json_t",
+            "description": "The data contains information specific to the particular extension type.",
+            "requirement": "recommended",
+            "caption": "Data",
+            "type_name": "JSON",
+            "_source": "tls_extension"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The TLS extension type. For example: <code>Server Name</code>.",
+            "requirement": "optional",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "tls_extension",
+            "_sibling_of": "type_id"
+          }
+        },
+        {
+          "type_id": {
+            "type": "integer_t",
+            "enum": {
+              "99": {
+                "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The Server Name Indication extension.",
+                "caption": "server_name"
+              },
+              "1": {
+                "description": "The Maximum Fragment Length Negotiation extension.",
+                "caption": "maximum_fragment_length"
+              },
+              "10": {
+                "description": "The Supported Groups extension.",
+                "caption": "supported_groups"
+              },
+              "5": {
+                "description": "The Certificate Status Request extension.",
+                "caption": "status_request"
+              },
+              "14": {
+                "description": "The Use SRTP data protection extension.",
+                "caption": "use_srtp"
+              },
+              "15": {
+                "description": "The Heartbeat extension.",
+                "caption": "heartbeat"
+              },
+              "16": {
+                "description": "The Application-Layer Protocol Negotiation extension.",
+                "caption": "application_layer_protocol_negotiation"
+              },
+              "18": {
+                "description": "The Signed Certificate Timestamp extension.",
+                "caption": "signed_certificate_timestamp"
+              },
+              "20": {
+                "description": "The Server Certificate Type extension.",
+                "caption": "server_certificate_type"
+              },
+              "21": {
+                "description": "The Padding extension.",
+                "caption": "padding"
+              },
+              "43": {
+                "description": "The Supported Versions extension.",
+                "caption": "supported_versions"
+              },
+              "44": {
+                "description": "The Cookie extension.",
+                "caption": "cookie"
+              },
+              "45": {
+                "description": "The Pre-Shared Key Exchange Modes extension.",
+                "caption": "psk_key_exchange_modes"
+              },
+              "47": {
+                "description": "The Certificate Authorities extension.",
+                "caption": "certificate_authorities"
+              },
+              "49": {
+                "description": "The Post-Handshake Client Authentication extension.",
+                "caption": "post_handshake_auth"
+              },
+              "50": {
+                "description": "The Signature Algorithms extension.",
+                "caption": "signature_algorithms_cert"
+              },
+              "51": {
+                "description": "The Key Share extension.",
+                "caption": "key_share"
+              },
+              "13": {
+                "description": "The Signature Algorithms extension.",
+                "caption": "signature_algorithms"
+              },
+              "19": {
+                "description": "The Client Certificate Type extension.",
+                "caption": "client_certificate_type"
+              },
+              "41": {
+                "description": "The Pre Shared Key extension.",
+                "caption": "pre_shared_key"
+              },
+              "42": {
+                "description": "The Early Data extension.",
+                "caption": "early_data"
+              },
+              "48": {
+                "description": "The OID Filters extension.",
+                "caption": "oid_filters"
+              }
+            },
+            "description": "The TLS extension type identifier. See <a target='_blank' href='https://datatracker.ietf.org/doc/html/rfc8446#page-35'>The Transport Layer Security (TLS) extension page</a>.",
+            "requirement": "required",
+            "caption": "Type ID",
+            "type_name": "Integer",
+            "sibling": "type",
+            "_source": "tls_extension"
+          }
+        }
+      ],
+      "name": "tls_extension",
+      "description": "The TLS Extension object describes additional attributes that extend the base Transport Layer Security (TLS) object.",
+      "extends": "object",
+      "caption": "TLS Extension"
+    }
+  },
+  "caption": "Transport Layer Security (TLS)"
+}

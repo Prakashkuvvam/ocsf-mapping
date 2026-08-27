@@ -1,0 +1,3205 @@
+{
+  "attributes": {
+    "name": {
+      "type": "string_t",
+      "description": "Unique identifier for the script or macro, independent of the containing file, used for tracking, auditing, and security analysis.",
+      "requirement": "optional",
+      "caption": "Name",
+      "type_name": "String"
+    },
+    "type": {
+      "type": "string_t",
+      "description": "The script type, normalized to the caption of the <code>type_id</code> value. In the case of 'Other', it is defined by the event source.",
+      "requirement": "optional",
+      "caption": "Type",
+      "type_name": "String"
+    },
+    "file": {
+      "type": "object_t",
+      "description": "Present if this script is associated with a file. Not present in the case of a file-less script.",
+      "requirement": "optional",
+      "caption": "File",
+      "object_type": "file",
+      "object_name": "File"
+    },
+    "uid": {
+      "type": "string_t",
+      "description": "Some script engines assign a unique ID to each individual execution of a given script. This attribute captures that unique ID. In the case of PowerShell, the unique ID corresponds to the <code>ScriptBlockId</code> in the raw ETW events provided by the OS.",
+      "requirement": "optional",
+      "caption": "Unique ID",
+      "type_name": "String"
+    },
+    "type_id": {
+      "type": "integer_t",
+      "enum": {
+        "3": {
+          "caption": "Python"
+        },
+        "6": {
+          "caption": "Unix Shell"
+        },
+        "0": {
+          "description": "The script type is unknown.",
+          "caption": "Unknown"
+        },
+        "1": {
+          "caption": "Windows Command Prompt"
+        },
+        "2": {
+          "caption": "PowerShell"
+        },
+        "99": {
+          "description": "The script type is not mapped. See the <code>type</code> attribute which contains an event source specific value.",
+          "caption": "Other"
+        },
+        "4": {
+          "caption": "JavaScript"
+        },
+        "5": {
+          "caption": "VBScript"
+        },
+        "7": {
+          "caption": "VBA"
+        }
+      },
+      "description": "The normalized script type ID.",
+      "requirement": "required",
+      "caption": "Type ID",
+      "sibling": "type",
+      "type_name": "Integer"
+    },
+    "hashes": {
+      "type": "object_t",
+      "description": "An array of the script's cryptographic hashes. Note that these hashes are calculated on the script in its original encoding, and not on the normalized UTF-8 encoding found in the <code>script_content</code> attribute.",
+      "is_array": true,
+      "requirement": "recommended",
+      "caption": "Hashes",
+      "object_type": "fingerprint",
+      "object_name": "Fingerprint"
+    },
+    "parent_uid": {
+      "type": "string_t",
+      "description": "This attribute relates a sub-script to a parent script having the matching <code>uid</code> attribute. In the case of PowerShell, sub-script execution can be identified by matching the activity correlation ID of the raw ETW events provided by the OS.",
+      "requirement": "optional",
+      "caption": "Parent Unique ID",
+      "type_name": "String"
+    },
+    "script_content": {
+      "type": "object_t",
+      "description": "The script content, normalized to UTF-8 encoding irrespective of its original encoding. When emitting this attribute, it may be appropriate to truncate large scripts. When consuming this attribute, large scripts should be anticipated.",
+      "requirement": "required",
+      "caption": "Script Content",
+      "object_type": "long_string",
+      "object_name": "Long String",
+      "observable": 36
+    }
+  },
+  "name": "script",
+  "description": "The Script object describes a script or command that can be executed by a shell, script engine, or interpreter. Examples include Bash, JavsScript, PowerShell, Python, VBScript, etc. Note that the term <em>script</em> here denotes not only a script contained within a file but also a script or command typed interactively by a user, supplied on the command line, or provided by some other file-less mechanism.",
+  "extends": "object",
+  "objects": {
+    "file": {
+      "attributes": {
+        "product": {
+          "type": "object_t",
+          "description": "The product that created or installed the file.",
+          "requirement": "optional",
+          "caption": "Product",
+          "object_type": "product",
+          "object_name": "Product"
+        },
+        "created_time_dt": {
+          "type": "datetime_t",
+          "description": "The time when the file was created.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Created Time",
+          "type_name": "Datetime"
+        },
+        "drive_type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "The drive is a remote (network) drive.",
+              "caption": "Remote"
+            },
+            "0": {
+              "description": "The drive type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "The drive has removable media; for example, a floppy drive, thumb drive, or flash card reader.",
+              "caption": "Removable"
+            },
+            "2": {
+              "description": "The drive has fixed media; for example, a hard disk drive or flash drive.",
+              "caption": "Fixed"
+            },
+            "99": {
+              "description": "The drive type is not mapped. See the <code>drive_type</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "The drive is a CD-ROM drive.",
+              "caption": "CD-ROM"
+            },
+            "5": {
+              "description": "The drive is a RAM disk.",
+              "caption": "RAM Disk"
+            }
+          },
+          "description": "Identifies the type of a disk drive, i.e. fixed, removable, etc.",
+          "requirement": "optional",
+          "caption": "Drive Type ID",
+          "sibling": "drive_type",
+          "type_name": "Integer"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the file.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        },
+        "owner": {
+          "type": "object_t",
+          "description": "The user that owns the file/object.",
+          "requirement": "optional",
+          "caption": "Owner",
+          "object_type": "user",
+          "object_name": "User"
+        },
+        "drive_type": {
+          "type": "string_t",
+          "description": "The drive type, normalized to the caption of the <code>drive_type_id</code> value. In the case of <code>Other</code>, it is defined by the source.",
+          "requirement": "optional",
+          "caption": "Drive Type",
+          "type_name": "String"
+        },
+        "storage_class": {
+          "type": "string_t",
+          "description": "The storage class of the file. For example in AWS S3: <code>STANDARD, STANDARD_IA, GLACIER</code>.",
+          "requirement": "optional",
+          "profiles": [
+            "cloud"
+          ],
+          "caption": "Storage Class",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The file type.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "caption": "Character Device"
+            },
+            "6": {
+              "caption": "Named Pipe"
+            },
+            "0": {
+              "description": "The type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "caption": "Regular File"
+            },
+            "2": {
+              "caption": "Folder"
+            },
+            "99": {
+              "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "caption": "Block Device"
+            },
+            "5": {
+              "caption": "Local Socket"
+            },
+            "7": {
+              "caption": "Symbolic Link"
+            },
+            "8": {
+              "caption": "Executable File"
+            }
+          },
+          "description": "The file type ID. Note the distinction between a <code>Regular File</code> and an <code>Executable File</code>. If the distinction is not known, or not indicated by the log, use <code>Regular File</code>. In this case, it should not be assumed that a Regular File is not executable.",
+          "requirement": "required",
+          "caption": "Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "ext": {
+          "type": "string_t",
+          "description": "The extension of the file, excluding the leading dot. For example: <code>exe</code> from <code>svchost.exe</code>, or <code>gz</code> from <code>export.tar.gz</code>.",
+          "requirement": "recommended",
+          "caption": "File Extension",
+          "type_name": "String"
+        },
+        "hashes": {
+          "type": "object_t",
+          "description": "An array of hash attributes.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Hashes",
+          "object_type": "fingerprint",
+          "object_name": "Fingerprint"
+        },
+        "attributes": {
+          "type": "integer_t",
+          "description": "The bitmask value that represents the file attributes.",
+          "requirement": "optional",
+          "caption": "Attributes",
+          "type_name": "Integer"
+        },
+        "company_name": {
+          "type": "string_t",
+          "description": "The name of the company that published the file. For example: <code>Microsoft Corporation</code>.",
+          "requirement": "optional",
+          "caption": "Company Name",
+          "type_name": "String"
+        },
+        "security_descriptor": {
+          "type": "string_t",
+          "description": "The object security descriptor.",
+          "requirement": "optional",
+          "caption": "Security Descriptor",
+          "type_name": "String"
+        },
+        "parent_folder": {
+          "type": "string_t",
+          "description": "The parent folder in which the file resides. For example: <code>c:\\windows\\system32</code>",
+          "requirement": "optional",
+          "caption": "Parent Folder",
+          "type_name": "String"
+        },
+        "confidentiality": {
+          "type": "string_t",
+          "description": "The file content confidentiality, normalized to the confidentiality_id value. In the case of 'Other', it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Confidentiality",
+          "type_name": "String"
+        },
+        "uri": {
+          "type": "url_t",
+          "description": "The file URI, such as those reporting by static analysis tools. E.g., <code>file:///C:/dev/sarif/sarif-tutorials/samples/Introduction/simple-example.js</code>",
+          "references": [
+            {
+              "description": "RFC 3986",
+              "url": "https://datatracker.ietf.org/doc/html/rfc3986"
+            }
+          ],
+          "requirement": "optional",
+          "caption": "File URI",
+          "type_name": "URL String"
+        },
+        "modified_time": {
+          "type": "timestamp_t",
+          "description": "The time when the file was last modified.",
+          "requirement": "optional",
+          "caption": "Modified Time",
+          "type_name": "Timestamp"
+        },
+        "is_deleted": {
+          "type": "boolean_t",
+          "description": "Indicates if the file was deleted from the filesystem.",
+          "requirement": "optional",
+          "caption": "Deleted",
+          "type_name": "Boolean"
+        },
+        "name": {
+          "type": "file_name_t",
+          "description": "The name of the file. For example: <code>svchost.exe</code>",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "File Name"
+        },
+        "signature": {
+          "type": "object_t",
+          "description": "The digital signature of the file.",
+          "requirement": "optional",
+          "caption": "Digital Signature",
+          "object_type": "digital_signature",
+          "@deprecated": {
+            "message": "Use the <code>signatures</code> attribute.",
+            "since": "1.8.0"
+          },
+          "object_name": "Digital Signature"
+        },
+        "confidentiality_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "caption": "Secret"
+            },
+            "6": {
+              "caption": "Restricted"
+            },
+            "0": {
+              "description": "The confidentiality is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "caption": "Not Confidential"
+            },
+            "2": {
+              "caption": "Confidential"
+            },
+            "99": {
+              "description": "The confidentiality is not mapped. See the <code>confidentiality</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "caption": "Top Secret"
+            },
+            "5": {
+              "caption": "Private"
+            }
+          },
+          "description": "The normalized identifier of the file content confidentiality indicator.",
+          "requirement": "optional",
+          "caption": "Confidentiality ID",
+          "sibling": "confidentiality",
+          "type_name": "Integer"
+        },
+        "is_public": {
+          "type": "boolean_t",
+          "description": "Indicates if the file is publicly accessible. For example in an object's public access in AWS S3",
+          "requirement": "optional",
+          "profiles": [
+            "cloud"
+          ],
+          "caption": "Public",
+          "type_name": "Boolean"
+        },
+        "is_readonly": {
+          "type": "boolean_t",
+          "description": "Indicates that the file cannot be modified.",
+          "requirement": "optional",
+          "caption": "Read-Only",
+          "type_name": "Boolean"
+        },
+        "encryption_details": {
+          "type": "object_t",
+          "description": "The encryption details of the file. Should be populated if the file is encrypted.",
+          "requirement": "optional",
+          "caption": "Encryption Details",
+          "object_type": "encryption_details",
+          "object_name": "Encryption Details"
+        },
+        "volume": {
+          "type": "string_t",
+          "description": "The volume on the storage device where the file is located.",
+          "requirement": "optional",
+          "caption": "Volume",
+          "type_name": "String"
+        },
+        "data_classification": {
+          "type": "object_t",
+          "description": "The Data Classification object includes information about data classification levels and data category types.",
+          "group": "context",
+          "requirement": "recommended",
+          "profiles": [
+            "data_classification"
+          ],
+          "caption": "Data Classification",
+          "object_type": "data_classification",
+          "@deprecated": {
+            "message": "Use the attribute <code>data_classifications</code> instead",
+            "since": "1.4.0"
+          },
+          "object_name": "Data Classification"
+        },
+        "url": {
+          "type": "object_t",
+          "description": "The URL of the file, when applicable.",
+          "requirement": "optional",
+          "caption": "URL",
+          "object_type": "url",
+          "object_name": "Uniform Resource Locator"
+        },
+        "data_classifications": {
+          "type": "object_t",
+          "description": "A list of Data Classification objects, that include information about data classification levels and data category types, identified by a classifier.",
+          "group": "context",
+          "is_array": true,
+          "requirement": "recommended",
+          "profiles": [
+            "data_classification"
+          ],
+          "caption": "Data Classification",
+          "object_type": "data_classification",
+          "object_name": "Data Classification"
+        },
+        "imported_symbols": {
+          "type": "string_t",
+          "description": "A list of symbols imported by the executable file.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Imported Symbols",
+          "type_name": "String"
+        },
+        "mime_type": {
+          "type": "string_t",
+          "description": "The Multipurpose Internet Mail Extensions (MIME) type of the file, if applicable.",
+          "requirement": "optional",
+          "caption": "MIME type",
+          "type_name": "String"
+        },
+        "is_system": {
+          "type": "boolean_t",
+          "description": "The indication of whether the object is part of the operating system.",
+          "requirement": "optional",
+          "caption": "System",
+          "type_name": "Boolean"
+        },
+        "modified_time_dt": {
+          "type": "datetime_t",
+          "description": "The time when the file was last modified.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Modified Time",
+          "type_name": "Datetime"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The file version. For example: <code>8.0.7601.17514</code>.",
+          "requirement": "optional",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "accessed_time_dt": {
+          "type": "datetime_t",
+          "description": "The time when the file was last accessed.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Accessed Time",
+          "type_name": "Datetime"
+        },
+        "accessed_time": {
+          "type": "timestamp_t",
+          "description": "The time when the file was last accessed.",
+          "requirement": "optional",
+          "caption": "Accessed Time",
+          "type_name": "Timestamp"
+        },
+        "signatures": {
+          "type": "object_t",
+          "description": "A collection of <code>Digital Signature</code> objects.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Digital Signatures",
+          "object_type": "digital_signature",
+          "object_name": "Digital Signature"
+        },
+        "xattributes": {
+          "type": "object_t",
+          "description": "An unordered collection of zero or more name/value pairs where each pair represents a file or folder extended attribute.</p>For example: Windows alternate data stream attributes (ADS stream name, ADS size, etc.), user-defined or application-defined attributes, ACL, owner, primary group, etc. Examples from DCS: </p><ul><li><strong>ads_name</strong></li><li><strong>ads_size</strong></li><li><strong>dacl</strong></li><li><strong>owner</strong></li><li><strong>primary_group</strong></li><li><strong>link_name</strong> - name of the link associated to the file.</li><li><strong>hard_link_count</strong> - the number of links that are associated to the file.</li></ul>",
+          "requirement": "optional",
+          "caption": "Extended Attributes",
+          "object_type": "object",
+          "object_name": "Object"
+        },
+        "path": {
+          "type": "file_path_t",
+          "description": "The full path to the file. For example: <code>c:\\windows\\system32\\svchost.exe</code>.",
+          "requirement": "recommended",
+          "caption": "Path",
+          "type_name": "File Path"
+        },
+        "desc": {
+          "type": "string_t",
+          "description": "The description of the file, as returned by file system. For example: the description as returned by the Unix file command or the Windows file type.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the file as defined by the storage system, such the file system file ID.",
+          "requirement": "optional",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "internal_name": {
+          "type": "string_t",
+          "description": "The name of the file as identified within the file itself. This contrasts with the name by which the file is known on disk. Where available, the internal name is widely used by security practitioners and detection content because the on-disk file name is not reliable. On the Windows OS, most PE files contain a <a href=\"https://learn.microsoft.com/en-us/windows/win32/menurc/versioninfo-resource\">VERSIONINFO</a> resource from which the internal name can be obtained. On macOS, binaries can optionally embed a copy of the application's Info.plist file which in turn contains the name of the executable.",
+          "requirement": "optional",
+          "caption": "Internal Name",
+          "type_name": "String"
+        },
+        "size": {
+          "type": "long_t",
+          "description": "The size of data, in bytes.",
+          "requirement": "optional",
+          "caption": "Size",
+          "type_name": "Long"
+        },
+        "creator": {
+          "type": "object_t",
+          "description": "The user that created the file.",
+          "requirement": "optional",
+          "caption": "Creator",
+          "object_type": "user",
+          "object_name": "User"
+        },
+        "created_time": {
+          "type": "timestamp_t",
+          "description": "The time when the file was created.",
+          "requirement": "optional",
+          "caption": "Created Time",
+          "type_name": "Timestamp"
+        },
+        "accessor": {
+          "type": "object_t",
+          "description": "The name of the user who last accessed the object.",
+          "requirement": "optional",
+          "caption": "Accessor",
+          "object_type": "user",
+          "object_name": "User"
+        },
+        "modifier": {
+          "type": "object_t",
+          "description": "The user that last modified the file.",
+          "requirement": "optional",
+          "caption": "Modifier",
+          "object_type": "user",
+          "object_name": "User"
+        },
+        "is_encrypted": {
+          "type": "boolean_t",
+          "description": "Indicates if the file is encrypted.",
+          "requirement": "optional",
+          "caption": "Encrypted",
+          "type_name": "Boolean"
+        }
+      },
+      "name": "file",
+      "description": "The File object represents the metadata associated with a file stored in a computer system. It encompasses information about the file itself, including its attributes, properties, and organizational details.",
+      "extends": "_entity",
+      "constraints": {},
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:File",
+          "url": "https://next.d3fend.mitre.org/dao/artifact/d3f:File/"
+        }
+      ],
+      "profiles": [
+        "data_classification",
+        "datetime"
+      ],
+      "caption": "File",
+      "observable": 24
+    },
+    "user": {
+      "attributes": {
+        "name": {
+          "type": "username_t",
+          "description": "The username. For example, <code>janedoe1</code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "User Name"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the user. For example, System, AWS IAM User, etc.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "domain": {
+          "type": "string_t",
+          "description": "The domain where the user is defined. For example: the LDAP or Active Directory domain.",
+          "requirement": "optional",
+          "caption": "Domain",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique user identifier. For example, the Windows user SID, ActiveDirectory DN or AWS user ARN.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String",
+          "observable": 31
+        },
+        "groups": {
+          "type": "object_t",
+          "description": "The administrative groups to which the user belongs.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Groups",
+          "object_type": "group",
+          "object_name": "Group"
+        },
+        "org": {
+          "type": "object_t",
+          "description": "Organization and org unit related to the user.",
+          "requirement": "optional",
+          "caption": "Organization",
+          "object_type": "organization",
+          "object_name": "Organization"
+        },
+        "full_name": {
+          "type": "string_t",
+          "description": "The full name of the user, as reported by the product.",
+          "requirement": "optional",
+          "caption": "Full Name",
+          "type_name": "String"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "System account. For example, Windows computer accounts with a trailing dollar sign ($).",
+              "caption": "System"
+            },
+            "0": {
+              "description": "The type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "Regular user account.",
+              "caption": "User"
+            },
+            "2": {
+              "description": "Admin/root user account.",
+              "caption": "Admin"
+            },
+            "99": {
+              "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Service account. For example, Windows service account.",
+              "caption": "Service"
+            }
+          },
+          "description": "The account type identifier.",
+          "requirement": "recommended",
+          "caption": "Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "account": {
+          "type": "object_t",
+          "description": "The user's account or the account associated with the user.",
+          "requirement": "optional",
+          "caption": "Account",
+          "object_type": "account",
+          "object_name": "Account"
+        },
+        "credential_uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the user's credential. For example, AWS Access Key ID.",
+          "requirement": "optional",
+          "caption": "User Credential ID",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Use <code>programmatic_credentials</code> instead.",
+            "since": "1.6.0"
+          },
+          "observable": 19
+        },
+        "display_name": {
+          "type": "string_t",
+          "description": "The display name of the user, as reported by the product.",
+          "requirement": "optional",
+          "caption": "Display Name",
+          "type_name": "String"
+        },
+        "email_addr": {
+          "type": "email_t",
+          "description": "The user's primary email address.",
+          "requirement": "optional",
+          "caption": "Email Address",
+          "type_name": "Email Address"
+        },
+        "forward_addr": {
+          "type": "email_t",
+          "description": "The user's forwarding email address.",
+          "requirement": "optional",
+          "caption": "Forwarding Address",
+          "type_name": "Email Address"
+        },
+        "has_mfa": {
+          "type": "boolean_t",
+          "description": "The user has a multi-factor or secondary-factor device assigned.",
+          "requirement": "recommended",
+          "caption": "MFA Assigned",
+          "type_name": "Boolean"
+        },
+        "ldap_person": {
+          "type": "object_t",
+          "description": "The additional LDAP attributes that describe a person.",
+          "requirement": "optional",
+          "caption": "LDAP Person",
+          "object_type": "ldap_person",
+          "object_name": "LDAP Person"
+        },
+        "phone_number": {
+          "type": "string_t",
+          "description": "The telephone number of the user.",
+          "requirement": "optional",
+          "caption": "Telephone Number",
+          "type_name": "String"
+        },
+        "programmatic_credentials": {
+          "type": "object_t",
+          "description": "Details about the programmatic credential (API keys, access tokens, certificates, etc) associated to the user.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Programmatic Credentials",
+          "object_type": "programmatic_credential",
+          "object_name": "Programmatic Credential"
+        },
+        "risk_level": {
+          "type": "string_t",
+          "description": "The risk level, normalized to the caption of the risk_level_id value.",
+          "requirement": "optional",
+          "caption": "Risk Level",
+          "type_name": "String"
+        },
+        "risk_level_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "caption": "High"
+            },
+            "0": {
+              "caption": "Info"
+            },
+            "1": {
+              "caption": "Low"
+            },
+            "2": {
+              "caption": "Medium"
+            },
+            "99": {
+              "description": "The risk level is not mapped. See the <code>risk_level</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "caption": "Critical"
+            }
+          },
+          "description": "The normalized risk level id.",
+          "requirement": "optional",
+          "caption": "Risk Level ID",
+          "sibling": "risk_level",
+          "type_name": "Integer",
+          "suppress_checks": [
+            "enum_convention"
+          ]
+        },
+        "risk_score": {
+          "type": "integer_t",
+          "description": "The risk score as reported by the event source.",
+          "requirement": "optional",
+          "caption": "Risk Score",
+          "type_name": "Integer"
+        },
+        "uid_alt": {
+          "type": "string_t",
+          "description": "The alternate user identifier. For example, the Active Directory user GUID or AWS user Principal ID.",
+          "requirement": "optional",
+          "caption": "Alternate ID",
+          "type_name": "String"
+        }
+      },
+      "name": "user",
+      "description": "The User object describes the characteristics of a user/person or a security principal.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "account",
+          "name",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:UserAccount",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:UserAccount/"
+        }
+      ],
+      "caption": "User",
+      "observable": 21
+    },
+    "group": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The group name.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String",
+          "observable": 32
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the group.",
+          "requirement": "optional",
+          "caption": "Group Type",
+          "type_name": "String"
+        },
+        "domain": {
+          "type": "string_t",
+          "description": "The domain where the group is defined. For example: the LDAP or Active Directory domain.",
+          "requirement": "optional",
+          "caption": "Domain",
+          "type_name": "String"
+        },
+        "desc": {
+          "type": "string_t",
+          "description": "The group description.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the group. For example, for Windows events this is the security identifier (SID) of the group. Another example, pool id or desktop id that the device belongs to.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String",
+          "observable": 33
+        },
+        "privileges": {
+          "type": "string_t",
+          "description": "The group privileges.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Privileges",
+          "type_name": "String"
+        },
+        "uid_alt": {
+          "type": "string_t",
+          "description": "The alternate unique identifier.",
+          "requirement": "optional",
+          "caption": "Alternate ID",
+          "type_name": "String"
+        }
+      },
+      "name": "group",
+      "description": "The Group object represents a collection or association of entities, such as users, policies, or devices. It serves as a logical grouping mechanism to organize and manage entities with similar characteristics or permissions within a system or organization, including but not limited to purposes of access control.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:AccessControlGroup.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:AccessControlGroup/"
+        }
+      ],
+      "caption": "Group"
+    },
+    "location": {
+      "attributes": {
+        "desc": {
+          "type": "string_t",
+          "description": "The description of the geographical location.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "long": {
+          "type": "float_t",
+          "description": "The geographical Longitude coordinate represented in Decimal Degrees (DD). For example: <code>-71.057083</code>.",
+          "requirement": "optional",
+          "caption": "Longitude",
+          "type_name": "Float"
+        },
+        "city": {
+          "type": "string_t",
+          "description": "The name of the city.",
+          "requirement": "recommended",
+          "caption": "City",
+          "type_name": "String"
+        },
+        "country": {
+          "type": "string_t",
+          "description": "The ISO 3166-1 Alpha-2 country code.<p><b>Note:</b> The two letter country code should be capitalized. For example: <code>US</code> or <code>CA</code>.</p>",
+          "references": [
+            {
+              "description": "ISO 3166-1 alpha-2 codes",
+              "url": "https://www.iso.org/obp/ui/#iso:pub:PUB500001:en"
+            }
+          ],
+          "requirement": "recommended",
+          "caption": "Country",
+          "type_name": "String",
+          "observable": 14
+        },
+        "coordinates": {
+          "type": "float_t",
+          "description": "A two-element array, containing a longitude/latitude pair. The format conforms with <a target='_blank' href='https://geojson.org'>GeoJSON</a>. For example: <code>[-73.983, 40.719]</code>.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Coordinates",
+          "type_name": "Float",
+          "@deprecated": {
+            "message": "Use specific <code>lat, long</code> attributes instead.",
+            "since": "1.2.0"
+          }
+        },
+        "continent": {
+          "type": "string_t",
+          "description": "The name of the continent.",
+          "requirement": "recommended",
+          "caption": "Continent",
+          "type_name": "String"
+        },
+        "aerial_height": {
+          "type": "string_t",
+          "description": "Expressed as either height above takeoff location or height above ground level (AGL) for a UAS current location. This value is provided in meters and must have a minimum resolution of 1 m. Special Values: <code>Invalid</code>, <code>No Value</code>, or <code>Unknown: -1000 m</code>.",
+          "requirement": "optional",
+          "caption": "Aerial Height",
+          "type_name": "String"
+        },
+        "geodetic_altitude": {
+          "type": "string_t",
+          "description": "The aircraft distance above or below the ellipsoid as measured along a line that passes through the aircraft and is normal to the surface of the WGS-84 ellipsoid. This value is provided in meters and must have a minimum resolution of 1 m. Special Values: <code>Invalid</code>, <code>No Value</code>, or <code>Unknown: -1000 m</code>.",
+          "requirement": "optional",
+          "caption": "Geodetic Altitude",
+          "type_name": "String"
+        },
+        "geodetic_vertical_accuracy": {
+          "type": "string_t",
+          "description": "Provides quality/containment on geodetic altitude. This is based on ADS-B Geodetic Vertical Accuracy (GVA). Measured in meters.",
+          "requirement": "optional",
+          "caption": "Geodetic Vertical Accuracy",
+          "type_name": "String"
+        },
+        "geohash": {
+          "type": "string_t",
+          "description": "<p>Geohash of the geo-coordinates (latitude and longitude).</p><a target='_blank' href='https://en.wikipedia.org/wiki/Geohash'>Geohashing</a> is a geocoding system used to encode geographic coordinates in decimal degrees, to a single string.",
+          "requirement": "optional",
+          "caption": "Geohash",
+          "type_name": "String"
+        },
+        "horizontal_accuracy": {
+          "type": "string_t",
+          "description": "Provides quality/containment on horizontal position. This is based on ADS-B NACp. Measured in meters.",
+          "requirement": "optional",
+          "caption": "Horizontal Accuracy",
+          "type_name": "String"
+        },
+        "is_on_premises": {
+          "type": "boolean_t",
+          "description": "Indicates whether the location is on-premises.",
+          "requirement": "optional",
+          "caption": "On-Premises",
+          "type_name": "Boolean"
+        },
+        "isp": {
+          "type": "string_t",
+          "description": "The name of the Internet Service Provider (ISP).",
+          "requirement": "optional",
+          "caption": "ISP Name",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Utilize <code>isp</code> attribute available in <code>network_endpoint, whois</code> objects according to your use-case.",
+            "since": "1.5.0"
+          }
+        },
+        "lat": {
+          "type": "float_t",
+          "description": "The geographical Latitude coordinate represented in Decimal Degrees (DD). For example: <code>42.361145</code>.",
+          "requirement": "optional",
+          "caption": "Latitude",
+          "type_name": "Float"
+        },
+        "postal_code": {
+          "type": "string_t",
+          "description": "The postal code of the location.",
+          "requirement": "optional",
+          "caption": "Postal Code",
+          "type_name": "String"
+        },
+        "pressure_altitude": {
+          "type": "string_t",
+          "description": "The uncorrected barometric pressure altitude (based on reference standard 29.92 inHg, 1013.25 mb) provides a reference for algorithms that utilize 'altitude deltas' between aircraft. This value is provided in meters and must have a minimum resolution of 1 m.. Special Values: <code>Invalid</code>, <code>No Value</code>, or <code>Unknown: -1000 m</code>.",
+          "requirement": "optional",
+          "caption": "Pressure Altitude",
+          "type_name": "String"
+        },
+        "provider": {
+          "type": "string_t",
+          "description": "The provider of the geographical location data.",
+          "requirement": "optional",
+          "caption": "Provider",
+          "type_name": "String"
+        },
+        "region": {
+          "type": "string_t",
+          "description": "The alphanumeric code that identifies the principal subdivision (e.g. province or state) of the country. For example, 'CH-VD' for the Canton of Vaud, Switzerland",
+          "references": [
+            {
+              "description": "ISO Region Codes",
+              "url": "https://www.iso.org/iso-3166-country-codes.html"
+            },
+            {
+              "description": "U.S. Region Codes",
+              "url": "https://www.iso.org/obp/ui/#iso:code:3166:US"
+            }
+          ],
+          "requirement": "optional",
+          "caption": "Region",
+          "type_name": "String"
+        }
+      },
+      "name": "location",
+      "description": "The Geo Location object describes a geographical location, usually associated with an IP address.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "city",
+          "country",
+          "postal_code",
+          "region"
+        ]
+      },
+      "caption": "Geo Location",
+      "observable": 26
+    },
+    "product": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the product.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The version of the product, as defined by the event source. For example: <code>2013.1.3-beta</code>.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "path": {
+          "type": "string_t",
+          "description": "The installation path of the product.",
+          "requirement": "optional",
+          "caption": "Path",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the product.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "feature": {
+          "type": "object_t",
+          "description": "The feature that reported the event.",
+          "requirement": "optional",
+          "caption": "Feature",
+          "object_type": "feature",
+          "object_name": "Feature"
+        },
+        "lang": {
+          "type": "string_t",
+          "description": "The two letter lower case language codes, as defined by <a target='_blank' href='https://en.wikipedia.org/wiki/ISO_639-1'>ISO 639-1</a>. For example: <code>en</code> (English), <code>de</code> (German), or <code>fr</code> (French).",
+          "requirement": "optional",
+          "caption": "Language",
+          "type_name": "String"
+        },
+        "cpe_name": {
+          "type": "string_t",
+          "description": "The Common Platform Enumeration (CPE) name as described by (<a target='_blank' href='https://nvd.nist.gov/products/cpe'>NIST</a>) For example: <code>cpe:/a:apple:safari:16.2</code>.",
+          "requirement": "optional",
+          "caption": "The product CPE identifier",
+          "type_name": "String"
+        },
+        "data_classification": {
+          "type": "object_t",
+          "description": "The Data Classification object includes information about data classification levels and data category types.",
+          "group": "context",
+          "requirement": "recommended",
+          "profiles": [
+            "data_classification"
+          ],
+          "caption": "Data Classification",
+          "object_type": "data_classification",
+          "@deprecated": {
+            "message": "Use the attribute <code>data_classifications</code> instead",
+            "since": "1.4.0"
+          },
+          "object_name": "Data Classification"
+        },
+        "data_classifications": {
+          "type": "object_t",
+          "description": "A list of Data Classification objects, that include information about data classification levels and data category types, identified by a classifier.",
+          "group": "context",
+          "is_array": true,
+          "requirement": "recommended",
+          "profiles": [
+            "data_classification"
+          ],
+          "caption": "Data Classification",
+          "object_type": "data_classification",
+          "object_name": "Data Classification"
+        },
+        "url_string": {
+          "type": "url_t",
+          "description": "The URL pointing towards the product.",
+          "requirement": "optional",
+          "caption": "URL String",
+          "type_name": "URL String"
+        },
+        "vendor_name": {
+          "type": "string_t",
+          "description": "The name of the vendor of the product.",
+          "requirement": "recommended",
+          "caption": "Vendor Name",
+          "type_name": "String"
+        }
+      },
+      "name": "product",
+      "description": "The Product object describes characteristics of a software product.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "profiles": [
+        "data_classification"
+      ],
+      "caption": "Product"
+    },
+    "object": {
+      "attributes": {},
+      "name": "object",
+      "description": "An unordered collection of attributes. It defines a set of attributes available in all objects. It can be also used as a generic object to log objects that are not otherwise defined by the schema.",
+      "caption": "Object"
+    },
+    "feature": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the feature.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The version of the feature.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the feature.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        }
+      },
+      "name": "feature",
+      "description": "The Feature object provides information about the software product feature that generated a specific event. It encompasses details related to the capabilities, components, user interface (UI) design, and performance upgrades associated with the feature.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Feature"
+    },
+    "url": {
+      "attributes": {
+        "port": {
+          "type": "port_t",
+          "description": "The URL port. For example: <code>80</code>.",
+          "requirement": "recommended",
+          "caption": "Port",
+          "type_name": "Port"
+        },
+        "scheme": {
+          "type": "string_t",
+          "description": "The scheme portion of the URL. For example: <code>http</code>, <code>https</code>, <code>ftp</code>, or <code>sftp</code>.",
+          "requirement": "recommended",
+          "caption": "Scheme",
+          "type_name": "String"
+        },
+        "path": {
+          "type": "string_t",
+          "description": "The URL path as extracted from the URL. For example: <code>/download/trouble</code> from <code>www.example.com/download/trouble</code>.",
+          "requirement": "recommended",
+          "caption": "Path",
+          "type_name": "String"
+        },
+        "domain": {
+          "type": "string_t",
+          "description": "The domain portion of the URL. For example: <code>example.com</code> in <code>https://sub.example.com</code>.",
+          "requirement": "optional",
+          "caption": "Domain",
+          "type_name": "String"
+        },
+        "hostname": {
+          "type": "hostname_t",
+          "description": "The URL host as extracted from the URL. For example: <code>www.example.com</code> from <code>www.example.com/download/trouble</code>.",
+          "requirement": "recommended",
+          "caption": "Hostname",
+          "type_name": "Hostname"
+        },
+        "query_string": {
+          "type": "string_t",
+          "description": "The query portion of the URL. For example: the query portion of the URL <code>http://www.example.com/search?q=bad&sort=date</code> is <code>q=bad&sort=date</code>.",
+          "requirement": "recommended",
+          "caption": "HTTP Query String",
+          "type_name": "String"
+        },
+        "categories": {
+          "type": "string_t",
+          "description": "The Website categorization names, as defined by <code>category_ids</code> enum values.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Website Categorization",
+          "type_name": "String"
+        },
+        "category_ids": {
+          "type": "integer_t",
+          "enum": {
+            "46": {
+              "caption": "News/Media"
+            },
+            "114": {
+              "caption": "TV/Video Streams"
+            },
+            "5": {
+              "caption": "Intimate Apparel/Swimsuit"
+            },
+            "84": {
+              "caption": "Audio/Video Clips"
+            },
+            "55": {
+              "caption": "Social Networking"
+            },
+            "89": {
+              "caption": "Web Hosting"
+            },
+            "17": {
+              "caption": "Hacking"
+            },
+            "45": {
+              "caption": "Job Search/Careers"
+            },
+            "98": {
+              "caption": "Placeholders"
+            },
+            "59": {
+              "caption": "Auctions"
+            },
+            "56": {
+              "caption": "File Storage/Sharing"
+            },
+            "36": {
+              "caption": "Political/Social Advocacy"
+            },
+            "83": {
+              "caption": "Peer-to-Peer (P2P)"
+            },
+            "65": {
+              "caption": "Sports/Recreation"
+            },
+            "20": {
+              "caption": "Entertainment"
+            },
+            "6": {
+              "caption": "Nudity"
+            },
+            "88": {
+              "caption": "Web Ads/Analytics"
+            },
+            "121": {
+              "caption": "Marijuana"
+            },
+            "61": {
+              "caption": "Society/Daily Living"
+            },
+            "113": {
+              "caption": "Radio/Audio Streams"
+            },
+            "50": {
+              "caption": "Mixed Content/Potentially Adult"
+            },
+            "86": {
+              "caption": "Proxy Avoidance"
+            },
+            "67": {
+              "caption": "Vehicles"
+            },
+            "16": {
+              "caption": "Abortion"
+            },
+            "96": {
+              "caption": "Non-Viewable/Infrastructure"
+            },
+            "24": {
+              "caption": "Tobacco"
+            },
+            "110": {
+              "caption": "Internet Telephony"
+            },
+            "34": {
+              "caption": "Government/Legal"
+            },
+            "68": {
+              "caption": "Humor/Jokes"
+            },
+            "30": {
+              "caption": "Art/Culture"
+            },
+            "51": {
+              "caption": "Chat (IM)/SMS"
+            },
+            "64": {
+              "caption": "Restaurants/Dining/Food"
+            },
+            "3": {
+              "caption": "Pornography"
+            },
+            "111": {
+              "caption": "Online Meetings"
+            },
+            "15": {
+              "caption": "Weapons"
+            },
+            "90": {
+              "caption": "Uncategorized"
+            },
+            "40": {
+              "caption": "Search Engines/Portals"
+            },
+            "103": {
+              "caption": "Dynamic DNS Host"
+            },
+            "106": {
+              "caption": "E-Card/Invitations"
+            },
+            "97": {
+              "caption": "Content Servers"
+            },
+            "63": {
+              "caption": "Personal Sites"
+            },
+            "54": {
+              "caption": "Religion"
+            },
+            "0": {
+              "description": "The Domain/URL category is unknown.",
+              "caption": "Unknown"
+            },
+            "118": {
+              "caption": "Piracy/Copyright Concerns"
+            },
+            "31": {
+              "caption": "Financial Services"
+            },
+            "9": {
+              "caption": "Scam/Questionable/Illegal"
+            },
+            "4": {
+              "caption": "Sex Education"
+            },
+            "44": {
+              "caption": "Malicious Outbound Data/Botnets"
+            },
+            "37": {
+              "caption": "Health"
+            },
+            "49": {
+              "caption": "Reference"
+            },
+            "99": {
+              "description": "The Domain/URL category is not mapped. See the <code>categories</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "33": {
+              "caption": "Games"
+            },
+            "25": {
+              "caption": "Controlled Substances"
+            },
+            "53": {
+              "caption": "Newsgroups/Forums"
+            },
+            "26": {
+              "caption": "Child Pornography"
+            },
+            "109": {
+              "caption": "Internet Connected Devices"
+            },
+            "101": {
+              "caption": "Spam"
+            },
+            "18": {
+              "caption": "Phishing"
+            },
+            "32": {
+              "caption": "Brokerage/Trading"
+            },
+            "22": {
+              "caption": "Alternative Spirituality/Belief"
+            },
+            "43": {
+              "caption": "Malicious Sources/Malnets"
+            },
+            "52": {
+              "caption": "Email"
+            },
+            "92": {
+              "caption": "Suspicious"
+            },
+            "112": {
+              "caption": "Media Sharing"
+            },
+            "57": {
+              "caption": "Remote Access Tools"
+            },
+            "35": {
+              "caption": "Military"
+            },
+            "95": {
+              "caption": "Translation"
+            },
+            "27": {
+              "caption": "Education"
+            },
+            "66": {
+              "caption": "Travel"
+            },
+            "29": {
+              "caption": "Charitable Organizations"
+            },
+            "102": {
+              "caption": "Potentially Unwanted Software"
+            },
+            "71": {
+              "caption": "Software Downloads"
+            },
+            "7": {
+              "caption": "Extreme"
+            },
+            "58": {
+              "caption": "Shopping"
+            },
+            "1": {
+              "caption": "Adult/Mature Content"
+            },
+            "14": {
+              "caption": "Violence/Hate/Racism"
+            },
+            "107": {
+              "caption": "Informational"
+            },
+            "47": {
+              "caption": "Personals/Dating"
+            },
+            "87": {
+              "caption": "For Kids"
+            },
+            "108": {
+              "caption": "Computer/Information Security"
+            },
+            "38": {
+              "caption": "Technology/Internet"
+            },
+            "93": {
+              "caption": "Sexual Expression"
+            },
+            "60": {
+              "caption": "Real Estate"
+            },
+            "23": {
+              "caption": "Alcohol"
+            },
+            "11": {
+              "caption": "Gambling"
+            },
+            "21": {
+              "caption": "Business/Economy"
+            },
+            "85": {
+              "caption": "Office/Business Applications"
+            }
+          },
+          "description": "The Website categorization identifiers.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Website Categorization IDs",
+          "sibling": "categories",
+          "type_name": "Integer"
+        },
+        "resource_type": {
+          "type": "string_t",
+          "description": "The context in which a resource was retrieved in a web request.",
+          "requirement": "optional",
+          "caption": "Resource Type",
+          "type_name": "String"
+        },
+        "subdomain": {
+          "type": "string_t",
+          "description": "The subdomain portion of the URL. For example: <code>sub</code> in <code>https://sub.example.com</code> or <code>sub2.sub1</code> in <code>https://sub2.sub1.example.com</code>.",
+          "requirement": "optional",
+          "caption": "Subdomain",
+          "type_name": "String"
+        },
+        "url_string": {
+          "type": "url_t",
+          "description": "The URL string. See RFC 1738. For example: <code>http://www.example.com/download/trouble.exe</code>. Note: The URL path should not populate the URL string.",
+          "requirement": "recommended",
+          "caption": "URL String",
+          "type_name": "URL String"
+        }
+      },
+      "name": "url",
+      "description": "The Uniform Resource Locator (URL) object describes the characteristics of a URL.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "url_string",
+          "path"
+        ]
+      },
+      "references": [
+        {
+          "description": "Defined in RFC 1738",
+          "url": "https://datatracker.ietf.org/doc/html/rfc1738"
+        },
+        {
+          "description": "D3FEND\u2122 Ontology d3f:URL",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:URL/"
+        }
+      ],
+      "caption": "Uniform Resource Locator",
+      "observable": 23
+    },
+    "certificate": {
+      "attributes": {
+        "version": {
+          "type": "string_t",
+          "description": "The certificate version.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the certificate.",
+          "requirement": "optional",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "issuer": {
+          "type": "string_t",
+          "description": "The certificate issuer distinguished name.",
+          "requirement": "required",
+          "caption": "Issuer Distinguished Name",
+          "type_name": "String"
+        },
+        "is_self_signed": {
+          "type": "boolean_t",
+          "description": "Denotes whether a digital certificate is self-signed or signed by a known certificate authority (CA).",
+          "requirement": "recommended",
+          "caption": "Certificate Self-Signed",
+          "type_name": "Boolean"
+        },
+        "subject": {
+          "type": "string_t",
+          "description": "The certificate subject distinguished name.",
+          "requirement": "recommended",
+          "caption": "Subject Distinguished Name",
+          "type_name": "String"
+        },
+        "fingerprints": {
+          "type": "object_t",
+          "description": "The fingerprint list of the certificate.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Fingerprints",
+          "object_type": "fingerprint",
+          "object_name": "Fingerprint"
+        },
+        "created_time": {
+          "type": "timestamp_t",
+          "description": "The time when the certificate was created.",
+          "requirement": "recommended",
+          "caption": "Created Time",
+          "type_name": "Timestamp"
+        },
+        "expiration_time": {
+          "type": "timestamp_t",
+          "description": "The expiration time of the certificate.",
+          "requirement": "recommended",
+          "caption": "Expiration Time",
+          "type_name": "Timestamp"
+        },
+        "sans": {
+          "type": "object_t",
+          "description": "The list of subject alternative names that are secured by a specific certificate.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Subject Alternative Names",
+          "object_type": "san",
+          "object_name": "Subject Alternative Name"
+        },
+        "serial_number": {
+          "type": "string_t",
+          "description": "The serial number of the certificate used to create the digital signature.",
+          "requirement": "required",
+          "caption": "Certificate Serial Number",
+          "type_name": "String",
+          "observable": 37
+        },
+        "created_time_dt": {
+          "type": "datetime_t",
+          "description": "The time when the certificate was created.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Created Time",
+          "type_name": "Datetime"
+        },
+        "expiration_time_dt": {
+          "type": "datetime_t",
+          "description": "The expiration time of the certificate.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Expiration Time",
+          "type_name": "Datetime"
+        }
+      },
+      "name": "certificate",
+      "description": "The Digital Certificate, also known as a Public Key Certificate, object contains information about the ownership and usage of a public key. It serves as a means to establish trust in the authenticity and integrity of the public key and the associated entity.",
+      "extends": "object",
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:Certificate.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:Certificate/"
+        }
+      ],
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Digital Certificate"
+    },
+    "fingerprint": {
+      "attributes": {
+        "value": {
+          "type": "file_hash_t",
+          "description": "The fingerprint value.<p><b>Note:</b> This uses type <code>file_hash_t</code> (&quot;Hash&quot;), which has been generalized for all fingerprints but retains the same name and caption for backwards compatibility.</p>",
+          "requirement": "required",
+          "caption": "Value",
+          "type_name": "Hash"
+        },
+        "algorithm": {
+          "type": "string_t",
+          "description": "The algorithm or scheme used to create the fingerprint, normalized to the caption of <code>algorithm_id</code>. In the case of <code>Other</code>, it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Algorithm",
+          "type_name": "String"
+        },
+        "algorithm_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-256"
+            },
+            "6": {
+              "description": "The TLSH fuzzy hashing algorithm.",
+              "caption": "TLSH"
+            },
+            "0": {
+              "description": "The algorithm is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "RFC 1321",
+                  "url": "https://www.rfc-editor.org/rfc/rfc1321"
+                }
+              ],
+              "caption": "MD5"
+            },
+            "2": {
+              "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-1"
+            },
+            "99": {
+              "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512"
+            },
+            "5": {
+              "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+              "caption": "CTPH"
+            },
+            "7": {
+              "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+              "caption": "quickXorHash"
+            },
+            "8": {
+              "description": "Secure Hash Algorithm 2 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-224"
+            },
+            "9": {
+              "description": "Secure Hash Algorithm 2 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-384"
+            },
+            "10": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/224"
+            },
+            "11": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/256"
+            },
+            "12": {
+              "description": "Secure Hash Algorithm 3 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-224"
+            },
+            "14": {
+              "description": "Secure Hash Algorithm 3 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-384"
+            },
+            "15": {
+              "description": "Secure Hash Algorithm 3 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-512"
+            },
+            "16": {
+              "description": "xxHash H3 producing a 64-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 64-bit"
+            },
+            "17": {
+              "description": "xxHash H3 producing a 128-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 128-bit"
+            },
+            "18": {
+              "description": "Import hash (imphash) based on the import table of a Portable Executable (PE) file producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "Tracking Malware with Import Hashing",
+                  "url": "https://cloud.google.com/blog/topics/threat-intelligence/tracking-malware-import-hashing/"
+                }
+              ],
+              "caption": "Imphash"
+            },
+            "20": {
+              "description": "HASSH is a network fingerprinting standard which can be used to identify specific SSH client and server implementations.",
+              "caption": "HASSH"
+            },
+            "13": {
+              "description": "Secure Hash Algorithm 3 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-256"
+            },
+            "19": {
+              "description": "Network Protocol Fingerprint (NPF) used to identify network protocols and applications.",
+              "references": [
+                {
+                  "description": "Mercury Network Protocol Fingerprint Documentation",
+                  "url": "https://github.com/cisco/mercury/blob/main/doc/npf.md"
+                }
+              ],
+              "caption": "NPF"
+            }
+          },
+          "description": "The identifier of the normalized algorithm or scheme, which was used to create the fingerprint.",
+          "requirement": "required",
+          "caption": "Algorithm ID",
+          "sibling": "algorithm",
+          "type_name": "Integer"
+        }
+      },
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key, file content, or application implementation. It contains the algorithm or scheme and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:DigitalFingerprint.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:DigitalFingerprint/"
+        }
+      ],
+      "caption": "Fingerprint",
+      "observable": 30
+    },
+    "account": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the account (e.g. <code> GCP Project name </code>, <code> Linux Account name </code> or <code> AWS Account name</code>).",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String",
+          "observable": 34
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The account type, normalized to the caption of 'account_type_id'. In the case of 'Other', it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the account (e.g. <code> AWS Account ID </code>, <code> OCID </code>, <code> GCP Project ID </code>, <code> Azure Subscription ID </code>, <code> Google Workspace Customer ID </code>, or <code> M365 Tenant UID</code>).",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String",
+          "observable": 35
+        },
+        "labels": {
+          "type": "string_t",
+          "description": "The list of labels associated to the account.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Labels",
+          "type_name": "String"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the account.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "caption": "AWS IAM User",
+              "@deprecated": {
+                "message": "Utilize <code>user.type_id</code> to represent this information.",
+                "since": "1.6.0"
+              }
+            },
+            "6": {
+              "description": "Note: The new product name for Azure AD is Microsoft Entra ID.",
+              "caption": "Azure AD Account"
+            },
+            "0": {
+              "description": "The account type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "caption": "LDAP Account"
+            },
+            "2": {
+              "caption": "Windows Account"
+            },
+            "99": {
+              "description": "The account type is not mapped.",
+              "caption": "Other"
+            },
+            "4": {
+              "caption": "AWS IAM Role",
+              "@deprecated": {
+                "message": "Utilize <code>user.type_id</code> to represent this information.",
+                "since": "1.6.0"
+              }
+            },
+            "5": {
+              "caption": "GCP Account"
+            },
+            "7": {
+              "caption": "Mac OS Account"
+            },
+            "8": {
+              "caption": "Apple Account"
+            },
+            "9": {
+              "caption": "Linux Account"
+            },
+            "10": {
+              "caption": "AWS Account"
+            },
+            "11": {
+              "caption": "GCP Project"
+            },
+            "12": {
+              "caption": "OCI Compartment"
+            },
+            "14": {
+              "caption": "Salesforce Account"
+            },
+            "15": {
+              "caption": "Google Workspace"
+            },
+            "16": {
+              "caption": "Servicenow Instance"
+            },
+            "17": {
+              "caption": "M365 Tenant"
+            },
+            "18": {
+              "caption": "Email Account"
+            },
+            "13": {
+              "caption": "Azure Subscription"
+            },
+            "19": {
+              "caption": "ActiveDirectory Account"
+            }
+          },
+          "description": "The normalized account type identifier.",
+          "requirement": "recommended",
+          "caption": "Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "is_disabled": {
+          "type": "boolean_t",
+          "description": "Indicates if the account is disabled.",
+          "requirement": "optional",
+          "caption": "Disabled",
+          "type_name": "Boolean"
+        },
+        "is_locked": {
+          "type": "boolean_t",
+          "description": "Indicates if the account is locked. For example, due to the amount of failed logins.",
+          "requirement": "optional",
+          "caption": "Locked",
+          "type_name": "Boolean"
+        },
+        "is_on_premises_sync_enabled": {
+          "type": "boolean_t",
+          "description": "Indicates whether synchronization with an on-premises directory service is enabled. For example, Microsoft Entra Connect.",
+          "requirement": "optional",
+          "caption": "On-Premises Sync Enabled",
+          "type_name": "Boolean"
+        }
+      },
+      "name": "account",
+      "description": "The Account object contains details about the account that initiated or performed a specific activity within a system or application. Additionally, the Account object refers to logical Cloud and Software-as-a-Service (SaaS) based containers such as AWS Accounts, Azure Subscriptions, Oracle Cloud Compartments, Google Cloud Projects, and otherwise.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:UserAccount.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:UserAccount/"
+        },
+        {
+          "description": "D3FEND\u2122 Ontology d3f:CloudUserAccount.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:CloudUserAccount/"
+        }
+      ],
+      "caption": "Account"
+    },
+    "classifier_details": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the classifier.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the classifier.",
+          "requirement": "required",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the classifier.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        }
+      },
+      "name": "classifier_details",
+      "description": "The Classifier Details object describes details about the classifier used for data classification.",
+      "extends": "object",
+      "caption": "Classifier Details"
+    },
+    "data_classification": {
+      "attributes": {
+        "size": {
+          "type": "long_t",
+          "description": "Size of the data classified.",
+          "requirement": "optional",
+          "caption": "Size",
+          "type_name": "Long"
+        },
+        "status": {
+          "type": "string_t",
+          "description": "The resultant status of the classification job normalized to the caption of the <code>status_id</code> value. In the case of 'Other', it is defined by the event source.",
+          "requirement": "recommended",
+          "caption": "Status",
+          "type_name": "String"
+        },
+        "total": {
+          "type": "integer_t",
+          "description": "The total count of discovered entities, by the classification job.",
+          "requirement": "optional",
+          "caption": "Total",
+          "type_name": "Integer"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the classification job.",
+          "requirement": "optional",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "category": {
+          "type": "string_t",
+          "description": "The name of the data classification category that data matched into, e.g. Financial, Personal, Governmental, etc.",
+          "requirement": "optional",
+          "caption": "Category",
+          "type_name": "String"
+        },
+        "category_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Any financially-related sensitive information or Cardholder Data (CHD). E.g., banking account numbers, credit card numbers, International Banking Account Numbers (IBAN), SWIFT codes, etc.",
+              "caption": "Financial"
+            },
+            "6": {
+              "description": "Any sensitive security-related data such as passwords, passkeys, IP addresses, API keys, credentials and similar secrets. E.g., AWS Access Secret Key, SaaS API Keys, user passwords, database credentials, etc.",
+              "caption": "Security"
+            },
+            "0": {
+              "description": "The type is not mapped. See the <code>data_type</code> attribute, which contains a data source specific value.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "Any Personally Identifiable Information (PII), Electronic Personal Health Information (ePHI), or similarly personal information. E.g., full name, home address, date of birth, etc.",
+              "caption": "Personal"
+            },
+            "2": {
+              "description": "Any sensitive government identification number related to a person or other classified material. E.g., Passport numbers, driver license numbers, business identification, taxation identifiers, etc.",
+              "caption": "Governmental"
+            },
+            "99": {
+              "description": "Any other type of data classification or a multi-variate classification made up of several other classification categories.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Any business-specific sensitive data such as intellectual property, trademarks, copyrights, human resource data, Board of Directors meeting minutes, and similar.",
+              "caption": "Business"
+            },
+            "5": {
+              "description": "Any mission-specific sensitive data for military, law enforcement, or other government agencies such as specifically classified data, weapon systems information, or other planning data.",
+              "caption": "Military and Law Enforcement"
+            }
+          },
+          "description": "The normalized identifier of the data classification category.",
+          "requirement": "recommended",
+          "caption": "Category ID",
+          "sibling": "category",
+          "type_name": "Integer"
+        },
+        "classifier_details": {
+          "type": "object_t",
+          "description": "Describes details about the classifier used for data classification.",
+          "requirement": "recommended",
+          "caption": "Classifier Details",
+          "object_type": "classifier_details",
+          "object_name": "Classifier Details"
+        },
+        "confidentiality": {
+          "type": "string_t",
+          "description": "The file content confidentiality, normalized to the confidentiality_id value. In the case of 'Other', it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Confidentiality",
+          "type_name": "String"
+        },
+        "confidentiality_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "caption": "Secret"
+            },
+            "6": {
+              "caption": "Restricted"
+            },
+            "0": {
+              "description": "The confidentiality is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "caption": "Not Confidential"
+            },
+            "2": {
+              "caption": "Confidential"
+            },
+            "99": {
+              "description": "The confidentiality is not mapped. See the <code>confidentiality</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "caption": "Top Secret"
+            },
+            "5": {
+              "caption": "Private"
+            }
+          },
+          "description": "The normalized identifier of the file content confidentiality indicator.",
+          "requirement": "recommended",
+          "caption": "Confidentiality ID",
+          "sibling": "confidentiality",
+          "type_name": "Integer"
+        },
+        "discovery_details": {
+          "type": "object_t",
+          "description": "Details about the data discovered by classification job.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Discovery Details",
+          "object_type": "discovery_details",
+          "object_name": "Discovery Details"
+        },
+        "policy": {
+          "type": "object_t",
+          "description": "Details about the data policy that governs data handling and security measures related to classification.",
+          "requirement": "optional",
+          "caption": "Policy",
+          "object_type": "policy",
+          "object_name": "Policy"
+        },
+        "src_url": {
+          "type": "url_t",
+          "description": "The source URL pointing towards the full classification job details.",
+          "requirement": "optional",
+          "caption": "Source URL",
+          "type_name": "URL String"
+        },
+        "status_details": {
+          "type": "string_t",
+          "description": "The contextual description of the <code>status, status_id</code> value.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Status Details",
+          "type_name": "String"
+        },
+        "status_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "The classification job failed for the evaluated resource.",
+              "caption": "Fail"
+            },
+            "0": {
+              "description": "The status is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "The classification job completed for the evaluated resource.",
+              "caption": "Complete"
+            },
+            "2": {
+              "description": "The classification job partially completed for the evaluated resource.",
+              "caption": "Partial"
+            },
+            "99": {
+              "description": "The classification job type id is not mapped.",
+              "caption": "Other"
+            }
+          },
+          "description": "The normalized status identifier of the classification job.",
+          "requirement": "recommended",
+          "caption": "Status ID",
+          "sibling": "status",
+          "type_name": "Integer"
+        }
+      },
+      "name": "data_classification",
+      "description": "The Data Classification object includes information about data classification levels and data category types.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "category_id",
+          "confidentiality_id"
+        ]
+      },
+      "caption": "Data Classification"
+    },
+    "discovery_details": {
+      "attributes": {
+        "count": {
+          "type": "integer_t",
+          "description": "The number of discovered entities of the specified type.",
+          "requirement": "recommended",
+          "caption": "Count",
+          "type_name": "Integer"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The specific type of information that was discovered. e.g.<code> name, phone_number, etc.</code>",
+          "requirement": "recommended",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "value": {
+          "type": "string_t",
+          "description": "Optionally, the specific value of discovered information.",
+          "requirement": "optional",
+          "caption": "Value",
+          "type_name": "String"
+        },
+        "occurrence_details": {
+          "type": "object_t",
+          "description": "Details about where in the target entity, specified information was discovered. Only the attributes, relevant to the target entity type should be populated.",
+          "requirement": "optional",
+          "caption": "Occurrence Details",
+          "object_type": "occurrence_details",
+          "@deprecated": {
+            "message": "Use <code>occurrences</code> instead.",
+            "since": "1.4.0"
+          },
+          "object_name": "Occurrence Details"
+        },
+        "occurrences": {
+          "type": "object_t",
+          "description": "Details about where in the target entity, specified information was discovered. Only the attributes, relevant to the target entity type should be populated.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Occurrences",
+          "object_type": "occurrence_details",
+          "object_name": "Occurrence Details"
+        }
+      },
+      "name": "discovery_details",
+      "description": "The Discovery Details object describes results of a discovery task/job.",
+      "extends": "object",
+      "caption": "Discovery Details"
+    },
+    "encryption_details": {
+      "attributes": {
+        "type": {
+          "type": "string_t",
+          "description": "The type of the encryption used.",
+          "requirement": "recommended",
+          "caption": "Encryption Type",
+          "type_name": "String"
+        },
+        "key_length": {
+          "type": "integer_t",
+          "description": "The length of the encryption key used.",
+          "requirement": "optional",
+          "caption": "Encryption Key Length",
+          "type_name": "Integer"
+        },
+        "algorithm": {
+          "type": "string_t",
+          "description": "The encryption algorithm used, normalized to the caption of 'algorithm_id",
+          "requirement": "optional",
+          "caption": "Encryption Algorithm",
+          "type_name": "String"
+        },
+        "algorithm_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Advanced Encryption Standard Algorithm.",
+              "caption": "AES"
+            },
+            "6": {
+              "description": "ShangMi Cryptographic Algorithm",
+              "caption": "SM2"
+            },
+            "0": {
+              "description": "The algorithm is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "Data Encryption Standard Algorithm",
+              "caption": "DES"
+            },
+            "2": {
+              "description": "Triple Data Encryption Standard Algorithm",
+              "caption": "TripleDES"
+            },
+            "99": {
+              "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Rivest-Shamir-Adleman Algorithm",
+              "caption": "RSA"
+            },
+            "5": {
+              "description": "Elliptic Curve Cryptography Algorithm",
+              "caption": "ECC"
+            }
+          },
+          "description": "The encryption algorithm used.",
+          "requirement": "recommended",
+          "caption": "Encryption Algorithm ID",
+          "sibling": "algorithm",
+          "type_name": "Integer"
+        },
+        "key_uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the key used for encryption. For example, AWS KMS Key ARN.",
+          "requirement": "optional",
+          "caption": "Key UID",
+          "type_name": "String"
+        }
+      },
+      "name": "encryption_details",
+      "description": "Details about the encryption methodology utilized.",
+      "extends": "object",
+      "caption": "Encryption Details"
+    },
+    "ldap_person": {
+      "attributes": {
+        "location": {
+          "type": "object_t",
+          "description": "The geographical location associated with a user. This is typically the user's usual work location.",
+          "requirement": "optional",
+          "caption": "Geo Location",
+          "object_type": "location",
+          "object_name": "Geo Location"
+        },
+        "labels": {
+          "type": "string_t",
+          "description": "The labels associated with the user. For example in AD this could be the <code>userType</code>, <code>employeeType</code>. For example: <code>Member, Employee</code>.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Labels",
+          "type_name": "String"
+        },
+        "manager": {
+          "type": "object_t",
+          "description": "The user's manager. This helps in understanding an org hierarchy. This should only ever be populated once in an event. I.e. there should not be a manager's manager in an event.",
+          "requirement": "optional",
+          "caption": "Manager",
+          "object_type": "user",
+          "object_name": "User"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the user.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        },
+        "cost_center": {
+          "type": "string_t",
+          "description": "The cost center associated with the user.",
+          "requirement": "optional",
+          "caption": "Cost Center",
+          "type_name": "String"
+        },
+        "created_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when the user was created.",
+          "requirement": "optional",
+          "caption": "Created Time",
+          "type_name": "Timestamp"
+        },
+        "deleted_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when the user was deleted. In Active Directory (AD), when a user is deleted they are moved to a temporary container and then removed after 30 days. So, this field can be populated even after a user is deleted for the next 30 days.",
+          "requirement": "optional",
+          "caption": "Deleted Time",
+          "type_name": "Timestamp"
+        },
+        "department": {
+          "type": "string_t",
+          "description": "The name of the department in which the user works.",
+          "requirement": "optional",
+          "caption": "Department",
+          "type_name": "String"
+        },
+        "display_name": {
+          "type": "string_t",
+          "description": "The display name of the LDAP person. According to RFC 2798, this is the preferred name of a person to be used when displaying entries.",
+          "references": [
+            {
+              "description": "RFC 2798",
+              "url": "https://www.rfc-editor.org/rfc/rfc2798.html#section-2.3"
+            },
+            {
+              "description": "Microsoft AD Schema",
+              "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-displayname"
+            }
+          ],
+          "requirement": "optional",
+          "caption": "Display Name",
+          "type_name": "String"
+        },
+        "email_addrs": {
+          "type": "email_t",
+          "description": "A list of additional email addresses for the user.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Email Addresses",
+          "type_name": "Email Address"
+        },
+        "employee_uid": {
+          "type": "string_t",
+          "description": "The employee identifier assigned to the user by the organization.",
+          "requirement": "optional",
+          "caption": "Employee ID",
+          "type_name": "String"
+        },
+        "given_name": {
+          "type": "string_t",
+          "description": "The given or first name of the user.",
+          "requirement": "optional",
+          "caption": "Given Name",
+          "type_name": "String"
+        },
+        "hire_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when the user was or will be hired by the organization.",
+          "requirement": "optional",
+          "caption": "Hire Time",
+          "type_name": "Timestamp"
+        },
+        "job_title": {
+          "type": "string_t",
+          "description": "The user's job title.",
+          "requirement": "optional",
+          "caption": "Job Title",
+          "type_name": "String"
+        },
+        "last_login_time": {
+          "type": "timestamp_t",
+          "description": "The last time when the user logged in.",
+          "requirement": "optional",
+          "caption": "Last Login",
+          "type_name": "Timestamp"
+        },
+        "ldap_cn": {
+          "type": "string_t",
+          "description": "The LDAP and X.500 <code>commonName</code> attribute, typically the full name of the person. For example, <code>John Doe</code>.",
+          "requirement": "optional",
+          "caption": "LDAP Common Name",
+          "type_name": "String"
+        },
+        "ldap_dn": {
+          "type": "string_t",
+          "description": "The X.500 Distinguished Name (DN) is a structured string that uniquely identifies an entry, such as a user, in an X.500 directory service For example, <code>cn=John Doe,ou=People,dc=example,dc=com</code>.",
+          "requirement": "optional",
+          "caption": "LDAP Distinguished Name",
+          "type_name": "String"
+        },
+        "leave_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when the user left or will be leaving the organization.",
+          "requirement": "optional",
+          "caption": "Leave Time",
+          "type_name": "Timestamp"
+        },
+        "modified_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when the user entry was last modified.",
+          "requirement": "optional",
+          "caption": "Modified Time",
+          "type_name": "Timestamp"
+        },
+        "office_location": {
+          "type": "string_t",
+          "description": "The primary office location associated with the user. This could be any string and isn't a specific address. For example, <code>South East Virtual</code>.",
+          "requirement": "optional",
+          "caption": "Office Location",
+          "type_name": "String"
+        },
+        "phone_number": {
+          "type": "string_t",
+          "description": "The telephone number of the user. Corresponds to the LDAP <code>Telephone-Number</code> CN.",
+          "requirement": "optional",
+          "caption": "Telephone Number",
+          "type_name": "String"
+        },
+        "surname": {
+          "type": "string_t",
+          "description": "The last or family name for the user.",
+          "requirement": "optional",
+          "caption": "Surname",
+          "type_name": "String"
+        },
+        "created_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when the user was created.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Created Time",
+          "type_name": "Datetime"
+        },
+        "deleted_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when the user was deleted. In Active Directory (AD), when a user is deleted they are moved to a temporary container and then removed after 30 days. So, this field can be populated even after a user is deleted for the next 30 days.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Deleted Time",
+          "type_name": "Datetime"
+        },
+        "hire_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when the user was or will be hired by the organization.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Hire Time",
+          "type_name": "Datetime"
+        },
+        "last_login_time_dt": {
+          "type": "datetime_t",
+          "description": "The last time when the user logged in.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Last Login",
+          "type_name": "Datetime"
+        },
+        "leave_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when the user left or will be leaving the organization.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Leave Time",
+          "type_name": "Datetime"
+        },
+        "modified_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when the user entry was last modified.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Modified Time",
+          "type_name": "Datetime"
+        }
+      },
+      "name": "ldap_person",
+      "description": "The additional LDAP attributes that describe a person.",
+      "extends": "object",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "LDAP Person"
+    },
+    "occurrence_details": {
+      "attributes": {
+        "end_line": {
+          "type": "integer_t",
+          "description": "The line number of the last line of the file, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "End Line",
+          "type_name": "Integer"
+        },
+        "cell_name": {
+          "type": "string_t",
+          "description": "The cell name/reference in a spreadsheet. e.g <code>A2</code>",
+          "requirement": "optional",
+          "caption": "Cell Name",
+          "type_name": "String"
+        },
+        "column_name": {
+          "type": "string_t",
+          "description": "The column name in a spreadsheet, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "Column Name",
+          "type_name": "String"
+        },
+        "column_number": {
+          "type": "integer_t",
+          "description": "The column number in a spreadsheet or a plain text document, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "Column Number",
+          "type_name": "Integer"
+        },
+        "json_path": {
+          "type": "string_t",
+          "description": "The JSON path of the attribute in a json record, where the information was discovered",
+          "requirement": "optional",
+          "caption": "JSON Path",
+          "type_name": "String"
+        },
+        "page_number": {
+          "type": "integer_t",
+          "description": "The page number in a document, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "Page Number",
+          "type_name": "Integer"
+        },
+        "record_index_in_array": {
+          "type": "integer_t",
+          "description": "The index of the record in the array of records, where the information was discovered. e.g. the index of a record in an array of JSON records in a file.",
+          "requirement": "optional",
+          "caption": "Record Index in Array",
+          "type_name": "Integer"
+        },
+        "row_number": {
+          "type": "integer_t",
+          "description": "The row number in a spreadsheet, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "Row Number",
+          "type_name": "Integer"
+        },
+        "start_line": {
+          "type": "integer_t",
+          "description": "The line number of the first line of the file, where the information was discovered.",
+          "requirement": "optional",
+          "caption": "Start Line",
+          "type_name": "Integer"
+        }
+      },
+      "name": "occurrence_details",
+      "description": "Details about where in the target entity, specified information was discovered. Only the attributes, relevant to the target entity type should be populated.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "cell_name",
+          "column_name",
+          "column_number",
+          "end_line",
+          "json_path",
+          "page_number",
+          "record_index_in_array",
+          "row_number",
+          "start_line"
+        ]
+      },
+      "caption": "Occurrence Details"
+    },
+    "policy": {
+      "attributes": {
+        "data": {
+          "type": "json_t",
+          "description": "Additional data about the policy such as the underlying JSON policy itself or other details.",
+          "requirement": "optional",
+          "caption": "Data",
+          "type_name": "JSON"
+        },
+        "name": {
+          "type": "string_t",
+          "description": "The policy name. For example: <code>AdministratorAccess Policy</code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The policy type. For example: <code>Identity Policy, Resource Policy, Service Control Policy, etc.</code>.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The policy version number.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "group": {
+          "type": "object_t",
+          "description": "The policy group.",
+          "requirement": "optional",
+          "caption": "Group",
+          "object_type": "group",
+          "object_name": "Group"
+        },
+        "desc": {
+          "type": "string_t",
+          "description": "The description of the policy.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "A unique identifier of the policy instance.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "is_applied": {
+          "type": "boolean_t",
+          "description": "A determination if the content of a policy was applied to a target or request, or not.",
+          "requirement": "recommended",
+          "caption": "Applied",
+          "type_name": "Boolean"
+        }
+      },
+      "name": "policy",
+      "description": "The Policy object describes the policies that are applicable. <p>Policy attributes provide traceability to the operational state of the security product at the time that the event was captured, facilitating forensics, troubleshooting, and policy tuning/adjustments.</p>",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "type",
+          "uid"
+        ]
+      },
+      "caption": "Policy"
+    },
+    "key_value_object": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the key.",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "value": {
+          "type": "string_t",
+          "description": "The value associated to the key.",
+          "requirement": "recommended",
+          "caption": "Value",
+          "type_name": "String"
+        },
+        "values": {
+          "type": "string_t",
+          "description": "Optional, the values associated to the key. You can populate this attribute, when you have multiple values for the same key.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Values",
+          "type_name": "String"
+        }
+      },
+      "name": "key_value_object",
+      "description": "A generic object allowing to define a <code>{key:value}</code> pair.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "value",
+          "values"
+        ]
+      },
+      "caption": "Key:Value object"
+    },
+    "programmatic_credential": {
+      "attributes": {
+        "type": {
+          "type": "string_t",
+          "description": "The type or category of programmatic credential, normalized to the caption of the type_id value. In the case of 'Other', it is defined by the event source. Examples include 'API Key', 'Service Account Key', 'Access Token', 'Client Certificate', 'OAuth Token', 'Personal Access Token', etc.",
+          "requirement": "recommended",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the programmatic credential. This could be an API key ID, service account key ID, access token identifier, certificate serial number, or other unique identifier that distinguishes this credential from others. Examples: AWS Access Key ID, GCP Service Account Key ID, Azure Application ID, or OAuth2 token identifier.",
+          "requirement": "required",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "last_used_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when this programmatic credential was last used for authentication or API access. This helps track credential usage patterns, identify dormant credentials that may pose security risks, and support credential lifecycle management. The timestamp should reflect the most recent successful authentication or API call using this credential.",
+          "requirement": "optional",
+          "caption": "Last Used Time",
+          "type_name": "Timestamp"
+        },
+        "last_used_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when this programmatic credential was last used for authentication or API access. This helps track credential usage patterns, identify dormant credentials that may pose security risks, and support credential lifecycle management. The timestamp should reflect the most recent successful authentication or API call using this credential.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Last Used Time",
+          "type_name": "Datetime"
+        }
+      },
+      "name": "programmatic_credential",
+      "description": "The Programmatic Credential object describes service-specific credentials used for direct API access and system integration. These credentials are typically issued by individual services or platforms for accessing their APIs and resources, focusing on credential lifecycle management and usage tracking. Examples include API keys, service account keys, client certificates, and vendor-specific access tokens.",
+      "extends": "object",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Programmatic Credential"
+    },
+    "digital_signature": {
+      "attributes": {
+        "state": {
+          "type": "string_t",
+          "description": "The digital signature state defines the signature state, normalized to the caption of 'state_id'. In the case of 'Other', it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "State",
+          "type_name": "String"
+        },
+        "digest": {
+          "type": "object_t",
+          "description": "The message digest attribute contains the fixed length message hash representation and the corresponding hashing algorithm information.",
+          "requirement": "optional",
+          "caption": "Message Digest",
+          "object_type": "fingerprint",
+          "object_name": "Fingerprint"
+        },
+        "certificate": {
+          "type": "object_t",
+          "description": "The certificate object containing information about the digital certificate.",
+          "requirement": "recommended",
+          "caption": "Certificate",
+          "object_type": "certificate",
+          "object_name": "Digital Certificate"
+        },
+        "algorithm": {
+          "type": "string_t",
+          "description": "The digital signature algorithm used to create the signature, normalized to the caption of 'algorithm_id'. In the case of 'Other', it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Algorithm",
+          "type_name": "String"
+        },
+        "algorithm_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Elliptic Curve Digital Signature Algorithm.",
+              "caption": "ECDSA"
+            },
+            "0": {
+              "description": "The algorithm is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "Digital Signature Algorithm (DSA).",
+              "caption": "DSA"
+            },
+            "2": {
+              "description": "Rivest-Shamir-Adleman (RSA) Algorithm.",
+              "caption": "RSA"
+            },
+            "99": {
+              "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Microsoft Authenticode Digital Signature Algorithm.",
+              "caption": "Authenticode"
+            }
+          },
+          "description": "The identifier of the normalized digital signature algorithm.",
+          "requirement": "required",
+          "caption": "Algorithm ID",
+          "sibling": "algorithm",
+          "type_name": "Integer"
+        },
+        "created_time": {
+          "type": "timestamp_t",
+          "description": "The time when the digital signature was created.",
+          "requirement": "optional",
+          "caption": "Created Time",
+          "type_name": "Timestamp"
+        },
+        "developer_uid": {
+          "type": "string_t",
+          "description": "The developer ID on the certificate that signed the file.",
+          "requirement": "optional",
+          "caption": "Developer UID",
+          "type_name": "String"
+        },
+        "state_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "The digital signature is invalid due to certificate revocation.",
+              "caption": "Revoked"
+            },
+            "6": {
+              "description": "The digital signature is invalid because the certificate is rooted in an untrusted CA or is an untrusted self-signed certificate.",
+              "caption": "Untrusted"
+            },
+            "0": {
+              "description": "The state is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "The digital signature is valid.",
+              "caption": "Valid"
+            },
+            "2": {
+              "description": "The digital signature is invalid because its timestamp does not fall within the certificate's validity period.",
+              "caption": "Expired"
+            },
+            "99": {
+              "description": "The state is not mapped. See the <code>state</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "The digital signature is invalid due to certificate suspension.",
+              "caption": "Suspended"
+            },
+            "5": {
+              "description": "The digital signature state is pending.",
+              "caption": "Pending"
+            },
+            "7": {
+              "description": "The digital signature is invalid because the certificate is explicitly distrusted. Note that whereas revocation is global, distrust reflects local IT/security policy.",
+              "caption": "Distrusted"
+            },
+            "8": {
+              "description": "The digital signature is invalid because the certificate is not intended for code signing purposes.",
+              "caption": "WrongUsage"
+            },
+            "9": {
+              "description": "The digital signature is cryptographically invalid, e.g. a mismatched digest. This indicates possible tampering.",
+              "caption": "Bad"
+            },
+            "10": {
+              "description": "The digital signature is malformed and could not be processed.",
+              "caption": "Broken"
+            }
+          },
+          "description": "The normalized identifier of the signature state.",
+          "requirement": "optional",
+          "caption": "State ID",
+          "sibling": "state",
+          "type_name": "Integer"
+        },
+        "created_time_dt": {
+          "type": "datetime_t",
+          "description": "The time when the digital signature was created.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Created Time",
+          "type_name": "Datetime"
+        }
+      },
+      "name": "digital_signature",
+      "description": "The Digital Signature object contains information about the cryptographic mechanism used to verify the authenticity, integrity, and origin of the file or application.",
+      "extends": "object",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Digital Signature"
+    },
+    "san": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "Name of SAN (e.g. The actual IP Address or domain.)",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "Type descriptor of SAN (e.g. IP Address/domain/etc.)",
+          "requirement": "required",
+          "caption": "Type",
+          "type_name": "String"
+        }
+      },
+      "name": "san",
+      "description": "The Subject Alternative name (SAN) object describes a SAN secured by a digital certificate",
+      "extends": "object",
+      "caption": "Subject Alternative Name"
+    },
+    "organization": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the organization, Oracle Cloud Tenancy, Google Cloud Organization, or AWS Organization. For example, <code> Widget, Inc. </code> or the <code> AWS Organization name </code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the organization, Oracle Cloud Tenancy, Google Cloud Organization, or AWS Organization. For example, an <code> AWS Org ID </code> or <code> Oracle Cloud Domain ID </code>.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "ou_name": {
+          "type": "string_t",
+          "description": "The name of an organizational unit, Google Cloud Folder, or AWS Org Unit. For example, the <code> GCP Project Name </code>, or <code> Dev_Prod_OU </code>.",
+          "requirement": "recommended",
+          "caption": "Org Unit Name",
+          "type_name": "String"
+        },
+        "ou_uid": {
+          "type": "string_t",
+          "description": "The unique identifier of an organizational unit, Google Cloud Folder, or AWS Org Unit. For example, an  <code> Oracle Cloud Tenancy ID </code>, <code> AWS OU ID </code>, or <code> GCP Folder ID </code>.",
+          "requirement": "optional",
+          "caption": "Org Unit ID",
+          "type_name": "String"
+        }
+      },
+      "name": "organization",
+      "description": "The Organization object describes characteristics of an organization or company and its division if any. Additionally, it also describes cloud and Software-as-a-Service (SaaS) logical hierarchies such as AWS Organizations, Google Cloud Organizations, Oracle Cloud Tenancies, and similar constructs.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Organization"
+    },
+    "long_string": {
+      "attributes": {
+        "value": {
+          "type": "string_t",
+          "description": "The string value, truncated if <code>is_truncated</code> is <code>true</code>.",
+          "requirement": "required",
+          "caption": "Value",
+          "type_name": "String"
+        },
+        "is_truncated": {
+          "type": "boolean_t",
+          "description": "Indicates that <code>value</code> has been truncated. May be omitted if truncation has not occurred.",
+          "requirement": "optional",
+          "caption": "Is Truncated",
+          "type_name": "Boolean"
+        },
+        "untruncated_size": {
+          "type": "integer_t",
+          "description": "The size in bytes of the string represented by <code>value</code> before truncation. Should be omitted if truncation has not occurred.",
+          "requirement": "optional",
+          "caption": "Untruncated Size",
+          "type_name": "Integer"
+        }
+      },
+      "name": "long_string",
+      "description": "This object is a used to capture strings which may be truncated by a security product due to their length.",
+      "extends": "object",
+      "caption": "Long String"
+    }
+  },
+  "references": [
+    {
+      "description": "D3FEND\u2122 Ontology d3f:ExecutableScript.",
+      "url": "https://d3fend.mitre.org/dao/artifact/d3f:ExecutableScript/"
+    }
+  ],
+  "profiles": [
+    "data_classification"
+  ],
+  "caption": "Script"
+}

@@ -1,0 +1,208 @@
+{
+  "attributes": [
+    {
+      "version": {
+        "type": "string_t",
+        "description": "The <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a> version.",
+        "requirement": "recommended",
+        "caption": "Version",
+        "type_name": "String",
+        "_source": "attack"
+      }
+    },
+    {
+      "tactics": {
+        "type": "object_t",
+        "description": "The Tactic object describes the tactic ID and/or tactic name that are associated with the attack technique, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Tactics",
+        "object_name": "Tactic",
+        "object_type": "tactic",
+        "@deprecated": {
+          "message": "Use the <code> tactic </code> attribute instead.",
+          "since": "1.1.0"
+        },
+        "_source": "attack"
+      }
+    },
+    {
+      "technique": {
+        "type": "object_t",
+        "description": "The Technique object describes the technique ID and/or name associated to an attack, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+        "requirement": "optional",
+        "caption": "Technique",
+        "object_name": "Technique",
+        "object_type": "technique",
+        "_source": "attack"
+      }
+    },
+    {
+      "sub_technique": {
+        "type": "object_t",
+        "description": "The Sub Technique object describes the sub technique ID and/or name associated to an attack, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+        "requirement": "optional",
+        "caption": "Sub Technique",
+        "object_name": "Sub Technique",
+        "object_type": "sub_technique",
+        "_source": "attack"
+      }
+    },
+    {
+      "tactic": {
+        "type": "object_t",
+        "description": "The Tactic object describes the tactic ID and/or name that is associated to an attack, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+        "requirement": "optional",
+        "caption": "Tactic",
+        "object_name": "Tactic",
+        "object_type": "tactic",
+        "_source": "attack"
+      }
+    }
+  ],
+  "name": "attack",
+  "description": "The <a target='_blank' href='https://attack.mitre.org'>MITRE ATT&CK\u00ae</a> object describes the tactic, technique & sub-technique associated to an attack as defined in <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+  "extends": "object",
+  "objects": {
+    "technique": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the attack technique, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>. For example: <code>Active Scanning</code>.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "technique"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the attack technique, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>. For example: <code>T1595</code>.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "technique"
+          }
+        },
+        {
+          "src_url": {
+            "type": "url_t",
+            "description": "The versioned permalink of the attack technique, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>. For example: <code>https://attack.mitre.org/versions/v14/techniques/T1595/</code>.",
+            "requirement": "optional",
+            "caption": "Source URL",
+            "type_name": "URL String",
+            "_source": "technique"
+          }
+        }
+      ],
+      "name": "technique",
+      "description": "The Technique object describes the technique ID and/or name associated to an attack, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Technique"
+    },
+    "sub_technique": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the attack sub technique, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>. For example: <code>Scanning IP Blocks</code>.",
+            "requirement": "optional",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "sub_technique"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the attack sub technique, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>. For example: <code>T1595.001</code>.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "sub_technique"
+          }
+        },
+        {
+          "src_url": {
+            "type": "url_t",
+            "description": "The versioned permalink of the attack sub technique, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>. For example: <code>https://attack.mitre.org/versions/v14/techniques/T1595/001/</code>.",
+            "requirement": "optional",
+            "caption": "Source URL",
+            "type_name": "URL String",
+            "_source": "sub_technique"
+          }
+        }
+      ],
+      "name": "sub_technique",
+      "description": "The Sub Technique object describes the sub technique ID and/or name associated to an attack, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Sub Technique"
+    },
+    "tactic": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The tactic name that is associated with the attack technique, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>. For example: <code>Reconnaissance</code>.",
+            "requirement": "optional",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "tactic"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The tactic ID that is associated with the attack technique, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>. For example: <code>TA0043</code>.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "tactic"
+          }
+        },
+        {
+          "src_url": {
+            "type": "url_t",
+            "description": "The versioned permalink of the attack tactic, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>. For example: <code>https://attack.mitre.org/versions/v14/tactics/TA0043/</code>.",
+            "requirement": "optional",
+            "caption": "Source URL",
+            "type_name": "URL String",
+            "_source": "tactic"
+          }
+        }
+      ],
+      "name": "tactic",
+      "description": "The Tactic object describes the tactic ID and/or name that is associated to an attack, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Tactic"
+    }
+  },
+  "constraints": {
+    "at_least_one": [
+      "tactic",
+      "technique",
+      "sub_technique"
+    ]
+  },
+  "caption": "MITRE ATT&CK\u00ae"
+}

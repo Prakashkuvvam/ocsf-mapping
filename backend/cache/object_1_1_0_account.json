@@ -1,0 +1,96 @@
+{
+  "attributes": [
+    {
+      "name": {
+        "type": "string_t",
+        "description": "The name of the account (e.g. GCP Account Name).",
+        "requirement": "recommended",
+        "caption": "Name",
+        "type_name": "String",
+        "_source": "account"
+      }
+    },
+    {
+      "type": {
+        "type": "string_t",
+        "description": "The account type, normalized to the caption of 'account_type_id'. In the case of 'Other', it is defined by the event source.",
+        "requirement": "optional",
+        "caption": "Type",
+        "type_name": "String",
+        "_source": "account",
+        "_sibling_of": "type_id"
+      }
+    },
+    {
+      "uid": {
+        "type": "string_t",
+        "description": "The unique identifier of the account (e.g. AWS Account ID).",
+        "requirement": "recommended",
+        "caption": "Unique ID",
+        "type_name": "String",
+        "_source": "account"
+      }
+    },
+    {
+      "type_id": {
+        "type": "integer_t",
+        "enum": {
+          "3": {
+            "caption": "AWS IAM User"
+          },
+          "6": {
+            "caption": "Azure AD Account"
+          },
+          "99": {
+            "description": "The account type is not mapped.",
+            "caption": "Other"
+          },
+          "0": {
+            "description": "The account type is unknown.",
+            "caption": "Unknown"
+          },
+          "1": {
+            "caption": "LDAP Account"
+          },
+          "2": {
+            "caption": "Windows Account"
+          },
+          "10": {
+            "caption": "AWS Account"
+          },
+          "4": {
+            "caption": "AWS IAM Role"
+          },
+          "5": {
+            "caption": "GCP Account"
+          },
+          "7": {
+            "caption": "Mac OS Account"
+          },
+          "8": {
+            "caption": "Apple Account"
+          },
+          "9": {
+            "caption": "Linux Account"
+          }
+        },
+        "description": "The normalized account type identifier.",
+        "requirement": "recommended",
+        "caption": "Type ID",
+        "type_name": "Integer",
+        "sibling": "type",
+        "_source": "account"
+      }
+    }
+  ],
+  "name": "account",
+  "description": "The Account object contains details about the account that initiated or performed a specific activity within a system or application.",
+  "extends": "_entity",
+  "constraints": {
+    "at_least_one": [
+      "name",
+      "uid"
+    ]
+  },
+  "caption": "Account"
+}

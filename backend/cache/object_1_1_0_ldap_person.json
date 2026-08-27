@@ -1,0 +1,1043 @@
+{
+  "attributes": [
+    {
+      "location": {
+        "type": "object_t",
+        "description": "The geographical location associated with a user. This is typically the user's usual work location.",
+        "requirement": "optional",
+        "caption": "Geo Location",
+        "object_name": "Geo Location",
+        "object_type": "location",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "labels": {
+        "type": "string_t",
+        "description": "The labels associated with the user. For example in AD this could be the <code>userType</code>, <code>employeeType</code>. For example: <code>Member, Employee</code>.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Labels",
+        "type_name": "String",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "manager": {
+        "type": "object_t",
+        "description": "The user's manager. This helps in understanding an org hierarchy. This should only ever be populated once in an event. I.e. there should not be a manager's manager in an event.",
+        "requirement": "optional",
+        "caption": "Manager",
+        "object_name": "User",
+        "object_type": "user",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "cost_center": {
+        "type": "string_t",
+        "description": "The cost center associated with the user.",
+        "requirement": "optional",
+        "caption": "Cost Center",
+        "type_name": "String",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "created_time": {
+        "type": "timestamp_t",
+        "description": "The timestamp when the user was created.",
+        "requirement": "optional",
+        "caption": "Created Time",
+        "type_name": "Timestamp",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "deleted_time": {
+        "type": "timestamp_t",
+        "description": "The timestamp when the user was deleted. In Active Directory (AD), when a user is deleted they are moved to a temporary container and then removed after 30 days. So, this field can be populated even after a user is deleted for the next 30 days.",
+        "requirement": "optional",
+        "caption": "Deleted Time",
+        "type_name": "Timestamp",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "email_addrs": {
+        "type": "email_t",
+        "description": "A list of additional email addresses for the user.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Email Addresses",
+        "type_name": "Email Address",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "employee_uid": {
+        "type": "string_t",
+        "description": "The employee identifier assigned to the user by the organization.",
+        "requirement": "optional",
+        "caption": "Employee ID",
+        "type_name": "String",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "given_name": {
+        "type": "string_t",
+        "description": "The given or first name of the user.",
+        "requirement": "optional",
+        "caption": "Given Name",
+        "type_name": "String",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "hire_time": {
+        "type": "timestamp_t",
+        "description": "The timestamp when the user was or will be hired by the organization.",
+        "requirement": "optional",
+        "caption": "Hire Time",
+        "type_name": "Timestamp",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "job_title": {
+        "type": "string_t",
+        "description": "The user's job title.",
+        "requirement": "optional",
+        "caption": "Job Title",
+        "type_name": "String",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "last_login_time": {
+        "type": "timestamp_t",
+        "description": "The last time when the user logged in.",
+        "requirement": "optional",
+        "caption": "Last Login",
+        "type_name": "Timestamp",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "ldap_cn": {
+        "type": "string_t",
+        "description": "The LDAP and X.500 <code>commonName</code> attribute, typically the full name of the person. For example, <code>John Doe</code>.",
+        "requirement": "optional",
+        "caption": "LDAP Common Name",
+        "type_name": "String",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "ldap_dn": {
+        "type": "string_t",
+        "description": "The X.500 Distinguished Name (DN) is a structured string that uniquely identifies an entry, such as a user, in an X.500 directory service For example, <code>cn=John Doe,ou=People,dc=example,dc=com</code>.",
+        "requirement": "optional",
+        "caption": "LDAP Distinguished Name",
+        "type_name": "String",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "leave_time": {
+        "type": "timestamp_t",
+        "description": "The timestamp when the user left or will be leaving the organization.",
+        "requirement": "optional",
+        "caption": "Leave Time",
+        "type_name": "Timestamp",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "modified_time": {
+        "type": "timestamp_t",
+        "description": "The timestamp when the user entry was last modified.",
+        "requirement": "optional",
+        "caption": "Modified Time",
+        "type_name": "Timestamp",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "office_location": {
+        "type": "string_t",
+        "description": "The primary office location associated with the user. This could be any string and isn't a specific address. For example, <code>South East Virtual</code>.",
+        "requirement": "optional",
+        "caption": "Office Location",
+        "type_name": "String",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "surname": {
+        "type": "string_t",
+        "description": "The last or family name for the user.",
+        "requirement": "optional",
+        "caption": "Surname",
+        "type_name": "String",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "deleted_time_dt": {
+        "profile": "datetime",
+        "type": "datetime_t",
+        "description": "The timestamp when the user was deleted. In Active Directory (AD), when a user is deleted they are moved to a temporary container and then removed after 30 days. So, this field can be populated even after a user is deleted for the next 30 days.",
+        "requirement": "optional",
+        "caption": "Deleted Time",
+        "type_name": "Datetime",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "leave_time_dt": {
+        "profile": "datetime",
+        "type": "datetime_t",
+        "description": "The timestamp when the user left or will be leaving the organization.",
+        "requirement": "optional",
+        "caption": "Leave Time",
+        "type_name": "Datetime",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "modified_time_dt": {
+        "profile": "datetime",
+        "type": "datetime_t",
+        "description": "The timestamp when the user entry was last modified.",
+        "requirement": "optional",
+        "caption": "Modified Time",
+        "type_name": "Datetime",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "hire_time_dt": {
+        "profile": "datetime",
+        "type": "datetime_t",
+        "description": "The timestamp when the user was or will be hired by the organization.",
+        "requirement": "optional",
+        "caption": "Hire Time",
+        "type_name": "Datetime",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "created_time_dt": {
+        "profile": "datetime",
+        "type": "datetime_t",
+        "description": "The timestamp when the user was created.",
+        "requirement": "optional",
+        "caption": "Created Time",
+        "type_name": "Datetime",
+        "_source": "ldap_person"
+      }
+    },
+    {
+      "last_login_time_dt": {
+        "profile": "datetime",
+        "type": "datetime_t",
+        "description": "The last time when the user logged in.",
+        "requirement": "optional",
+        "caption": "Last Login",
+        "type_name": "Datetime",
+        "_source": "ldap_person"
+      }
+    }
+  ],
+  "name": "ldap_person",
+  "description": "The additional LDAP attributes that describe a person.",
+  "extends": "object",
+  "objects": {
+    "user": {
+      "attributes": [
+        {
+          "name": {
+            "type": "username_t",
+            "description": "The username. For example, <code>janedoe1</code>.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "user"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The type of the user. For example, System, AWS IAM User, etc.",
+            "requirement": "optional",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "user",
+            "_sibling_of": "type_id"
+          }
+        },
+        {
+          "domain": {
+            "type": "string_t",
+            "description": "The domain where the user is defined. For example: the LDAP or Active Directory domain.",
+            "requirement": "optional",
+            "caption": "Domain",
+            "type_name": "String",
+            "_source": "user"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique user identifier. For example, the Windows user SID, ActiveDirectory DN or AWS user ARN.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "user"
+          }
+        },
+        {
+          "org": {
+            "type": "object_t",
+            "description": "Organization and org unit related to the user.",
+            "requirement": "optional",
+            "caption": "Organization",
+            "object_name": "Organization",
+            "object_type": "organization",
+            "_source": "user"
+          }
+        },
+        {
+          "groups": {
+            "type": "object_t",
+            "description": "The administrative groups to which the user belongs.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Groups",
+            "object_name": "Group",
+            "object_type": "group",
+            "_source": "user"
+          }
+        },
+        {
+          "type_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "System account. For example, Windows computer accounts with a trailing dollar sign ($).",
+                "caption": "System"
+              },
+              "99": {
+                "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The type is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "Regular user account.",
+                "caption": "User"
+              },
+              "2": {
+                "description": "Admin/root user account.",
+                "caption": "Admin"
+              }
+            },
+            "description": "The account type identifier.",
+            "requirement": "recommended",
+            "caption": "Type ID",
+            "type_name": "Integer",
+            "sibling": "type",
+            "_source": "user"
+          }
+        },
+        {
+          "full_name": {
+            "type": "string_t",
+            "description": "The full name of the person, as per the LDAP Common Name attribute (cn).",
+            "requirement": "optional",
+            "caption": "Full Name",
+            "type_name": "String",
+            "_source": "user"
+          }
+        },
+        {
+          "account": {
+            "type": "object_t",
+            "description": "The user's account or the account associated with the user.",
+            "requirement": "optional",
+            "caption": "Account",
+            "object_name": "Account",
+            "object_type": "account",
+            "_source": "user"
+          }
+        },
+        {
+          "credential_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the user's credential. For example, AWS Access Key ID.",
+            "requirement": "optional",
+            "caption": "User Credential ID",
+            "type_name": "String",
+            "_source": "user"
+          }
+        },
+        {
+          "email_addr": {
+            "type": "email_t",
+            "description": "The user's primary email address.",
+            "requirement": "optional",
+            "caption": "Email Address",
+            "type_name": "Email Address",
+            "_source": "user"
+          }
+        },
+        {
+          "ldap_person": {
+            "type": "object_t",
+            "description": "The additional LDAP attributes that describe a person.",
+            "requirement": "optional",
+            "caption": "LDAP Person",
+            "object_name": "LDAP Person",
+            "object_type": "ldap_person",
+            "_source": "user"
+          }
+        },
+        {
+          "uid_alt": {
+            "type": "string_t",
+            "description": "The alternate user identifier. For example, the Active Directory user GUID or AWS user Principal ID.",
+            "requirement": "optional",
+            "caption": "Alternate ID",
+            "type_name": "String",
+            "_source": "user"
+          }
+        }
+      ],
+      "name": "user",
+      "description": "The User object describes the characteristics of a user/person or a security principal. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:UserAccount/'>d3f:UserAccount</a>.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "account",
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "User",
+      "observable": 21
+    },
+    "group": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The group name.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The type of the group or account.",
+            "requirement": "optional",
+            "caption": "Account Type",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "domain": {
+            "type": "string_t",
+            "description": "The domain where the group is defined. For example: the LDAP or Active Directory domain.",
+            "requirement": "optional",
+            "caption": "Domain",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "desc": {
+            "type": "string_t",
+            "description": "The group description.",
+            "requirement": "optional",
+            "caption": "Description",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the group. For example, for Windows events this is the security identifier (SID) of the group.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "privileges": {
+            "type": "string_t",
+            "description": "The group privileges.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Privileges",
+            "type_name": "String",
+            "_source": "group"
+          }
+        }
+      ],
+      "name": "group",
+      "description": "The Group object represents a collection or association of entities, such as users, policies, or devices. It serves as a logical grouping mechanism to organize and manage entities with similar characteristics or permissions within a system or organization.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Group"
+    },
+    "location": {
+      "attributes": [
+        {
+          "desc": {
+            "type": "string_t",
+            "description": "The description of the geographical location.",
+            "requirement": "optional",
+            "caption": "Description",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "city": {
+            "type": "string_t",
+            "description": "The name of the city.",
+            "requirement": "recommended",
+            "caption": "City",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "country": {
+            "type": "string_t",
+            "description": "The ISO 3166-1 Alpha-2 country code. For the complete list of country codes see <a target='_blank' href='https://www.iso.org/obp/ui/#iso:pub:PUB500001:en' >ISO 3166-1 alpha-2 codes</a>.<p><b>Note:</b> The two letter country code should be capitalized. For example: <code>US</code> or <code>CA</code>.</p>",
+            "requirement": "recommended",
+            "caption": "Country",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "coordinates": {
+            "type": "float_t",
+            "description": "A two-element array, containing a longitude/latitude pair. The format conforms with <a target='_blank' href='https://geojson.org'>GeoJSON</a>. For example: <code>[-73.983, 40.719]</code>.",
+            "is_array": true,
+            "requirement": "recommended",
+            "caption": "Coordinates",
+            "type_name": "Float",
+            "_source": "location"
+          }
+        },
+        {
+          "continent": {
+            "type": "string_t",
+            "description": "The name of the continent.",
+            "requirement": "recommended",
+            "caption": "Continent",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "is_on_premises": {
+            "type": "boolean_t",
+            "description": "The indication of whether the location is on premises.",
+            "requirement": "optional",
+            "caption": "On Premises",
+            "type_name": "Boolean",
+            "_source": "location"
+          }
+        },
+        {
+          "isp": {
+            "type": "string_t",
+            "description": "The name of the Internet Service Provider (ISP).",
+            "requirement": "optional",
+            "caption": "ISP",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "postal_code": {
+            "type": "string_t",
+            "description": "The postal code of the location.",
+            "requirement": "optional",
+            "caption": "Postal Code",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "provider": {
+            "type": "string_t",
+            "description": "The provider of the geographical location data.",
+            "requirement": "optional",
+            "caption": "Provider",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "region": {
+            "type": "string_t",
+            "description": "The alphanumeric code that identifies the principal subdivision (e.g. province or state) of the country. Region codes are defined at <a target='_blank' href='https://www.iso.org/iso-3166-country-codes.html'>ISO 3166-2</a> and have a limit of three characters. For example, see <a target='_blank' href='https://www.iso.org/obp/ui/#iso:code:3166:US'>the region codes for the US</a>.",
+            "requirement": "optional",
+            "caption": "Region",
+            "type_name": "String",
+            "_source": "location"
+          }
+        }
+      ],
+      "name": "location",
+      "description": "The Geo Location object describes a geographical location, usually associated with an IP address. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:PhysicalLocation/'>d3f:PhysicalLocation</a>.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "coordinates",
+          "city",
+          "country",
+          "postal_code",
+          "region"
+        ]
+      },
+      "caption": "Geo Location",
+      "observable": 26
+    },
+    "account": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the account (e.g. GCP Account Name).",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "account"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The account type, normalized to the caption of 'account_type_id'. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "account",
+            "_sibling_of": "type_id"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the account (e.g. AWS Account ID).",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "account"
+          }
+        },
+        {
+          "type_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "caption": "AWS IAM User"
+              },
+              "6": {
+                "caption": "Azure AD Account"
+              },
+              "99": {
+                "description": "The account type is not mapped.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The account type is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "caption": "LDAP Account"
+              },
+              "2": {
+                "caption": "Windows Account"
+              },
+              "10": {
+                "caption": "AWS Account"
+              },
+              "4": {
+                "caption": "AWS IAM Role"
+              },
+              "5": {
+                "caption": "GCP Account"
+              },
+              "7": {
+                "caption": "Mac OS Account"
+              },
+              "8": {
+                "caption": "Apple Account"
+              },
+              "9": {
+                "caption": "Linux Account"
+              }
+            },
+            "description": "The normalized account type identifier.",
+            "requirement": "recommended",
+            "caption": "Type ID",
+            "type_name": "Integer",
+            "sibling": "type",
+            "_source": "account"
+          }
+        }
+      ],
+      "name": "account",
+      "description": "The Account object contains details about the account that initiated or performed a specific activity within a system or application.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Account"
+    },
+    "ldap_person": {
+      "attributes": [
+        {
+          "location": {
+            "type": "object_t",
+            "description": "The geographical location associated with a user. This is typically the user's usual work location.",
+            "requirement": "optional",
+            "caption": "Geo Location",
+            "object_name": "Geo Location",
+            "object_type": "location",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "labels": {
+            "type": "string_t",
+            "description": "The labels associated with the user. For example in AD this could be the <code>userType</code>, <code>employeeType</code>. For example: <code>Member, Employee</code>.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Labels",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "manager": {
+            "type": "object_t",
+            "description": "The user's manager. This helps in understanding an org hierarchy. This should only ever be populated once in an event. I.e. there should not be a manager's manager in an event.",
+            "requirement": "optional",
+            "caption": "Manager",
+            "object_name": "User",
+            "object_type": "user",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "cost_center": {
+            "type": "string_t",
+            "description": "The cost center associated with the user.",
+            "requirement": "optional",
+            "caption": "Cost Center",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "created_time": {
+            "type": "timestamp_t",
+            "description": "The timestamp when the user was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "deleted_time": {
+            "type": "timestamp_t",
+            "description": "The timestamp when the user was deleted. In Active Directory (AD), when a user is deleted they are moved to a temporary container and then removed after 30 days. So, this field can be populated even after a user is deleted for the next 30 days.",
+            "requirement": "optional",
+            "caption": "Deleted Time",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "email_addrs": {
+            "type": "email_t",
+            "description": "A list of additional email addresses for the user.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Email Addresses",
+            "type_name": "Email Address",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "employee_uid": {
+            "type": "string_t",
+            "description": "The employee identifier assigned to the user by the organization.",
+            "requirement": "optional",
+            "caption": "Employee ID",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "given_name": {
+            "type": "string_t",
+            "description": "The given or first name of the user.",
+            "requirement": "optional",
+            "caption": "Given Name",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "hire_time": {
+            "type": "timestamp_t",
+            "description": "The timestamp when the user was or will be hired by the organization.",
+            "requirement": "optional",
+            "caption": "Hire Time",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "job_title": {
+            "type": "string_t",
+            "description": "The user's job title.",
+            "requirement": "optional",
+            "caption": "Job Title",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "last_login_time": {
+            "type": "timestamp_t",
+            "description": "The last time when the user logged in.",
+            "requirement": "optional",
+            "caption": "Last Login",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "ldap_cn": {
+            "type": "string_t",
+            "description": "The LDAP and X.500 <code>commonName</code> attribute, typically the full name of the person. For example, <code>John Doe</code>.",
+            "requirement": "optional",
+            "caption": "LDAP Common Name",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "ldap_dn": {
+            "type": "string_t",
+            "description": "The X.500 Distinguished Name (DN) is a structured string that uniquely identifies an entry, such as a user, in an X.500 directory service For example, <code>cn=John Doe,ou=People,dc=example,dc=com</code>.",
+            "requirement": "optional",
+            "caption": "LDAP Distinguished Name",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "leave_time": {
+            "type": "timestamp_t",
+            "description": "The timestamp when the user left or will be leaving the organization.",
+            "requirement": "optional",
+            "caption": "Leave Time",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "modified_time": {
+            "type": "timestamp_t",
+            "description": "The timestamp when the user entry was last modified.",
+            "requirement": "optional",
+            "caption": "Modified Time",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "office_location": {
+            "type": "string_t",
+            "description": "The primary office location associated with the user. This could be any string and isn't a specific address. For example, <code>South East Virtual</code>.",
+            "requirement": "optional",
+            "caption": "Office Location",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "surname": {
+            "type": "string_t",
+            "description": "The last or family name for the user.",
+            "requirement": "optional",
+            "caption": "Surname",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "deleted_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The timestamp when the user was deleted. In Active Directory (AD), when a user is deleted they are moved to a temporary container and then removed after 30 days. So, this field can be populated even after a user is deleted for the next 30 days.",
+            "requirement": "optional",
+            "caption": "Deleted Time",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "leave_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The timestamp when the user left or will be leaving the organization.",
+            "requirement": "optional",
+            "caption": "Leave Time",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "modified_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The timestamp when the user entry was last modified.",
+            "requirement": "optional",
+            "caption": "Modified Time",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "hire_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The timestamp when the user was or will be hired by the organization.",
+            "requirement": "optional",
+            "caption": "Hire Time",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "created_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The timestamp when the user was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "last_login_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The last time when the user logged in.",
+            "requirement": "optional",
+            "caption": "Last Login",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        }
+      ],
+      "name": "ldap_person",
+      "description": "The additional LDAP attributes that describe a person.",
+      "extends": "object",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "LDAP Person"
+    },
+    "organization": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the organization. For example, Widget, Inc.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the organization. For example, its Active Directory or AWS Org ID.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        },
+        {
+          "ou_name": {
+            "type": "string_t",
+            "description": "The name of the organizational unit, within an organization.  For example, Finance, IT, R&D",
+            "requirement": "recommended",
+            "caption": "Org Unit Name",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        },
+        {
+          "ou_uid": {
+            "type": "string_t",
+            "description": "The alternate identifier for an entity's unique identifier. For example, its Active Directory OU DN or AWS OU ID.",
+            "requirement": "optional",
+            "caption": "Org Unit ID",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        }
+      ],
+      "name": "organization",
+      "description": "The Organization object describes characteristics of an organization or company and its division if any.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Organization"
+    }
+  },
+  "profiles": [
+    "datetime"
+  ],
+  "caption": "LDAP Person"
+}

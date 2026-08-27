@@ -1,0 +1,54 @@
+{
+  "attributes": [
+    {
+      "name": {
+        "type": "string_t",
+        "description": "The name of the organization. For example, Widget, Inc.",
+        "requirement": "recommended",
+        "caption": "Name",
+        "type_name": "String",
+        "_source": "organization"
+      }
+    },
+    {
+      "uid": {
+        "type": "string_t",
+        "description": "The unique identifier of the organization. For example, its Active Directory or AWS Org ID.",
+        "requirement": "recommended",
+        "caption": "Unique ID",
+        "type_name": "String",
+        "_source": "organization"
+      }
+    },
+    {
+      "ou_name": {
+        "type": "string_t",
+        "description": "The name of the organizational unit, within an organization.  For example, Finance, IT, R&D",
+        "requirement": "recommended",
+        "caption": "Org Unit Name",
+        "type_name": "String",
+        "_source": "organization"
+      }
+    },
+    {
+      "ou_uid": {
+        "type": "string_t",
+        "description": "The alternate identifier for an entity's unique identifier. For example, its Active Directory OU DN or AWS OU ID.",
+        "requirement": "optional",
+        "caption": "Org Unit ID",
+        "type_name": "String",
+        "_source": "organization"
+      }
+    }
+  ],
+  "name": "organization",
+  "description": "The Organization object describes characteristics of an organization or company and its division if any.",
+  "extends": "_entity",
+  "constraints": {
+    "at_least_one": [
+      "name",
+      "uid"
+    ]
+  },
+  "caption": "Organization"
+}

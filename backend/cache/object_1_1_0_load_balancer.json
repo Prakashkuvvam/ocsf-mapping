@@ -1,0 +1,1651 @@
+{
+  "attributes": [
+    {
+      "code": {
+        "type": "integer_t",
+        "description": "The numeric response status code detailing the connection from the load balancer to the destination target.",
+        "requirement": "recommended",
+        "caption": "Response Code",
+        "type_name": "Integer",
+        "_source": "load_balancer"
+      }
+    },
+    {
+      "message": {
+        "type": "string_t",
+        "description": "The load balancer message.",
+        "requirement": "optional",
+        "caption": "Message",
+        "type_name": "String",
+        "_source": "load_balancer"
+      }
+    },
+    {
+      "name": {
+        "type": "string_t",
+        "description": "The name of the load balancer.",
+        "requirement": "recommended",
+        "caption": "Name",
+        "type_name": "String",
+        "_source": "load_balancer"
+      }
+    },
+    {
+      "uid": {
+        "type": "string_t",
+        "description": "The unique identifier for the load balancer.",
+        "requirement": "recommended",
+        "caption": "Unique ID",
+        "type_name": "String",
+        "_source": "load_balancer"
+      }
+    },
+    {
+      "metrics": {
+        "type": "object_t",
+        "description": "General purpose metrics associated with the load balancer.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Metrics",
+        "object_name": "Metric",
+        "object_type": "metric",
+        "_source": "load_balancer"
+      }
+    },
+    {
+      "classification": {
+        "type": "string_t",
+        "description": "The request classification as defined by the load balancer.",
+        "requirement": "optional",
+        "caption": "Classification",
+        "type_name": "String",
+        "_source": "load_balancer"
+      }
+    },
+    {
+      "dst_endpoint": {
+        "type": "object_t",
+        "description": "The destination to which the load balancer is distributing traffic.",
+        "requirement": "recommended",
+        "caption": "Destination Endpoint",
+        "object_name": "Network Endpoint",
+        "object_type": "network_endpoint",
+        "_source": "load_balancer"
+      }
+    },
+    {
+      "endpoint_connections": {
+        "type": "object_t",
+        "description": "An object detailing the load balancer connection attempts and responses.",
+        "is_array": true,
+        "requirement": "recommended",
+        "caption": "Endpoint Connections",
+        "object_name": "Endpoint Connection",
+        "object_type": "endpoint_connection",
+        "_source": "load_balancer"
+      }
+    },
+    {
+      "error_message": {
+        "type": "string_t",
+        "description": "The load balancer error message.",
+        "requirement": "optional",
+        "caption": "Error Message",
+        "type_name": "String",
+        "_source": "load_balancer"
+      }
+    },
+    {
+      "status_detail": {
+        "type": "string_t",
+        "description": "The status detail contains additional status information about the load balancer distribution event.",
+        "requirement": "optional",
+        "caption": "Status Detail",
+        "type_name": "String",
+        "_source": "load_balancer"
+      }
+    }
+  ],
+  "name": "load_balancer",
+  "description": "The load balancer object describes the load balancer entity and contains additional information regarding the distribution of traffic across a network.",
+  "extends": "_entity",
+  "objects": {
+    "display": {
+      "attributes": [
+        {
+          "color_depth": {
+            "type": "integer_t",
+            "description": "The numeric color depth.",
+            "requirement": "optional",
+            "caption": "Color Depth",
+            "type_name": "Integer",
+            "_source": "display"
+          }
+        },
+        {
+          "physical_height": {
+            "type": "integer_t",
+            "description": "The numeric physical height of display.",
+            "requirement": "optional",
+            "caption": "Physical Height",
+            "type_name": "Integer",
+            "_source": "display"
+          }
+        },
+        {
+          "physical_orientation": {
+            "type": "integer_t",
+            "description": "The numeric physical orientation of display.",
+            "requirement": "optional",
+            "caption": "Physical Orientation",
+            "type_name": "Integer",
+            "_source": "display"
+          }
+        },
+        {
+          "physical_width": {
+            "type": "integer_t",
+            "description": "The numeric physical width of display.",
+            "requirement": "optional",
+            "caption": "Physical Width",
+            "type_name": "Integer",
+            "_source": "display"
+          }
+        },
+        {
+          "scale_factor": {
+            "type": "integer_t",
+            "description": "The numeric scale factor of display.",
+            "requirement": "optional",
+            "caption": "Scale Factor",
+            "type_name": "Integer",
+            "_source": "display"
+          }
+        }
+      ],
+      "name": "display",
+      "description": "The Display object contains information about the physical or virtual display connected to a computer system.",
+      "extends": "object",
+      "caption": "Display"
+    },
+    "os": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The operating system name.",
+            "requirement": "required",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "os"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The type of the operating system.",
+            "requirement": "optional",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "os",
+            "_sibling_of": "type_id"
+          }
+        },
+        {
+          "version": {
+            "type": "string_t",
+            "description": "The version of the OS running on the device that originated the event. For example: \"Windows 10\", \"OS X 10.7\", or \"iOS 9\".",
+            "requirement": "optional",
+            "caption": "Version",
+            "type_name": "String",
+            "_source": "os"
+          }
+        },
+        {
+          "build": {
+            "type": "string_t",
+            "description": "The operating system build number.",
+            "requirement": "optional",
+            "caption": "OS Build",
+            "type_name": "String",
+            "_source": "os"
+          }
+        },
+        {
+          "country": {
+            "type": "string_t",
+            "description": "The operating system country code, as defined by the ISO 3166-1 standard (Alpha-2 code). For the complete list of country codes, see <a target='_blank' href='https://www.iso.org/obp/ui/#iso:pub:PUB500001:en'>ISO 3166-1 alpha-2 codes</a>.",
+            "requirement": "optional",
+            "caption": "Country",
+            "type_name": "String",
+            "_source": "os"
+          }
+        },
+        {
+          "type_id": {
+            "type": "integer_t",
+            "enum": {
+              "99": {
+                "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The type is unknown.",
+                "caption": "Unknown"
+              },
+              "101": {
+                "caption": "Windows Mobile"
+              },
+              "100": {
+                "caption": "Windows"
+              },
+              "200": {
+                "caption": "Linux"
+              },
+              "201": {
+                "caption": "Android"
+              },
+              "300": {
+                "caption": "macOS"
+              },
+              "301": {
+                "caption": "iOS"
+              },
+              "302": {
+                "caption": "iPadOS"
+              },
+              "400": {
+                "caption": "Solaris"
+              },
+              "401": {
+                "caption": "AIX"
+              },
+              "402": {
+                "caption": "HP-UX"
+              }
+            },
+            "description": "The type identifier of the operating system.",
+            "requirement": "required",
+            "caption": "Type ID",
+            "type_name": "Integer",
+            "sibling": "type",
+            "_source": "os"
+          }
+        },
+        {
+          "lang": {
+            "type": "string_t",
+            "description": "The two letter lower case language codes, as defined by <a target='_blank' href='https://en.wikipedia.org/wiki/ISO_639-1'>ISO 639-1</a>. For example: <code>en</code> (English), <code>de</code> (German), or <code>fr</code> (French).",
+            "requirement": "optional",
+            "caption": "Language",
+            "type_name": "String",
+            "_source": "os"
+          }
+        },
+        {
+          "cpe_name": {
+            "type": "string_t",
+            "description": "The Common Platform Enumeration (CPE) name as described by (<a target='_blank' href='https://nvd.nist.gov/products/cpe'>NIST</a>) For example: <code>cpe:/a:apple:safari:16.2</code>.",
+            "requirement": "optional",
+            "caption": "The product CPE identifier",
+            "type_name": "String",
+            "_source": "os"
+          }
+        },
+        {
+          "cpu_bits": {
+            "type": "integer_t",
+            "description": "The cpu architecture, the number of bits used for addressing in memory. For example: <code>32</code> or <code>64</code>.",
+            "requirement": "optional",
+            "caption": "CPU Bits",
+            "type_name": "Integer",
+            "_source": "os"
+          }
+        },
+        {
+          "edition": {
+            "type": "string_t",
+            "description": "The operating system edition. For example: <code>Professional</code>.",
+            "requirement": "optional",
+            "caption": "OS Edition",
+            "type_name": "String",
+            "_source": "os"
+          }
+        },
+        {
+          "sp_name": {
+            "type": "string_t",
+            "description": "The name of the latest Service Pack.",
+            "requirement": "optional",
+            "caption": "OS Service Pack",
+            "type_name": "String",
+            "_source": "os"
+          }
+        },
+        {
+          "sp_ver": {
+            "type": "integer_t",
+            "description": "The version number of the latest Service Pack.",
+            "requirement": "optional",
+            "caption": "OS Service Pack Version",
+            "type_name": "Integer",
+            "_source": "os"
+          }
+        }
+      ],
+      "name": "os",
+      "description": "The Operating System (OS) object describes characteristics of an OS, such as Linux or Windows. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:OperatingSystem/'>d3f:OperatingSystem</a>.",
+      "extends": "object",
+      "caption": "Operating System (OS)"
+    },
+    "location": {
+      "attributes": [
+        {
+          "desc": {
+            "type": "string_t",
+            "description": "The description of the geographical location.",
+            "requirement": "optional",
+            "caption": "Description",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "city": {
+            "type": "string_t",
+            "description": "The name of the city.",
+            "requirement": "recommended",
+            "caption": "City",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "country": {
+            "type": "string_t",
+            "description": "The ISO 3166-1 Alpha-2 country code. For the complete list of country codes see <a target='_blank' href='https://www.iso.org/obp/ui/#iso:pub:PUB500001:en' >ISO 3166-1 alpha-2 codes</a>.<p><b>Note:</b> The two letter country code should be capitalized. For example: <code>US</code> or <code>CA</code>.</p>",
+            "requirement": "recommended",
+            "caption": "Country",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "coordinates": {
+            "type": "float_t",
+            "description": "A two-element array, containing a longitude/latitude pair. The format conforms with <a target='_blank' href='https://geojson.org'>GeoJSON</a>. For example: <code>[-73.983, 40.719]</code>.",
+            "is_array": true,
+            "requirement": "recommended",
+            "caption": "Coordinates",
+            "type_name": "Float",
+            "_source": "location"
+          }
+        },
+        {
+          "continent": {
+            "type": "string_t",
+            "description": "The name of the continent.",
+            "requirement": "recommended",
+            "caption": "Continent",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "is_on_premises": {
+            "type": "boolean_t",
+            "description": "The indication of whether the location is on premises.",
+            "requirement": "optional",
+            "caption": "On Premises",
+            "type_name": "Boolean",
+            "_source": "location"
+          }
+        },
+        {
+          "isp": {
+            "type": "string_t",
+            "description": "The name of the Internet Service Provider (ISP).",
+            "requirement": "optional",
+            "caption": "ISP",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "postal_code": {
+            "type": "string_t",
+            "description": "The postal code of the location.",
+            "requirement": "optional",
+            "caption": "Postal Code",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "provider": {
+            "type": "string_t",
+            "description": "The provider of the geographical location data.",
+            "requirement": "optional",
+            "caption": "Provider",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "region": {
+            "type": "string_t",
+            "description": "The alphanumeric code that identifies the principal subdivision (e.g. province or state) of the country. Region codes are defined at <a target='_blank' href='https://www.iso.org/iso-3166-country-codes.html'>ISO 3166-2</a> and have a limit of three characters. For example, see <a target='_blank' href='https://www.iso.org/obp/ui/#iso:code:3166:US'>the region codes for the US</a>.",
+            "requirement": "optional",
+            "caption": "Region",
+            "type_name": "String",
+            "_source": "location"
+          }
+        }
+      ],
+      "name": "location",
+      "description": "The Geo Location object describes a geographical location, usually associated with an IP address. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:PhysicalLocation/'>d3f:PhysicalLocation</a>.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "coordinates",
+          "city",
+          "country",
+          "postal_code",
+          "region"
+        ]
+      },
+      "caption": "Geo Location",
+      "observable": 26
+    },
+    "image": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The image name. For example: <code>elixir</code>.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "tag": {
+            "type": "string_t",
+            "description": "The image tag. For example: <code>1.11-alpine</code>.",
+            "requirement": "optional",
+            "caption": "Image Tag",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "path": {
+            "type": "string_t",
+            "description": "The full path to the image file.",
+            "requirement": "optional",
+            "caption": "Path",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique image ID. For example: <code>77af4d6b9913</code>.",
+            "requirement": "required",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "labels": {
+            "type": "string_t",
+            "description": "The image labels.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Labels",
+            "type_name": "String",
+            "_source": "image"
+          }
+        }
+      ],
+      "name": "image",
+      "description": "The Image object provides a description of a specific Virtual Machine (VM) or Container image. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:ContainerImage/'>d3f:ContainerImage</a>.",
+      "extends": "_entity",
+      "constraints": {},
+      "caption": "Image"
+    },
+    "fingerprint": {
+      "attributes": [
+        {
+          "value": {
+            "type": "file_hash_t",
+            "description": "The digital fingerprint value.",
+            "requirement": "required",
+            "caption": "Value",
+            "type_name": "String",
+            "_source": "fingerprint"
+          }
+        },
+        {
+          "algorithm": {
+            "type": "string_t",
+            "description": "The hash algorithm used to create the digital fingerprint, normalized to the caption of 'algorithm_id'. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Algorithm",
+            "type_name": "String",
+            "_source": "fingerprint",
+            "_sibling_of": "algorithm_id"
+          }
+        },
+        {
+          "algorithm_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+                "caption": "SHA-256"
+              },
+              "6": {
+                "description": "The TLSH fuzzy hashing algorithm.",
+                "caption": "TLSH"
+              },
+              "99": {
+                "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The algorithm is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+                "caption": "MD5"
+              },
+              "2": {
+                "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+                "caption": "SHA-1"
+              },
+              "4": {
+                "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+                "caption": "SHA-512"
+              },
+              "5": {
+                "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+                "caption": "CTPH"
+              },
+              "7": {
+                "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+                "caption": "quickXorHash"
+              }
+            },
+            "description": "The identifier of the normalized hash algorithm, which was used to create the digital fingerprint.",
+            "requirement": "required",
+            "caption": "Algorithm ID",
+            "type_name": "Integer",
+            "sibling": "algorithm",
+            "_source": "fingerprint"
+          }
+        }
+      ],
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a digital fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key or file content. It contains the algorithm and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "caption": "Fingerprint",
+      "observable": 30
+    },
+    "container": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The container name.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "runtime": {
+            "type": "string_t",
+            "description": "The backend running the container, such as containerd or cri-o.",
+            "requirement": "optional",
+            "caption": "Runtime",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "size": {
+            "type": "long_t",
+            "description": "The size of the container image.",
+            "requirement": "recommended",
+            "caption": "Size",
+            "type_name": "Long",
+            "_source": "container"
+          }
+        },
+        {
+          "tag": {
+            "type": "string_t",
+            "description": "The tag used by the container. It can indicate version, format, OS.",
+            "requirement": "optional",
+            "caption": "Image Tag",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The full container unique identifier for this instantiation of the container. For example: <code>ac2ea168264a08f9aaca0dfc82ff3551418dfd22d02b713142a6843caa2f61bf</code>.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "image": {
+            "type": "object_t",
+            "description": "The container image used as a template to run the container.",
+            "requirement": "recommended",
+            "caption": "Image",
+            "object_name": "Image",
+            "object_type": "image",
+            "_source": "container"
+          }
+        },
+        {
+          "hash": {
+            "type": "object_t",
+            "description": "Commit hash of image created for docker or the SHA256 hash of the container. For example: <code>13550340a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de</code>.",
+            "requirement": "recommended",
+            "caption": "Hash",
+            "object_name": "Fingerprint",
+            "object_type": "fingerprint",
+            "_source": "container"
+          }
+        },
+        {
+          "network_driver": {
+            "type": "string_t",
+            "description": "The network driver used by the container. For example, bridge, overlay, host, none, etc.",
+            "requirement": "optional",
+            "caption": "Network Driver",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "orchestrator": {
+            "type": "string_t",
+            "description": "The orchestrator managing the container, such as ECS, EKS, K8s, or OpenShift.",
+            "requirement": "optional",
+            "caption": "Orchestrator",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "pod_uuid": {
+            "type": "uuid_t",
+            "description": "The unique identifier of the pod (or equivalent) that the container is executing on.",
+            "requirement": "optional",
+            "caption": "Pod UUID",
+            "type_name": "UUID",
+            "_source": "container"
+          }
+        }
+      ],
+      "name": "container",
+      "description": "The Container object describes an instance of a specific container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "uid",
+          "name"
+        ]
+      },
+      "caption": "Container",
+      "observable": 27
+    },
+    "keyboard_info": {
+      "attributes": [
+        {
+          "function_keys": {
+            "type": "integer_t",
+            "description": "The number of function keys on client keyboard.",
+            "requirement": "optional",
+            "caption": "Function Keys",
+            "type_name": "Integer",
+            "_source": "keyboard_info"
+          }
+        },
+        {
+          "ime": {
+            "type": "string_t",
+            "description": "The Input Method Editor (IME) file name.",
+            "requirement": "optional",
+            "caption": "IME",
+            "type_name": "String",
+            "_source": "keyboard_info"
+          }
+        },
+        {
+          "keyboard_layout": {
+            "type": "string_t",
+            "description": "The keyboard locale identifier name (e.g., en-US).",
+            "requirement": "optional",
+            "caption": "Keyboard Layout",
+            "type_name": "String",
+            "_source": "keyboard_info"
+          }
+        },
+        {
+          "keyboard_subtype": {
+            "type": "integer_t",
+            "description": "The keyboard numeric code.",
+            "requirement": "optional",
+            "caption": "Keyboard Subtype",
+            "type_name": "Integer",
+            "_source": "keyboard_info"
+          }
+        },
+        {
+          "keyboard_type": {
+            "type": "string_t",
+            "description": "The keyboard type (e.g., xt, ico).",
+            "requirement": "optional",
+            "caption": "Keyboard Type",
+            "type_name": "String",
+            "_source": "keyboard_info"
+          }
+        }
+      ],
+      "name": "keyboard_info",
+      "description": "The Keyboard Information object contains details and attributes related to a computer or device keyboard. It encompasses information that describes the characteristics, capabilities, and configuration of the keyboard.",
+      "extends": "object",
+      "caption": "Keyboard Information"
+    },
+    "network_endpoint": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The short name of the endpoint.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "port": {
+            "type": "port_t",
+            "description": "The port used for communication within the network connection.",
+            "requirement": "recommended",
+            "caption": "Port",
+            "type_name": "Port",
+            "_source": "network_endpoint"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The network endpoint type. For example: <code>unknown</code>, <code>server</code>, <code>desktop</code>, <code>laptop</code>, <code>tablet</code>, <code>mobile</code>, <code>virtual</code>, <code>browser</code>, or <code>other</code>.",
+            "requirement": "optional",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "network_endpoint",
+            "_sibling_of": "type_id"
+          }
+        },
+        {
+          "os": {
+            "type": "object_t",
+            "description": "The endpoint operating system.",
+            "requirement": "optional",
+            "caption": "OS",
+            "object_name": "Operating System (OS)",
+            "object_type": "os",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "domain": {
+            "type": "string_t",
+            "description": "The name of the domain.",
+            "requirement": "optional",
+            "caption": "Domain",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "ip": {
+            "type": "ip_t",
+            "description": "The IP address of the endpoint, in either IPv4 or IPv6 format.",
+            "requirement": "recommended",
+            "caption": "IP Address",
+            "type_name": "IP Address",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "location": {
+            "type": "object_t",
+            "description": "The geographical location of the endpoint.",
+            "requirement": "optional",
+            "caption": "Geo Location",
+            "object_name": "Geo Location",
+            "object_type": "location",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "hostname": {
+            "type": "hostname_t",
+            "description": "The fully qualified name of the endpoint.",
+            "requirement": "recommended",
+            "caption": "Hostname",
+            "type_name": "Hostname",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the endpoint.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "mac": {
+            "type": "mac_t",
+            "description": "The Media Access Control (MAC) address of the endpoint.",
+            "requirement": "optional",
+            "caption": "MAC Address",
+            "type_name": "MAC Address",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "type_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:LaptopComputer/'>laptop computer</a>.",
+                "caption": "Laptop"
+              },
+              "6": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:VirtualizationSoftware/'>virtual machine</a>.",
+                "caption": "Virtual"
+              },
+              "99": {
+                "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The type is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Server/'>server</a>.",
+                "caption": "Server"
+              },
+              "2": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:DesktopComputer/'>desktop computer</a>.",
+                "caption": "Desktop"
+              },
+              "10": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Switch/'>networking switch</a>.",
+                "caption": "Switch"
+              },
+              "4": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:TabletComputer/'>tablet computer</a>.",
+                "caption": "Tablet"
+              },
+              "5": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:MobilePhone/'>mobile phone</a>.",
+                "caption": "Mobile"
+              },
+              "7": {
+                "description": "A <a target='_blank' href='https://www.techtarget.com/iotagenda/definition/IoT-device'>IOT (Internet of Things) device</a>.",
+                "caption": "IOT"
+              },
+              "8": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Browser/'>web browser</a>.",
+                "caption": "Browser"
+              },
+              "9": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Firewall/'>networking firewall</a>.",
+                "caption": "Firewall"
+              },
+              "11": {
+                "description": "A <a target='_blank' href='https://en.wikipedia.org/wiki/Ethernet_hub'>networking hub</a>.",
+                "caption": "Hub"
+              }
+            },
+            "description": "The network endpoint type ID.",
+            "requirement": "recommended",
+            "caption": "Type ID",
+            "type_name": "Integer",
+            "sibling": "type",
+            "_source": "network_endpoint"
+          }
+        },
+        {
+          "container": {
+            "profile": "container",
+            "type": "object_t",
+            "description": "The information describing an instance of a container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+            "group": "context",
+            "requirement": "recommended",
+            "caption": "Container",
+            "object_name": "Container",
+            "object_type": "container",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "hw_info": {
+            "type": "object_t",
+            "description": "The endpoint hardware information.",
+            "requirement": "optional",
+            "caption": "Hardware Info",
+            "object_name": "Device Hardware Info",
+            "object_type": "device_hw_info",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "instance_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of a VM instance.",
+            "requirement": "recommended",
+            "caption": "Instance ID",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "interface_name": {
+            "type": "string_t",
+            "description": "The name of the network interface (e.g. eth2).",
+            "requirement": "recommended",
+            "caption": "Network Interface Name",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "interface_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the network interface.",
+            "requirement": "recommended",
+            "caption": "Network Interface ID",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "intermediate_ips": {
+            "type": "ip_t",
+            "description": "The intermediate IP Addresses. For example, the IP addresses in the HTTP X-Forwarded-For header.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Intermediate IP Addresses",
+            "type_name": "IP Address",
+            "_source": "network_endpoint"
+          }
+        },
+        {
+          "namespace_pid": {
+            "profile": "container",
+            "type": "integer_t",
+            "description": "If running under a process namespace (such as in a container), the process identifier within that process namespace.",
+            "group": "context",
+            "requirement": "recommended",
+            "caption": "Namespace PID",
+            "type_name": "Integer",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "proxy_endpoint": {
+            "type": "object_t",
+            "description": "The network proxy information pertaining to a specific endpoint. This can be used to describe information pertaining to network address translation (NAT).",
+            "requirement": "optional",
+            "caption": "Proxy Endpoint",
+            "object_name": "Network Proxy Endpoint",
+            "object_type": "network_proxy",
+            "_source": "network_endpoint"
+          }
+        },
+        {
+          "subnet_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of a virtual subnet.",
+            "requirement": "optional",
+            "caption": "Subnet UID",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "svc_name": {
+            "type": "string_t",
+            "description": "The service name in service-to-service connections. For example, AWS VPC logs the pkt-src-aws-service and pkt-dst-aws-service fields identify the connection is coming from or going to an AWS service.",
+            "requirement": "recommended",
+            "caption": "Service Name",
+            "type_name": "String",
+            "_source": "network_endpoint"
+          }
+        },
+        {
+          "vlan_uid": {
+            "type": "string_t",
+            "description": "The Virtual LAN identifier.",
+            "requirement": "optional",
+            "caption": "VLAN",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "vpc_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the Virtual Private Cloud (VPC).",
+            "requirement": "optional",
+            "caption": "VPC UID",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "zone": {
+            "type": "string_t",
+            "description": "The network zone or LAN segment.",
+            "requirement": "optional",
+            "caption": "Network Zone",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        }
+      ],
+      "name": "network_endpoint",
+      "description": "The Network Endpoint object describes characteristics of a network endpoint. These can be a source or destination of a network connection.",
+      "extends": "endpoint",
+      "constraints": {
+        "at_least_one": [
+          "ip",
+          "uid",
+          "name",
+          "hostname",
+          "svc_name",
+          "instance_uid",
+          "interface_uid",
+          "interface_name"
+        ]
+      },
+      "profiles": [
+        "container"
+      ],
+      "caption": "Network Endpoint",
+      "observable": 20
+    },
+    "network_proxy": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The short name of the endpoint.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "port": {
+            "type": "port_t",
+            "description": "The port used for communication within the network connection.",
+            "requirement": "recommended",
+            "caption": "Port",
+            "type_name": "Port",
+            "_source": "network_endpoint"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The network endpoint type. For example: <code>unknown</code>, <code>server</code>, <code>desktop</code>, <code>laptop</code>, <code>tablet</code>, <code>mobile</code>, <code>virtual</code>, <code>browser</code>, or <code>other</code>.",
+            "requirement": "optional",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "network_endpoint",
+            "_sibling_of": "type_id"
+          }
+        },
+        {
+          "os": {
+            "type": "object_t",
+            "description": "The endpoint operating system.",
+            "requirement": "optional",
+            "caption": "OS",
+            "object_name": "Operating System (OS)",
+            "object_type": "os",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "domain": {
+            "type": "string_t",
+            "description": "The name of the domain.",
+            "requirement": "optional",
+            "caption": "Domain",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "ip": {
+            "type": "ip_t",
+            "description": "The IP address of the endpoint, in either IPv4 or IPv6 format.",
+            "requirement": "recommended",
+            "caption": "IP Address",
+            "type_name": "IP Address",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "location": {
+            "type": "object_t",
+            "description": "The geographical location of the endpoint.",
+            "requirement": "optional",
+            "caption": "Geo Location",
+            "object_name": "Geo Location",
+            "object_type": "location",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "hostname": {
+            "type": "hostname_t",
+            "description": "The fully qualified name of the endpoint.",
+            "requirement": "recommended",
+            "caption": "Hostname",
+            "type_name": "Hostname",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the endpoint.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "mac": {
+            "type": "mac_t",
+            "description": "The Media Access Control (MAC) address of the endpoint.",
+            "requirement": "optional",
+            "caption": "MAC Address",
+            "type_name": "MAC Address",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "type_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:LaptopComputer/'>laptop computer</a>.",
+                "caption": "Laptop"
+              },
+              "6": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:VirtualizationSoftware/'>virtual machine</a>.",
+                "caption": "Virtual"
+              },
+              "99": {
+                "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The type is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Server/'>server</a>.",
+                "caption": "Server"
+              },
+              "2": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:DesktopComputer/'>desktop computer</a>.",
+                "caption": "Desktop"
+              },
+              "10": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Switch/'>networking switch</a>.",
+                "caption": "Switch"
+              },
+              "4": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:TabletComputer/'>tablet computer</a>.",
+                "caption": "Tablet"
+              },
+              "5": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:MobilePhone/'>mobile phone</a>.",
+                "caption": "Mobile"
+              },
+              "7": {
+                "description": "A <a target='_blank' href='https://www.techtarget.com/iotagenda/definition/IoT-device'>IOT (Internet of Things) device</a>.",
+                "caption": "IOT"
+              },
+              "8": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Browser/'>web browser</a>.",
+                "caption": "Browser"
+              },
+              "9": {
+                "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Firewall/'>networking firewall</a>.",
+                "caption": "Firewall"
+              },
+              "11": {
+                "description": "A <a target='_blank' href='https://en.wikipedia.org/wiki/Ethernet_hub'>networking hub</a>.",
+                "caption": "Hub"
+              }
+            },
+            "description": "The network endpoint type ID.",
+            "requirement": "recommended",
+            "caption": "Type ID",
+            "type_name": "Integer",
+            "sibling": "type",
+            "_source": "network_endpoint"
+          }
+        },
+        {
+          "container": {
+            "profile": "container",
+            "type": "object_t",
+            "description": "The information describing an instance of a container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+            "group": "context",
+            "requirement": "recommended",
+            "caption": "Container",
+            "object_name": "Container",
+            "object_type": "container",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "hw_info": {
+            "type": "object_t",
+            "description": "The endpoint hardware information.",
+            "requirement": "optional",
+            "caption": "Hardware Info",
+            "object_name": "Device Hardware Info",
+            "object_type": "device_hw_info",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "instance_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of a VM instance.",
+            "requirement": "recommended",
+            "caption": "Instance ID",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "interface_name": {
+            "type": "string_t",
+            "description": "The name of the network interface (e.g. eth2).",
+            "requirement": "recommended",
+            "caption": "Network Interface Name",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "interface_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the network interface.",
+            "requirement": "recommended",
+            "caption": "Network Interface ID",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "intermediate_ips": {
+            "type": "ip_t",
+            "description": "The intermediate IP Addresses. For example, the IP addresses in the HTTP X-Forwarded-For header.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Intermediate IP Addresses",
+            "type_name": "IP Address",
+            "_source": "network_endpoint"
+          }
+        },
+        {
+          "namespace_pid": {
+            "profile": "container",
+            "type": "integer_t",
+            "description": "If running under a process namespace (such as in a container), the process identifier within that process namespace.",
+            "group": "context",
+            "requirement": "recommended",
+            "caption": "Namespace PID",
+            "type_name": "Integer",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "proxy_endpoint": {
+            "type": "object_t",
+            "description": "The network proxy information pertaining to a specific endpoint. This can be used to describe information pertaining to network address translation (NAT).",
+            "requirement": "optional",
+            "caption": "Proxy Endpoint",
+            "object_name": "Network Proxy Endpoint",
+            "object_type": "network_proxy",
+            "_source": "network_endpoint"
+          }
+        },
+        {
+          "subnet_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of a virtual subnet.",
+            "requirement": "optional",
+            "caption": "Subnet UID",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "svc_name": {
+            "type": "string_t",
+            "description": "The service name in service-to-service connections. For example, AWS VPC logs the pkt-src-aws-service and pkt-dst-aws-service fields identify the connection is coming from or going to an AWS service.",
+            "requirement": "recommended",
+            "caption": "Service Name",
+            "type_name": "String",
+            "_source": "network_endpoint"
+          }
+        },
+        {
+          "vlan_uid": {
+            "type": "string_t",
+            "description": "The Virtual LAN identifier.",
+            "requirement": "optional",
+            "caption": "VLAN",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "vpc_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the Virtual Private Cloud (VPC).",
+            "requirement": "optional",
+            "caption": "VPC UID",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        },
+        {
+          "zone": {
+            "type": "string_t",
+            "description": "The network zone or LAN segment.",
+            "requirement": "optional",
+            "caption": "Network Zone",
+            "type_name": "String",
+            "_source": "endpoint"
+          }
+        }
+      ],
+      "name": "network_proxy",
+      "description": "The network proxy endpoint object describes a proxy server, which acts as an intermediary between a client requesting a resource and the server providing that resource.  Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:ProxyServer/'>d3f:ProxyServer</a>.",
+      "extends": "network_endpoint",
+      "constraints": {
+        "at_least_one": [
+          "ip",
+          "uid",
+          "name",
+          "hostname",
+          "svc_name",
+          "instance_uid",
+          "interface_uid",
+          "interface_name"
+        ]
+      },
+      "profiles": [
+        "container"
+      ],
+      "caption": "Network Proxy Endpoint",
+      "observable": 20
+    },
+    "metric": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the metric.",
+            "requirement": "required",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "metric"
+          }
+        },
+        {
+          "value": {
+            "type": "string_t",
+            "description": "The value of the metric.",
+            "requirement": "required",
+            "caption": "Value",
+            "type_name": "String",
+            "_source": "metric"
+          }
+        }
+      ],
+      "name": "metric",
+      "description": "The Metric object defines a simple name/value pair entity for a metric.",
+      "extends": "object",
+      "caption": "Metric"
+    },
+    "device_hw_info": {
+      "attributes": [
+        {
+          "bios_date": {
+            "type": "string_t",
+            "description": "The BIOS date. For example: <code>03/31/16</code>.",
+            "requirement": "optional",
+            "caption": "BIOS Date",
+            "type_name": "String",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "bios_manufacturer": {
+            "type": "string_t",
+            "description": "The BIOS manufacturer. For example: <code>LENOVO</code>.",
+            "requirement": "optional",
+            "caption": "BIOS Manufacturer",
+            "type_name": "String",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "bios_ver": {
+            "type": "string_t",
+            "description": "The BIOS version. For example: <code>LENOVO G5ETA2WW (2.62)</code>.",
+            "requirement": "optional",
+            "caption": "BIOS Version",
+            "type_name": "String",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "chassis": {
+            "type": "string_t",
+            "description": "The chassis type describes the system enclosure or physical form factor. Such as the following examples for Windows <a target='_blank' href='https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-systemenclosure'>Windows Chassis Types</a>",
+            "requirement": "optional",
+            "caption": "Chassis",
+            "type_name": "String",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "cpu_bits": {
+            "type": "integer_t",
+            "description": "The cpu architecture, the number of bits used for addressing in memory. For example: <code>32</code> or <code>64</code>.",
+            "requirement": "optional",
+            "caption": "CPU Bits",
+            "type_name": "Integer",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "cpu_cores": {
+            "type": "integer_t",
+            "description": "The number of processor cores in all installed processors. For Example: <code>42</code>.",
+            "requirement": "optional",
+            "caption": "CPU Cores",
+            "type_name": "Integer",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "cpu_count": {
+            "type": "integer_t",
+            "description": "The number of physical processors on a system. For example: <code>1</code>.",
+            "requirement": "optional",
+            "caption": "CPU Count",
+            "type_name": "Integer",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "cpu_speed": {
+            "type": "integer_t",
+            "description": "The speed of the processor in Mhz. For Example: <code>4200</code>.",
+            "requirement": "optional",
+            "caption": "Processor Speed",
+            "type_name": "Integer",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "cpu_type": {
+            "type": "string_t",
+            "description": "The processor type. For example: <code>x86 Family 6 Model 37 Stepping 5</code>.",
+            "requirement": "optional",
+            "caption": "Processor Type",
+            "type_name": "String",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "desktop_display": {
+            "type": "object_t",
+            "description": "The desktop display affiliated with the event",
+            "requirement": "optional",
+            "caption": "Desktop Display",
+            "object_name": "Display",
+            "object_type": "display",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "keyboard_info": {
+            "type": "object_t",
+            "description": "The keyboard detailed information.",
+            "requirement": "optional",
+            "caption": "Keyboard Information",
+            "object_name": "Keyboard Information",
+            "object_type": "keyboard_info",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "ram_size": {
+            "type": "integer_t",
+            "description": "The total amount of installed RAM, in Megabytes. For example: <code>2048</code>.",
+            "requirement": "optional",
+            "caption": "RAM Size",
+            "type_name": "Integer",
+            "_source": "device_hw_info"
+          }
+        },
+        {
+          "serial_number": {
+            "type": "string_t",
+            "description": "The device manufacturer serial number.",
+            "requirement": "optional",
+            "caption": "Serial Number",
+            "type_name": "String",
+            "_source": "device_hw_info"
+          }
+        }
+      ],
+      "name": "device_hw_info",
+      "description": "The Device Hardware Information object contains details and specifications of the physical components that make up a device. This information provides an overview of the hardware capabilities, configuration, and characteristics of the device.",
+      "extends": "object",
+      "caption": "Device Hardware Info"
+    },
+    "endpoint_connection": {
+      "attributes": [
+        {
+          "code": {
+            "type": "integer_t",
+            "description": "A numerical response status code providing details about the connection.",
+            "requirement": "recommended",
+            "caption": "Response Code",
+            "type_name": "Integer",
+            "_source": "endpoint_connection"
+          }
+        },
+        {
+          "network_endpoint": {
+            "type": "object_t",
+            "description": "Provides characteristics of the network endpoint.",
+            "requirement": "recommended",
+            "caption": "Network Endpoint",
+            "object_name": "Network Endpoint",
+            "object_type": "network_endpoint",
+            "_source": "endpoint_connection"
+          }
+        }
+      ],
+      "name": "endpoint_connection",
+      "description": "The Endpoint Connection object contains information detailing a connection attempt to an endpoint.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "network_endpoint",
+          "code"
+        ]
+      },
+      "profiles": [
+        "container"
+      ],
+      "caption": "Endpoint Connection"
+    }
+  },
+  "constraints": {
+    "at_least_one": [
+      "name",
+      "uid"
+    ]
+  },
+  "profiles": [
+    "container"
+  ],
+  "caption": "Load Balancer"
+}

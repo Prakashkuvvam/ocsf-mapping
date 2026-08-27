@@ -1,0 +1,299 @@
+{
+  "attributes": {
+    "bytes_in": {
+      "type": "long_t",
+      "description": "The number of bytes sent from the destination to the source (inbound direction).",
+      "requirement": "optional",
+      "caption": "Bytes In",
+      "type_name": "Long"
+    },
+    "bytes_out": {
+      "type": "long_t",
+      "description": "The number of bytes sent from the source to the destination (outbound direction).",
+      "requirement": "optional",
+      "caption": "Bytes Out",
+      "type_name": "Long"
+    },
+    "chunks": {
+      "type": "long_t",
+      "description": "The total number of chunks transferred in both directions (sum of chunks_in and chunks_out).",
+      "requirement": "optional",
+      "caption": "Chunks",
+      "type_name": "Long"
+    },
+    "bytes": {
+      "type": "long_t",
+      "description": "The total number of bytes transferred in both directions (sum of bytes_in and bytes_out).",
+      "requirement": "recommended",
+      "caption": "Total Bytes",
+      "type_name": "Long"
+    },
+    "start_time": {
+      "type": "timestamp_t",
+      "description": "The start time of the observation or reporting period.",
+      "requirement": "optional",
+      "caption": "Start Time",
+      "type_name": "Timestamp"
+    },
+    "end_time": {
+      "type": "timestamp_t",
+      "description": "The end time of the observation or reporting period.",
+      "requirement": "optional",
+      "caption": "End Time",
+      "type_name": "Timestamp"
+    },
+    "start_time_dt": {
+      "type": "datetime_t",
+      "description": "The start time of the observation or reporting period.",
+      "requirement": "optional",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Start Time",
+      "type_name": "Datetime"
+    },
+    "end_time_dt": {
+      "type": "datetime_t",
+      "description": "The end time of the observation or reporting period.",
+      "requirement": "optional",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "End Time",
+      "type_name": "Datetime"
+    },
+    "bytes_missed": {
+      "type": "long_t",
+      "description": "The number of bytes that were missed during observation, typically due to packet loss or sampling limitations.",
+      "requirement": "optional",
+      "caption": "Bytes Missed",
+      "type_name": "Long"
+    },
+    "chunks_in": {
+      "type": "long_t",
+      "description": "The number of chunks sent from the destination to the source (inbound direction).",
+      "requirement": "optional",
+      "caption": "Chunks In",
+      "type_name": "Long"
+    },
+    "chunks_out": {
+      "type": "long_t",
+      "description": "The number of chunks sent from the source to the destination (outbound direction).",
+      "requirement": "optional",
+      "caption": "Chunks Out",
+      "type_name": "Long"
+    },
+    "packets": {
+      "type": "long_t",
+      "description": "The total number of packets transferred in both directions (sum of packets_in and packets_out).",
+      "requirement": "recommended",
+      "caption": "Total Packets",
+      "type_name": "Long"
+    },
+    "packets_in": {
+      "type": "long_t",
+      "description": "The number of packets sent from the destination to the source (inbound direction).",
+      "requirement": "optional",
+      "caption": "Packets In",
+      "type_name": "Long"
+    },
+    "packets_out": {
+      "type": "long_t",
+      "description": "The number of packets sent from the source to the destination (outbound direction).",
+      "requirement": "optional",
+      "caption": "Packets Out",
+      "type_name": "Long"
+    },
+    "timespan": {
+      "type": "object_t",
+      "description": "The time span object representing the duration of the observation or reporting period.",
+      "requirement": "optional",
+      "caption": "Time Span",
+      "object_type": "timespan",
+      "object_name": "Time Span"
+    }
+  },
+  "name": "network_traffic",
+  "description": "The Network Traffic object describes characteristics of network traffic over a time period. The metrics represent network data transferred between source and destination during an observation window.",
+  "extends": "object",
+  "objects": {
+    "timespan": {
+      "attributes": {
+        "type": {
+          "type": "string_t",
+          "description": "The type of time span duration the object represents.",
+          "requirement": "optional",
+          "caption": "Time Span Type",
+          "type_name": "String"
+        },
+        "start_time": {
+          "type": "timestamp_t",
+          "description": "The start time or beginning of the timespan's interval.",
+          "requirement": "recommended",
+          "caption": "Start Time",
+          "type_name": "Timestamp"
+        },
+        "duration": {
+          "type": "long_t",
+          "description": "The duration of the time span in milliseconds.",
+          "requirement": "recommended",
+          "caption": "Duration Milliseconds",
+          "type_name": "Long"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "caption": "Minutes"
+            },
+            "6": {
+              "caption": "Weeks"
+            },
+            "0": {
+              "description": "The type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "caption": "Milliseconds"
+            },
+            "2": {
+              "caption": "Seconds"
+            },
+            "99": {
+              "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "caption": "Hours"
+            },
+            "5": {
+              "caption": "Days"
+            },
+            "7": {
+              "caption": "Months"
+            },
+            "8": {
+              "caption": "Years"
+            },
+            "9": {
+              "description": "The <code>start_time</code> and <code>end_time</code> should be set.",
+              "caption": "Time Interval"
+            }
+          },
+          "description": "The normalized identifier for the time span duration type.",
+          "requirement": "recommended",
+          "caption": "Time Span Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "end_time": {
+          "type": "timestamp_t",
+          "description": "The end time or conclusion of the timespan's interval.",
+          "requirement": "recommended",
+          "caption": "End Time",
+          "type_name": "Timestamp"
+        },
+        "start_time_dt": {
+          "type": "datetime_t",
+          "description": "The start time or beginning of the timespan's interval.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Start Time",
+          "type_name": "Datetime"
+        },
+        "end_time_dt": {
+          "type": "datetime_t",
+          "description": "The end time or conclusion of the timespan's interval.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "End Time",
+          "type_name": "Datetime"
+        },
+        "duration_days": {
+          "type": "integer_t",
+          "description": "The duration of the time span in days.",
+          "requirement": "recommended",
+          "caption": "Duration Days",
+          "type_name": "Integer"
+        },
+        "duration_hours": {
+          "type": "integer_t",
+          "description": "The duration of the time span in hours.",
+          "requirement": "recommended",
+          "caption": "Duration Hours",
+          "type_name": "Integer"
+        },
+        "duration_mins": {
+          "type": "integer_t",
+          "description": "The duration of the time span in minutes.",
+          "requirement": "recommended",
+          "caption": "Duration Minutes",
+          "type_name": "Integer"
+        },
+        "duration_months": {
+          "type": "integer_t",
+          "description": "The duration of the time span in months.",
+          "requirement": "recommended",
+          "caption": "Duration Months",
+          "type_name": "Integer"
+        },
+        "duration_secs": {
+          "type": "integer_t",
+          "description": "The duration of the time span in seconds.",
+          "requirement": "recommended",
+          "caption": "Duration Seconds",
+          "type_name": "Integer"
+        },
+        "duration_weeks": {
+          "type": "integer_t",
+          "description": "The duration of the time span in weeks.",
+          "requirement": "recommended",
+          "caption": "Duration Weeks",
+          "type_name": "Integer"
+        },
+        "duration_years": {
+          "type": "integer_t",
+          "description": "The duration of the time span in years.",
+          "requirement": "recommended",
+          "caption": "Duration Years",
+          "type_name": "Integer"
+        }
+      },
+      "name": "timespan",
+      "description": "The Time Span object represents different time period durations. If a timespan is fractional, i.e. crosses one period, e.g. a week and 3 days, more than one may be populated since each member is of integral type. In that case <code>type_id</code> if present should be set to <code>Other.</code><P>A timespan may also be defined by its time interval boundaries, <code>start_time</code> and <code>end_time</code>.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "duration",
+          "duration_days",
+          "duration_hours",
+          "duration_mins",
+          "duration_months",
+          "duration_secs",
+          "duration_weeks",
+          "duration_years",
+          "end_time",
+          "start_time"
+        ]
+      },
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Time Span"
+    }
+  },
+  "references": [
+    {
+      "description": "D3FEND\u2122 Ontology d3f:NetworkTraffic",
+      "url": "https://d3fend.mitre.org/dao/artifact/d3f:NetworkTraffic/"
+    }
+  ],
+  "profiles": [
+    "datetime"
+  ],
+  "caption": "Network Traffic"
+}

@@ -1,0 +1,401 @@
+{
+  "attributes": {
+    "uuid": {
+      "type": "uuid_t",
+      "description": "The device manufacturer assigned universally unique hardware identifier. For SMBIOS compatible devices such as those running Linux and Windows, it is the UUID member of the System Information structure in the SMBIOS information. For macOS devices, it is the Hardware UUID (also known as IOPlatformUUID in the I/O Registry).",
+      "references": [
+        {
+          "description": "SMBIOS Specification",
+          "url": "https://www.dmtf.org/standards/smbios"
+        },
+        {
+          "description": "Linux DMI Table Decoder documentation",
+          "url": "https://linux.die.net/man/8/dmidecode"
+        },
+        {
+          "description": "Windows Win32_ComputerSystemProduct documentation",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-computersystemproduct"
+        },
+        {
+          "description": "Apple Wiki (Mac Hardware UUID)",
+          "url": "https://theapplewiki.com/wiki/UDID#Mac"
+        },
+        {
+          "description": "macOS I/O Registry source code reference to IOPlatformUUID",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/8d741a5de7ff4191bf97d57b9f54c2f6d4a15585/iokit/IOKit/IOKitKeys.h#L264-L265"
+        }
+      ],
+      "requirement": "optional",
+      "caption": "UUID",
+      "type_name": "UUID"
+    },
+    "bios_date": {
+      "type": "string_t",
+      "description": "The BIOS date. For example: <code>03/31/16</code>.",
+      "requirement": "optional",
+      "caption": "BIOS Date",
+      "type_name": "String"
+    },
+    "bios_manufacturer": {
+      "type": "string_t",
+      "description": "The BIOS manufacturer. For example: <code>LENOVO</code>.",
+      "requirement": "optional",
+      "caption": "BIOS Manufacturer",
+      "type_name": "String"
+    },
+    "bios_ver": {
+      "type": "string_t",
+      "description": "The BIOS version. For example: <code>LENOVO G5ETA2WW (2.62)</code>.",
+      "requirement": "optional",
+      "caption": "BIOS Version",
+      "type_name": "String"
+    },
+    "chassis": {
+      "type": "string_t",
+      "description": "The chassis type describes the system enclosure or physical form factor. Such as the following examples for Windows <a target='_blank' href='https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-systemenclosure'>Windows Chassis Types</a>",
+      "requirement": "optional",
+      "caption": "Chassis",
+      "type_name": "String"
+    },
+    "cpu_architecture": {
+      "type": "string_t",
+      "description": "The CPU architecture, normalized to the caption of the <code>cpu_architecture_id</code> value. In the case of <code>Other</code>, it is defined by the source.",
+      "requirement": "optional",
+      "caption": "CPU Architecture",
+      "type_name": "String"
+    },
+    "cpu_architecture_id": {
+      "type": "integer_t",
+      "enum": {
+        "3": {
+          "description": "CPU uses the RISC-V ISA. For bitness, refer to <code>cpu_bits</code>.",
+          "caption": "RISC-V"
+        },
+        "0": {
+          "description": "The CPU architecture is unknown.",
+          "caption": "Unknown"
+        },
+        "1": {
+          "description": "CPU uses the x86 ISA. For bitness, refer to <code>cpu_bits</code>.",
+          "caption": "x86"
+        },
+        "2": {
+          "description": "CPU uses the ARM ISA. For bitness, refer to <code>cpu_bits</code>.",
+          "caption": "ARM"
+        },
+        "99": {
+          "description": "The CPU architecture is not mapped. See the <code>cpu_architecture</code> attribute, which contains a data source specific value.",
+          "caption": "Other"
+        }
+      },
+      "description": "The normalized identifier of the CPU architecture.",
+      "requirement": "optional",
+      "caption": "CPU Architecture ID",
+      "sibling": "cpu_architecture",
+      "type_name": "Integer"
+    },
+    "cpu_bits": {
+      "type": "integer_t",
+      "description": "The cpu architecture, the number of bits used for addressing in memory. For example: <code>32</code> or <code>64</code>.",
+      "requirement": "optional",
+      "caption": "CPU Bits",
+      "type_name": "Integer"
+    },
+    "cpu_cores": {
+      "type": "integer_t",
+      "description": "The number of processor cores in all installed processors. For Example: <code>42</code>.",
+      "requirement": "optional",
+      "caption": "CPU Cores",
+      "type_name": "Integer"
+    },
+    "cpu_count": {
+      "type": "integer_t",
+      "description": "The number of physical processors on a system. For example: <code>1</code>.",
+      "requirement": "optional",
+      "caption": "CPU Count",
+      "type_name": "Integer"
+    },
+    "cpu_speed": {
+      "type": "integer_t",
+      "description": "The speed of the processor in Mhz. For Example: <code>4200</code>.",
+      "requirement": "optional",
+      "caption": "Processor Speed",
+      "type_name": "Integer"
+    },
+    "cpu_type": {
+      "type": "string_t",
+      "description": "The processor type. For example: <code>x86 Family 6 Model 37 Stepping 5</code>.",
+      "requirement": "optional",
+      "caption": "Processor Type",
+      "type_name": "String"
+    },
+    "desktop_display": {
+      "type": "object_t",
+      "description": "The desktop display affiliated with the event",
+      "requirement": "optional",
+      "caption": "Desktop Display",
+      "object_type": "display",
+      "object_name": "Display"
+    },
+    "gpu_count": {
+      "type": "integer_t",
+      "description": "The number of GPU's on a system. For example: <code>1</code>.",
+      "requirement": "optional",
+      "caption": "GPU Count",
+      "type_name": "Integer"
+    },
+    "gpu_info_list": {
+      "type": "object_t",
+      "description": "A list of GPU objects describing the hardware properties of each graphics processor installed on the device.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "GPU information",
+      "object_type": "gpu_info",
+      "object_name": "GPU Information"
+    },
+    "keyboard_info": {
+      "type": "object_t",
+      "description": "The keyboard detailed information.",
+      "requirement": "optional",
+      "caption": "Keyboard Information",
+      "object_type": "keyboard_info",
+      "object_name": "Keyboard Information"
+    },
+    "ram_size": {
+      "type": "integer_t",
+      "description": "The total amount of installed RAM, in Megabytes. For example: <code>2048</code>.",
+      "requirement": "optional",
+      "caption": "RAM Size",
+      "type_name": "Integer"
+    },
+    "serial_number": {
+      "type": "string_t",
+      "description": "The device manufacturer serial number.",
+      "requirement": "optional",
+      "caption": "Serial Number",
+      "type_name": "String",
+      "observable": 37
+    },
+    "vendor_name": {
+      "type": "string_t",
+      "description": "The device manufacturer.",
+      "requirement": "optional",
+      "caption": "Vendor Name",
+      "type_name": "String"
+    }
+  },
+  "name": "device_hw_info",
+  "description": "The Device Hardware Information object contains details and specifications of the physical components that make up a device. This information provides an overview of the hardware capabilities, configuration, and characteristics of the device.",
+  "extends": "object",
+  "objects": {
+    "display": {
+      "attributes": {
+        "scale_factor": {
+          "type": "integer_t",
+          "description": "The numeric scale factor of display.",
+          "requirement": "optional",
+          "caption": "Scale Factor",
+          "type_name": "Integer"
+        },
+        "color_depth": {
+          "type": "integer_t",
+          "description": "The numeric color depth.",
+          "requirement": "optional",
+          "caption": "Color Depth",
+          "type_name": "Integer"
+        },
+        "physical_height": {
+          "type": "integer_t",
+          "description": "The numeric physical height of display.",
+          "requirement": "optional",
+          "caption": "Physical Height",
+          "type_name": "Integer"
+        },
+        "physical_orientation": {
+          "type": "integer_t",
+          "description": "The numeric physical orientation of display.",
+          "requirement": "optional",
+          "caption": "Physical Orientation",
+          "type_name": "Integer"
+        },
+        "physical_width": {
+          "type": "integer_t",
+          "description": "The numeric physical width of display.",
+          "requirement": "optional",
+          "caption": "Physical Width",
+          "type_name": "Integer"
+        }
+      },
+      "name": "display",
+      "description": "The Display object contains information about the physical or virtual display connected to a computer system.",
+      "extends": "object",
+      "caption": "Display"
+    },
+    "keyboard_info": {
+      "attributes": {
+        "function_keys": {
+          "type": "integer_t",
+          "description": "The number of function keys on client keyboard.",
+          "requirement": "optional",
+          "caption": "Function Keys",
+          "type_name": "Integer"
+        },
+        "ime": {
+          "type": "string_t",
+          "description": "The Input Method Editor (IME) file name.",
+          "requirement": "optional",
+          "caption": "IME",
+          "type_name": "String"
+        },
+        "keyboard_layout": {
+          "type": "string_t",
+          "description": "The keyboard locale identifier name (e.g., en-US).",
+          "requirement": "optional",
+          "caption": "Keyboard Layout",
+          "type_name": "String"
+        },
+        "keyboard_subtype": {
+          "type": "integer_t",
+          "description": "The keyboard numeric code.",
+          "requirement": "optional",
+          "caption": "Keyboard Subtype",
+          "type_name": "Integer"
+        },
+        "keyboard_type": {
+          "type": "string_t",
+          "description": "The keyboard type (e.g., xt, ico).",
+          "requirement": "optional",
+          "caption": "Keyboard Type",
+          "type_name": "String"
+        }
+      },
+      "name": "keyboard_info",
+      "description": "The Keyboard Information object contains details and attributes related to a computer or device keyboard. It encompasses information that describes the characteristics, capabilities, and configuration of the keyboard.",
+      "extends": "object",
+      "caption": "Keyboard Information"
+    },
+    "gpu_info": {
+      "attributes": {
+        "bus_type": {
+          "type": "string_t",
+          "description": "The attachment bus or interface standard, normalized to the caption of the bus_type_id value. In the case of 'Other', it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Bus Type",
+          "type_name": "String"
+        },
+        "bus_type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Peripheral Component Interconnect Express slot with 8 lanes; common for high\u2011performance NICs, storage controllers, and accelerators.",
+              "caption": "PCIe x8"
+            },
+            "6": {
+              "description": "M.2 (NGFF) internal module form factor/connector exposing PCIe (and/or SATA/USB) for SSDs and add\u2011in modules.",
+              "caption": "M.2"
+            },
+            "0": {
+              "description": "The bus type is unknown or not reported.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "The device is attached directly on the motherboard or SoC (often referred to as 'integrated' or 'onboard').",
+              "caption": "Onboard"
+            },
+            "2": {
+              "description": "Peripheral Component Interconnect Express slot with 16 lanes, typically used for high\u2011bandwidth add\u2011in devices.",
+              "caption": "PCIe x16"
+            },
+            "99": {
+              "description": "A bus or interface standard not covered by the defined values; the exact value is reported by the event source.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Mobile PCI Express Module (MXM) Type A form factor (compact laptop/embedded GPU module).",
+              "caption": "MXM Type A"
+            },
+            "5": {
+              "description": "Mobile PCI Express Module (MXM) Type B form factor (larger laptop/embedded GPU module).",
+              "caption": "MXM Type B"
+            },
+            "7": {
+              "description": "Compute Express Link (CXL), an open cache\u2011coherent interconnect for processors, memory expansion, and accelerators built on the PCIe physical layer.",
+              "caption": "CXL"
+            }
+          },
+          "description": "The normalized identifier of the attachment bus or interface standard.",
+          "requirement": "optional",
+          "caption": "Bus Type ID",
+          "sibling": "bus_type",
+          "type_name": "Integer"
+        },
+        "cores": {
+          "type": "integer_t",
+          "description": "The number of processing cores or compute units for the component.",
+          "requirement": "optional",
+          "caption": "Cores",
+          "type_name": "Integer"
+        },
+        "model": {
+          "type": "string_t",
+          "description": "The model name of the GPU. For example: <code>GeForce RTX A6000</code>, <code>Radeon PRO W7900</code>, or <code>Intel Data Center GPU Max 1550</code>.",
+          "requirement": "recommended",
+          "caption": "Model",
+          "type_name": "String"
+        },
+        "vendor_name": {
+          "type": "string_t",
+          "description": "The name of the vendor of the GPU. For example: <code>NVIDIA</code>, <code>AMD</code>, or <code>Intel</code>.",
+          "requirement": "recommended",
+          "caption": "Vendor Name",
+          "type_name": "String"
+        },
+        "vram_mode": {
+          "type": "string_t",
+          "description": "The video memory attachment mode, indicating how the VRAM hardware is integrated with the system (e.g., shared or dedicated), normalized to the caption of the vram_mode_id value. For 'Other', the exact attachment mode is defined by the event source.",
+          "requirement": "recommended",
+          "caption": "VRAM Mode",
+          "type_name": "String"
+        },
+        "vram_mode_id": {
+          "type": "integer_t",
+          "enum": {
+            "0": {
+              "description": "The VRAM mode is unknown or not reported.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "Video memory is allocated from system memory.",
+              "caption": "Shared"
+            },
+            "2": {
+              "description": "Video memory is physically separate from system memory.",
+              "caption": "Dedicated"
+            },
+            "99": {
+              "description": "A VRAM mode not covered by the defined values; the exact value is reported by the event source.",
+              "caption": "Other"
+            }
+          },
+          "description": "The normalized identifier of the video memory attachment mode.",
+          "requirement": "recommended",
+          "caption": "VRAM Mode ID",
+          "sibling": "vram_mode",
+          "type_name": "Integer"
+        },
+        "vram_size": {
+          "type": "integer_t",
+          "description": "The total amount of installed video RAM.",
+          "requirement": "recommended",
+          "caption": "VRAM Size",
+          "type_name": "Integer"
+        }
+      },
+      "name": "gpu_info",
+      "description": "The GPU information object contains attributes describing graphical processing hardware.",
+      "extends": "object",
+      "caption": "GPU Information"
+    }
+  },
+  "caption": "Device Hardware Info"
+}

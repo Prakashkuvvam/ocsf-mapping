@@ -1,0 +1,34 @@
+{
+  "attributes": [
+    {
+      "name": {
+        "type": "string_t",
+        "description": "The name of the identity provider.",
+        "requirement": "recommended",
+        "caption": "Name",
+        "type_name": "String",
+        "_source": "idp"
+      }
+    },
+    {
+      "uid": {
+        "type": "string_t",
+        "description": "The unique identifier of the identity provider.",
+        "requirement": "recommended",
+        "caption": "Unique ID",
+        "type_name": "String",
+        "_source": "idp"
+      }
+    }
+  ],
+  "name": "idp",
+  "description": "The Identity Provider object contains detailed information about a provider responsible for creating, maintaining, and managing identity information while offering authentication services to applications. An Identity Provider (IdP) serves as a trusted authority that verifies the identity of users and issues authentication tokens or assertions to enable secure access to applications or services.",
+  "extends": "_entity",
+  "constraints": {
+    "at_least_one": [
+      "name",
+      "uid"
+    ]
+  },
+  "caption": "Identity Provider"
+}

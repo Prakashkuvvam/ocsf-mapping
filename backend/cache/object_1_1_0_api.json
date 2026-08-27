@@ -1,0 +1,592 @@
+{
+  "attributes": [
+    {
+      "version": {
+        "type": "string_t",
+        "description": "The version of the API service.",
+        "requirement": "optional",
+        "caption": "Version",
+        "type_name": "String",
+        "_source": "api"
+      }
+    },
+    {
+      "request": {
+        "type": "object_t",
+        "description": "Details pertaining to the API request.",
+        "requirement": "recommended",
+        "caption": "API Request Details",
+        "object_name": "Request Elements",
+        "object_type": "request",
+        "_source": "api"
+      }
+    },
+    {
+      "service": {
+        "type": "object_t",
+        "description": "The information pertaining to the API service.",
+        "requirement": "optional",
+        "caption": "Service",
+        "object_name": "Service",
+        "object_type": "service",
+        "_source": "api"
+      }
+    },
+    {
+      "group": {
+        "type": "object_t",
+        "description": "The information pertaining to the API group.",
+        "requirement": "optional",
+        "caption": "Group",
+        "object_name": "Group",
+        "object_type": "group",
+        "_source": "api"
+      }
+    },
+    {
+      "response": {
+        "type": "object_t",
+        "description": "Details pertaining to the API response.",
+        "requirement": "recommended",
+        "caption": "API Response Details",
+        "object_name": "Response Elements",
+        "object_type": "response",
+        "_source": "api"
+      }
+    },
+    {
+      "operation": {
+        "type": "string_t",
+        "description": "Verb/Operation associated with the request",
+        "requirement": "required",
+        "caption": "Operation",
+        "type_name": "String",
+        "_source": "api"
+      }
+    }
+  ],
+  "name": "api",
+  "description": "The API, or Application Programming Interface, object represents  information pertaining to an API request and response.",
+  "extends": "object",
+  "objects": {
+    "request": {
+      "attributes": [
+        {
+          "data": {
+            "type": "json_t",
+            "description": "The additional data that is associated with the api request.",
+            "requirement": "optional",
+            "caption": "Data",
+            "type_name": "JSON",
+            "_source": "request"
+          }
+        },
+        {
+          "flags": {
+            "type": "string_t",
+            "description": "The list of communication flags, normalized to the captions of the flag_ids values. In the case of 'Other', they are defined by the event source.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Flags",
+            "type_name": "String",
+            "_source": "request"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique request identifier.",
+            "requirement": "required",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "request"
+          }
+        },
+        {
+          "containers": {
+            "type": "object_t",
+            "description": "When working with containerized applications, the set of containers which write to the standard the output of a particular logging driver. For example, this may be the set of containers involved in handling api requests and responses for a containerized application.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Containers",
+            "object_name": "Container",
+            "object_type": "container",
+            "_source": "request"
+          }
+        }
+      ],
+      "name": "request",
+      "description": "The Request Elements object describes characteristics of an API request.",
+      "extends": "object",
+      "caption": "Request Elements"
+    },
+    "service": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the service.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "service"
+          }
+        },
+        {
+          "version": {
+            "type": "string_t",
+            "description": "The version of the service.",
+            "requirement": "recommended",
+            "caption": "Version",
+            "type_name": "String",
+            "_source": "service"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the service.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "service"
+          }
+        },
+        {
+          "labels": {
+            "type": "string_t",
+            "description": "The list of labels associated with the service.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Labels",
+            "type_name": "String",
+            "_source": "service"
+          }
+        }
+      ],
+      "name": "service",
+      "description": "The Service object describes characteristics of a service, <code> e.g. AWS EC2. </code>",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Service"
+    },
+    "group": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The group name.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The type of the group or account.",
+            "requirement": "optional",
+            "caption": "Account Type",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "domain": {
+            "type": "string_t",
+            "description": "The domain where the group is defined. For example: the LDAP or Active Directory domain.",
+            "requirement": "optional",
+            "caption": "Domain",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "desc": {
+            "type": "string_t",
+            "description": "The group description.",
+            "requirement": "optional",
+            "caption": "Description",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the group. For example, for Windows events this is the security identifier (SID) of the group.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "privileges": {
+            "type": "string_t",
+            "description": "The group privileges.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Privileges",
+            "type_name": "String",
+            "_source": "group"
+          }
+        }
+      ],
+      "name": "group",
+      "description": "The Group object represents a collection or association of entities, such as users, policies, or devices. It serves as a logical grouping mechanism to organize and manage entities with similar characteristics or permissions within a system or organization.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Group"
+    },
+    "response": {
+      "attributes": [
+        {
+          "error": {
+            "type": "string_t",
+            "description": "Error Code",
+            "requirement": "recommended",
+            "caption": "Error Code",
+            "type_name": "String",
+            "_source": "response"
+          }
+        },
+        {
+          "code": {
+            "type": "integer_t",
+            "description": "The numeric response sent to a request.",
+            "requirement": "recommended",
+            "caption": "Response Code",
+            "type_name": "Integer",
+            "_source": "response"
+          }
+        },
+        {
+          "data": {
+            "type": "json_t",
+            "description": "The additional data that is associated with the api response.",
+            "requirement": "optional",
+            "caption": "Data",
+            "type_name": "JSON",
+            "_source": "response"
+          }
+        },
+        {
+          "flags": {
+            "type": "string_t",
+            "description": "The list of communication flags, normalized to the captions of the flag_ids values. In the case of 'Other', they are defined by the event source.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Flags",
+            "type_name": "String",
+            "_source": "response"
+          }
+        },
+        {
+          "message": {
+            "type": "string_t",
+            "description": "The description of the event/finding, as defined by the source.",
+            "requirement": "recommended",
+            "caption": "Message",
+            "type_name": "String",
+            "_source": "response"
+          }
+        },
+        {
+          "containers": {
+            "type": "object_t",
+            "description": "When working with containerized applications, the set of containers which write to the standard the output of a particular logging driver. For example, this may be the set of containers involved in handling api requests and responses for a containerized application.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Containers",
+            "object_name": "Container",
+            "object_type": "container",
+            "_source": "response"
+          }
+        },
+        {
+          "error_message": {
+            "type": "string_t",
+            "description": "Error Message",
+            "requirement": "recommended",
+            "caption": "Error Message",
+            "type_name": "String",
+            "_source": "response"
+          }
+        }
+      ],
+      "name": "response",
+      "description": "The Response Elements object describes characteristics of an API response.",
+      "extends": "object",
+      "caption": "Response Elements"
+    },
+    "image": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The image name. For example: <code>elixir</code>.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "tag": {
+            "type": "string_t",
+            "description": "The image tag. For example: <code>1.11-alpine</code>.",
+            "requirement": "optional",
+            "caption": "Image Tag",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "path": {
+            "type": "string_t",
+            "description": "The full path to the image file.",
+            "requirement": "optional",
+            "caption": "Path",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique image ID. For example: <code>77af4d6b9913</code>.",
+            "requirement": "required",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "labels": {
+            "type": "string_t",
+            "description": "The image labels.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Labels",
+            "type_name": "String",
+            "_source": "image"
+          }
+        }
+      ],
+      "name": "image",
+      "description": "The Image object provides a description of a specific Virtual Machine (VM) or Container image. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:ContainerImage/'>d3f:ContainerImage</a>.",
+      "extends": "_entity",
+      "constraints": {},
+      "caption": "Image"
+    },
+    "fingerprint": {
+      "attributes": [
+        {
+          "value": {
+            "type": "file_hash_t",
+            "description": "The digital fingerprint value.",
+            "requirement": "required",
+            "caption": "Value",
+            "type_name": "String",
+            "_source": "fingerprint"
+          }
+        },
+        {
+          "algorithm": {
+            "type": "string_t",
+            "description": "The hash algorithm used to create the digital fingerprint, normalized to the caption of 'algorithm_id'. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Algorithm",
+            "type_name": "String",
+            "_source": "fingerprint",
+            "_sibling_of": "algorithm_id"
+          }
+        },
+        {
+          "algorithm_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+                "caption": "SHA-256"
+              },
+              "6": {
+                "description": "The TLSH fuzzy hashing algorithm.",
+                "caption": "TLSH"
+              },
+              "99": {
+                "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The algorithm is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+                "caption": "MD5"
+              },
+              "2": {
+                "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+                "caption": "SHA-1"
+              },
+              "4": {
+                "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+                "caption": "SHA-512"
+              },
+              "5": {
+                "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+                "caption": "CTPH"
+              },
+              "7": {
+                "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+                "caption": "quickXorHash"
+              }
+            },
+            "description": "The identifier of the normalized hash algorithm, which was used to create the digital fingerprint.",
+            "requirement": "required",
+            "caption": "Algorithm ID",
+            "type_name": "Integer",
+            "sibling": "algorithm",
+            "_source": "fingerprint"
+          }
+        }
+      ],
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a digital fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key or file content. It contains the algorithm and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "caption": "Fingerprint",
+      "observable": 30
+    },
+    "container": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The container name.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "runtime": {
+            "type": "string_t",
+            "description": "The backend running the container, such as containerd or cri-o.",
+            "requirement": "optional",
+            "caption": "Runtime",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "size": {
+            "type": "long_t",
+            "description": "The size of the container image.",
+            "requirement": "recommended",
+            "caption": "Size",
+            "type_name": "Long",
+            "_source": "container"
+          }
+        },
+        {
+          "tag": {
+            "type": "string_t",
+            "description": "The tag used by the container. It can indicate version, format, OS.",
+            "requirement": "optional",
+            "caption": "Image Tag",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The full container unique identifier for this instantiation of the container. For example: <code>ac2ea168264a08f9aaca0dfc82ff3551418dfd22d02b713142a6843caa2f61bf</code>.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "image": {
+            "type": "object_t",
+            "description": "The container image used as a template to run the container.",
+            "requirement": "recommended",
+            "caption": "Image",
+            "object_name": "Image",
+            "object_type": "image",
+            "_source": "container"
+          }
+        },
+        {
+          "hash": {
+            "type": "object_t",
+            "description": "Commit hash of image created for docker or the SHA256 hash of the container. For example: <code>13550340a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de</code>.",
+            "requirement": "recommended",
+            "caption": "Hash",
+            "object_name": "Fingerprint",
+            "object_type": "fingerprint",
+            "_source": "container"
+          }
+        },
+        {
+          "network_driver": {
+            "type": "string_t",
+            "description": "The network driver used by the container. For example, bridge, overlay, host, none, etc.",
+            "requirement": "optional",
+            "caption": "Network Driver",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "orchestrator": {
+            "type": "string_t",
+            "description": "The orchestrator managing the container, such as ECS, EKS, K8s, or OpenShift.",
+            "requirement": "optional",
+            "caption": "Orchestrator",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "pod_uuid": {
+            "type": "uuid_t",
+            "description": "The unique identifier of the pod (or equivalent) that the container is executing on.",
+            "requirement": "optional",
+            "caption": "Pod UUID",
+            "type_name": "UUID",
+            "_source": "container"
+          }
+        }
+      ],
+      "name": "container",
+      "description": "The Container object describes an instance of a specific container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "uid",
+          "name"
+        ]
+      },
+      "caption": "Container",
+      "observable": 27
+    }
+  },
+  "caption": "API"
+}

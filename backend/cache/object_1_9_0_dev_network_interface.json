@@ -1,0 +1,168 @@
+{
+  "attributes": {
+    "name": {
+      "type": "string_t",
+      "description": "The name of the network interface.",
+      "requirement": "recommended",
+      "caption": "Name",
+      "type_name": "String"
+    },
+    "type": {
+      "type": "string_t",
+      "description": "The type of network interface.",
+      "requirement": "optional",
+      "caption": "Type",
+      "type_name": "String"
+    },
+    "ip": {
+      "type": "ip_t",
+      "description": "The IP address associated with the network interface.",
+      "requirement": "recommended",
+      "caption": "IP Address",
+      "type_name": "IP Address"
+    },
+    "hostname": {
+      "type": "hostname_t",
+      "description": "The hostname associated with the network interface.",
+      "requirement": "recommended",
+      "caption": "Hostname",
+      "type_name": "Hostname"
+    },
+    "uid": {
+      "type": "string_t",
+      "description": "The unique identifier for the network interface.",
+      "requirement": "optional",
+      "caption": "Unique ID",
+      "type_name": "String"
+    },
+    "mac": {
+      "type": "mac_t",
+      "description": "The MAC address of the network interface.",
+      "requirement": "recommended",
+      "caption": "MAC Address",
+      "type_name": "MAC Address"
+    },
+    "namespace": {
+      "type": "string_t",
+      "description": "The namespace is useful in merger or acquisition situations. For example, when similar entities exist that you need to keep separate.",
+      "requirement": "optional",
+      "caption": "Namespace",
+      "type_name": "String"
+    },
+    "type_id": {
+      "type": "integer_t",
+      "enum": {
+        "3": {
+          "caption": "Mobile"
+        },
+        "0": {
+          "description": "The type is unknown.",
+          "caption": "Unknown"
+        },
+        "1": {
+          "caption": "Wired"
+        },
+        "2": {
+          "caption": "Wireless"
+        },
+        "99": {
+          "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+          "caption": "Other"
+        },
+        "4": {
+          "caption": "Tunnel"
+        }
+      },
+      "description": "The network interface type identifier.",
+      "requirement": "recommended",
+      "caption": "Type ID",
+      "sibling": "type",
+      "type_name": "Integer"
+    },
+    "open_ports": {
+      "type": "object_t",
+      "description": "The list of open ports on a network interface, including port numbers and associated protocol information.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Open Ports",
+      "object_type": "port_info",
+      "object_name": "Port Information"
+    },
+    "subnet_prefix": {
+      "type": "integer_t",
+      "description": "The subnet prefix length determines the number of bits used to represent the network part of the IP address. The remaining bits are reserved for identifying individual hosts within that subnet.",
+      "requirement": "optional",
+      "caption": "Subnet Prefix Length",
+      "type_name": "Integer"
+    },
+    "uid_numeric": {
+      "type": "long_t",
+      "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+      "requirement": "optional",
+      "caption": "Numeric Unique ID",
+      "type_name": "Long"
+    }
+  },
+  "name": "network_interface",
+  "description": "The Network Interface object describes the type and associated attributes of a physical or virtual network interface.",
+  "extends": "_entity",
+  "objects": {
+    "port_info": {
+      "attributes": {
+        "port": {
+          "type": "port_t",
+          "description": "The port number. For example: <code>80</code>, <code>443</code>, <code>22</code>.",
+          "requirement": "required",
+          "caption": "Port",
+          "type_name": "Port"
+        },
+        "protocol_name": {
+          "type": "string_t",
+          "description": "The IP protocol name in lowercase, as defined by the Internet Assigned Numbers Authority (IANA). For example: <code>tcp</code> or <code>udp</code>.",
+          "references": [
+            {
+              "description": "IANA Protocol Numbers",
+              "url": "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml"
+            }
+          ],
+          "requirement": "recommended",
+          "caption": "Protocol Name",
+          "type_name": "String"
+        },
+        "protocol_num": {
+          "type": "integer_t",
+          "description": "The IP protocol number, as defined by the Internet Assigned Numbers Authority (IANA). For example: <code>6</code> for TCP and <code>17</code> for UDP.",
+          "references": [
+            {
+              "description": "IANA Protocol Numbers",
+              "url": "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml"
+            }
+          ],
+          "requirement": "optional",
+          "caption": "Protocol Number",
+          "type_name": "Integer"
+        }
+      },
+      "name": "port_info",
+      "description": "The Port Information object describes a port and its associated protocol details.",
+      "extends": "object",
+      "caption": "Port Information"
+    }
+  },
+  "constraints": {
+    "at_least_one": [
+      "ip",
+      "mac",
+      "name",
+      "hostname",
+      "uid"
+    ]
+  },
+  "references": [
+    {
+      "description": "D3FEND\u2122 Ontology d3f:NetworkInterfaceCard.",
+      "url": "https://d3fend.mitre.org/dao/artifact/d3f:NetworkInterfaceCard/"
+    }
+  ],
+  "caption": "Network Interface"
+}

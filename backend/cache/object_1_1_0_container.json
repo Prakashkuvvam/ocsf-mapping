@@ -1,0 +1,258 @@
+{
+  "attributes": [
+    {
+      "name": {
+        "type": "string_t",
+        "description": "The container name.",
+        "requirement": "recommended",
+        "caption": "Name",
+        "type_name": "String",
+        "_source": "container"
+      }
+    },
+    {
+      "runtime": {
+        "type": "string_t",
+        "description": "The backend running the container, such as containerd or cri-o.",
+        "requirement": "optional",
+        "caption": "Runtime",
+        "type_name": "String",
+        "_source": "container"
+      }
+    },
+    {
+      "size": {
+        "type": "long_t",
+        "description": "The size of the container image.",
+        "requirement": "recommended",
+        "caption": "Size",
+        "type_name": "Long",
+        "_source": "container"
+      }
+    },
+    {
+      "tag": {
+        "type": "string_t",
+        "description": "The tag used by the container. It can indicate version, format, OS.",
+        "requirement": "optional",
+        "caption": "Image Tag",
+        "type_name": "String",
+        "_source": "container"
+      }
+    },
+    {
+      "uid": {
+        "type": "string_t",
+        "description": "The full container unique identifier for this instantiation of the container. For example: <code>ac2ea168264a08f9aaca0dfc82ff3551418dfd22d02b713142a6843caa2f61bf</code>.",
+        "requirement": "recommended",
+        "caption": "Unique ID",
+        "type_name": "String",
+        "_source": "container"
+      }
+    },
+    {
+      "image": {
+        "type": "object_t",
+        "description": "The container image used as a template to run the container.",
+        "requirement": "recommended",
+        "caption": "Image",
+        "object_name": "Image",
+        "object_type": "image",
+        "_source": "container"
+      }
+    },
+    {
+      "hash": {
+        "type": "object_t",
+        "description": "Commit hash of image created for docker or the SHA256 hash of the container. For example: <code>13550340a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de</code>.",
+        "requirement": "recommended",
+        "caption": "Hash",
+        "object_name": "Fingerprint",
+        "object_type": "fingerprint",
+        "_source": "container"
+      }
+    },
+    {
+      "network_driver": {
+        "type": "string_t",
+        "description": "The network driver used by the container. For example, bridge, overlay, host, none, etc.",
+        "requirement": "optional",
+        "caption": "Network Driver",
+        "type_name": "String",
+        "_source": "container"
+      }
+    },
+    {
+      "orchestrator": {
+        "type": "string_t",
+        "description": "The orchestrator managing the container, such as ECS, EKS, K8s, or OpenShift.",
+        "requirement": "optional",
+        "caption": "Orchestrator",
+        "type_name": "String",
+        "_source": "container"
+      }
+    },
+    {
+      "pod_uuid": {
+        "type": "uuid_t",
+        "description": "The unique identifier of the pod (or equivalent) that the container is executing on.",
+        "requirement": "optional",
+        "caption": "Pod UUID",
+        "type_name": "UUID",
+        "_source": "container"
+      }
+    }
+  ],
+  "name": "container",
+  "description": "The Container object describes an instance of a specific container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+  "extends": "object",
+  "objects": {
+    "image": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The image name. For example: <code>elixir</code>.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "tag": {
+            "type": "string_t",
+            "description": "The image tag. For example: <code>1.11-alpine</code>.",
+            "requirement": "optional",
+            "caption": "Image Tag",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "path": {
+            "type": "string_t",
+            "description": "The full path to the image file.",
+            "requirement": "optional",
+            "caption": "Path",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique image ID. For example: <code>77af4d6b9913</code>.",
+            "requirement": "required",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "labels": {
+            "type": "string_t",
+            "description": "The image labels.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Labels",
+            "type_name": "String",
+            "_source": "image"
+          }
+        }
+      ],
+      "name": "image",
+      "description": "The Image object provides a description of a specific Virtual Machine (VM) or Container image. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:ContainerImage/'>d3f:ContainerImage</a>.",
+      "extends": "_entity",
+      "constraints": {},
+      "caption": "Image"
+    },
+    "fingerprint": {
+      "attributes": [
+        {
+          "value": {
+            "type": "file_hash_t",
+            "description": "The digital fingerprint value.",
+            "requirement": "required",
+            "caption": "Value",
+            "type_name": "String",
+            "_source": "fingerprint"
+          }
+        },
+        {
+          "algorithm": {
+            "type": "string_t",
+            "description": "The hash algorithm used to create the digital fingerprint, normalized to the caption of 'algorithm_id'. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Algorithm",
+            "type_name": "String",
+            "_source": "fingerprint",
+            "_sibling_of": "algorithm_id"
+          }
+        },
+        {
+          "algorithm_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+                "caption": "SHA-256"
+              },
+              "6": {
+                "description": "The TLSH fuzzy hashing algorithm.",
+                "caption": "TLSH"
+              },
+              "99": {
+                "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The algorithm is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+                "caption": "MD5"
+              },
+              "2": {
+                "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+                "caption": "SHA-1"
+              },
+              "4": {
+                "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+                "caption": "SHA-512"
+              },
+              "5": {
+                "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+                "caption": "CTPH"
+              },
+              "7": {
+                "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+                "caption": "quickXorHash"
+              }
+            },
+            "description": "The identifier of the normalized hash algorithm, which was used to create the digital fingerprint.",
+            "requirement": "required",
+            "caption": "Algorithm ID",
+            "type_name": "Integer",
+            "sibling": "algorithm",
+            "_source": "fingerprint"
+          }
+        }
+      ],
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a digital fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key or file content. It contains the algorithm and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "caption": "Fingerprint",
+      "observable": 30
+    }
+  },
+  "constraints": {
+    "at_least_one": [
+      "uid",
+      "name"
+    ]
+  },
+  "caption": "Container",
+  "observable": 27
+}

@@ -1,0 +1,271 @@
+{
+  "attributes": {
+    "name": {
+      "type": "string_t",
+      "description": "The name of the agent or sensor. For example: <code>AWS SSM Agent</code>.",
+      "requirement": "recommended",
+      "caption": "Agent Name",
+      "type_name": "String"
+    },
+    "type": {
+      "type": "string_t",
+      "description": "The normalized caption of the type_id value for the agent or sensor. In the case of 'Other' or 'Unknown', it is defined by the event source.",
+      "requirement": "optional",
+      "caption": "Agent Type",
+      "type_name": "String"
+    },
+    "version": {
+      "type": "string_t",
+      "description": "The semantic version of the agent or sensor, e.g., <code>7.101.50.0</code>.",
+      "requirement": "optional",
+      "caption": "Agent Version",
+      "type_name": "String"
+    },
+    "uid": {
+      "type": "string_t",
+      "description": "The UID of the agent or sensor, sometimes known as a Sensor ID or <code>aid</code>.",
+      "requirement": "recommended",
+      "caption": "Agent ID",
+      "type_name": "String"
+    },
+    "type_id": {
+      "type": "integer_t",
+      "enum": {
+        "3": {
+          "description": "Any agent or sensor that provides backups, archival, or recovery capabilities. E.g., Azure Backup, AWS Backint Agent.",
+          "caption": "Backup & Recovery"
+        },
+        "6": {
+          "description": "Any agent or sensor that forwards logs to a 3rd party storage system such as a data lake or SIEM. E.g., Splunk Universal Forwarder, Tenzir, FluentBit, Amazon CloudWatch Agent, Amazon Kinesis Agent.",
+          "caption": "Log Forwarding"
+        },
+        "0": {
+          "description": "The type is unknown.",
+          "caption": "Unknown"
+        },
+        "1": {
+          "description": "Any EDR sensor or agent. Or any tool that provides similar threat detection, anti-malware, anti-ransomware, or similar capabilities. E.g., Crowdstrike Falcon, Microsoft Defender for Endpoint, Wazuh.",
+          "caption": "Endpoint Detection and Response"
+        },
+        "2": {
+          "description": "Any DLP sensor or agent. Or any tool that provides similar data classification, data loss detection, and/or data loss prevention capabilities. E.g., Forcepoint DLP, Microsoft Purview, Symantec DLP.",
+          "caption": "Data Loss Prevention"
+        },
+        "99": {
+          "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+          "caption": "Other"
+        },
+        "4": {
+          "description": "Any agent or sensor that provides Application Performance Monitoring (APM), active tracing, profiling, or other observability use cases and optionally forwards the logs. E.g., New Relic Agent, Datadog Agent, Azure Monitor Agent.",
+          "caption": "Performance Monitoring & Observability"
+        },
+        "5": {
+          "description": "Any agent or sensor that provides vulnerability management or scanning capabilities. E.g., Qualys VMDR, Microsoft Defender for Endpoint, Crowdstrike Spotlight, Amazon Inspector Agent.",
+          "caption": "Vulnerability Management"
+        },
+        "7": {
+          "description": "Any agent or sensor responsible for providing Mobile Device Management (MDM) or Mobile Enterprise Management (MEM) capabilities. E.g., JumpCloud Agent, Esper Agent, Jamf Pro binary.",
+          "caption": "Mobile Device Management"
+        },
+        "8": {
+          "description": "Any agent or sensor that provides configuration management of a device, such as scanning for software, license management, or applying configurations. E.g., AWS Systems Manager Agent, Flexera, ServiceNow MID Server.",
+          "caption": "Configuration Management"
+        },
+        "9": {
+          "description": "Any agent or sensor that provides remote access capabilities to a device. E.g., BeyondTrust, Amazon Systems Manager Agent, Verkada Agent.",
+          "caption": "Remote Access"
+        }
+      },
+      "description": "The normalized representation of an agent or sensor. E.g., EDR, vulnerability management, APM, backup & recovery, etc.",
+      "requirement": "recommended",
+      "caption": "Type ID",
+      "sibling": "type",
+      "type_name": "Integer"
+    },
+    "policies": {
+      "type": "object_t",
+      "description": "Describes the various policies that may be applied or enforced by an agent or sensor. E.g., Conditional Access, prevention, auto-update, tamper protection, destination configuration, etc.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Agent Policies",
+      "object_type": "policy",
+      "object_name": "Policy"
+    },
+    "uid_alt": {
+      "type": "string_t",
+      "description": "An alternative or contextual identifier for the agent or sensor, such as a configuration, organization, or license UID.",
+      "requirement": "optional",
+      "caption": "Alternate Agent ID",
+      "type_name": "String"
+    },
+    "vendor_name": {
+      "type": "string_t",
+      "description": "The company or author who created the agent or sensor. For example: <code>Crowdstrike</code>.",
+      "requirement": "optional",
+      "caption": "Vendor Name",
+      "type_name": "String"
+    }
+  },
+  "name": "agent",
+  "description": "An Agent (also known as a Sensor) is typically installed on an Operating System (OS) and serves as a specialized software component that can be designed to monitor, detect, collect, archive, or take action. These activities and possible actions are defined by the upstream system controlling the Agent and its intended purpose. For instance, an Agent can include Endpoint Detection & Response (EDR) agents, backup/disaster recovery sensors, Application Performance Monitoring or profiling sensors, and similar software.",
+  "extends": "object",
+  "objects": {
+    "group": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The group name.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String",
+          "observable": 32
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the group.",
+          "requirement": "optional",
+          "caption": "Group Type",
+          "type_name": "String"
+        },
+        "domain": {
+          "type": "string_t",
+          "description": "The domain where the group is defined. For example: the LDAP or Active Directory domain.",
+          "requirement": "optional",
+          "caption": "Domain",
+          "type_name": "String"
+        },
+        "desc": {
+          "type": "string_t",
+          "description": "The group description.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the group. For example, for Windows events this is the security identifier (SID) of the group. Another example, pool id or desktop id that the device belongs to.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String",
+          "observable": 33
+        },
+        "privileges": {
+          "type": "string_t",
+          "description": "The group privileges.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Privileges",
+          "type_name": "String"
+        },
+        "uid_alt": {
+          "type": "string_t",
+          "description": "The alternate unique identifier.",
+          "requirement": "optional",
+          "caption": "Alternate ID",
+          "type_name": "String"
+        }
+      },
+      "name": "group",
+      "description": "The Group object represents a collection or association of entities, such as users, policies, or devices. It serves as a logical grouping mechanism to organize and manage entities with similar characteristics or permissions within a system or organization, including but not limited to purposes of access control.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:AccessControlGroup.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:AccessControlGroup/"
+        }
+      ],
+      "caption": "Group"
+    },
+    "policy": {
+      "attributes": {
+        "data": {
+          "type": "json_t",
+          "description": "Additional data about the policy such as the underlying JSON policy itself or other details.",
+          "requirement": "optional",
+          "caption": "Data",
+          "type_name": "JSON"
+        },
+        "name": {
+          "type": "string_t",
+          "description": "The policy name. For example: <code>AdministratorAccess Policy</code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The policy type. For example: <code>Identity Policy, Resource Policy, Service Control Policy, etc.</code>.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The policy version number.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "group": {
+          "type": "object_t",
+          "description": "The policy group.",
+          "requirement": "optional",
+          "caption": "Group",
+          "object_type": "group",
+          "object_name": "Group"
+        },
+        "desc": {
+          "type": "string_t",
+          "description": "The description of the policy.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "A unique identifier of the policy instance.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "is_applied": {
+          "type": "boolean_t",
+          "description": "A determination if the content of a policy was applied to a target or request, or not.",
+          "requirement": "recommended",
+          "caption": "Applied",
+          "type_name": "Boolean"
+        }
+      },
+      "name": "policy",
+      "description": "The Policy object describes the policies that are applicable. <p>Policy attributes provide traceability to the operational state of the security product at the time that the event was captured, facilitating forensics, troubleshooting, and policy tuning/adjustments.</p>",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "type",
+          "uid"
+        ]
+      },
+      "caption": "Policy"
+    }
+  },
+  "constraints": {
+    "at_least_one": [
+      "uid",
+      "name"
+    ]
+  },
+  "references": [
+    {
+      "description": "D3FEND\u2122 Ontology d3f:Sensor.",
+      "url": "https://d3fend.mitre.org/dao/artifact/d3f:Sensor/"
+    }
+  ],
+  "caption": "Agent"
+}

@@ -1,0 +1,222 @@
+{
+  "attributes": [
+    {
+      "org": {
+        "type": "object_t",
+        "description": "Organization and org unit relevant to the event or object.",
+        "requirement": "optional",
+        "caption": "Organization",
+        "object_name": "Organization",
+        "object_type": "organization",
+        "_source": "cloud"
+      }
+    },
+    {
+      "account": {
+        "type": "object_t",
+        "description": "The account object describes details about the account that was the source or target of the activity.",
+        "requirement": "optional",
+        "caption": "Account",
+        "object_name": "Account",
+        "object_type": "account",
+        "_source": "cloud"
+      }
+    },
+    {
+      "project_uid": {
+        "type": "string_t",
+        "description": "The unique identifier of a Cloud project.",
+        "requirement": "optional",
+        "caption": "Project ID",
+        "type_name": "String",
+        "_source": "cloud"
+      }
+    },
+    {
+      "provider": {
+        "type": "string_t",
+        "description": "The unique name of the Cloud services provider, such as AWS, MS Azure, GCP, etc.",
+        "requirement": "required",
+        "caption": "Provider",
+        "type_name": "String",
+        "_source": "cloud"
+      }
+    },
+    {
+      "region": {
+        "type": "string_t",
+        "description": "The name of the cloud region, as defined by the cloud provider.",
+        "requirement": "recommended",
+        "caption": "Region",
+        "type_name": "String",
+        "_source": "cloud"
+      }
+    },
+    {
+      "zone": {
+        "type": "string_t",
+        "description": "The availability zone in the cloud region, as defined by the cloud provider.",
+        "requirement": "optional",
+        "caption": "Network Zone",
+        "type_name": "String",
+        "_source": "cloud"
+      }
+    }
+  ],
+  "name": "cloud",
+  "description": "The Cloud object contains information about a cloud account such as AWS Account ID, regions, etc.",
+  "extends": "object",
+  "objects": {
+    "account": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the account (e.g. GCP Account Name).",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "account"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The account type, normalized to the caption of 'account_type_id'. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "account",
+            "_sibling_of": "type_id"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the account (e.g. AWS Account ID).",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "account"
+          }
+        },
+        {
+          "type_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "caption": "AWS IAM User"
+              },
+              "6": {
+                "caption": "Azure AD Account"
+              },
+              "99": {
+                "description": "The account type is not mapped.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The account type is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "caption": "LDAP Account"
+              },
+              "2": {
+                "caption": "Windows Account"
+              },
+              "10": {
+                "caption": "AWS Account"
+              },
+              "4": {
+                "caption": "AWS IAM Role"
+              },
+              "5": {
+                "caption": "GCP Account"
+              },
+              "7": {
+                "caption": "Mac OS Account"
+              },
+              "8": {
+                "caption": "Apple Account"
+              },
+              "9": {
+                "caption": "Linux Account"
+              }
+            },
+            "description": "The normalized account type identifier.",
+            "requirement": "recommended",
+            "caption": "Type ID",
+            "type_name": "Integer",
+            "sibling": "type",
+            "_source": "account"
+          }
+        }
+      ],
+      "name": "account",
+      "description": "The Account object contains details about the account that initiated or performed a specific activity within a system or application.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Account"
+    },
+    "organization": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the organization. For example, Widget, Inc.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the organization. For example, its Active Directory or AWS Org ID.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        },
+        {
+          "ou_name": {
+            "type": "string_t",
+            "description": "The name of the organizational unit, within an organization.  For example, Finance, IT, R&D",
+            "requirement": "recommended",
+            "caption": "Org Unit Name",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        },
+        {
+          "ou_uid": {
+            "type": "string_t",
+            "description": "The alternate identifier for an entity's unique identifier. For example, its Active Directory OU DN or AWS OU ID.",
+            "requirement": "optional",
+            "caption": "Org Unit ID",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        }
+      ],
+      "name": "organization",
+      "description": "The Organization object describes characteristics of an organization or company and its division if any.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Organization"
+    }
+  },
+  "caption": "Cloud"
+}

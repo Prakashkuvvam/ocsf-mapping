@@ -1,0 +1,278 @@
+{
+  "attributes": [
+    {
+      "name": {
+        "type": "string_t",
+        "description": "The full name of the observable attribute. The <code>name</code> is a pointer/reference to an attribute within the event data. For example: <code>file.name</code>.",
+        "requirement": "required",
+        "caption": "Name",
+        "type_name": "String",
+        "_source": "observable"
+      }
+    },
+    {
+      "type": {
+        "type": "string_t",
+        "description": "The observable value type name.",
+        "requirement": "optional",
+        "caption": "Type",
+        "type_name": "String",
+        "_source": "observable",
+        "_sibling_of": "type_id"
+      }
+    },
+    {
+      "value": {
+        "type": "string_t",
+        "description": "The value associated with the observable attribute. The meaning of the value depends on the observable type.<br/>If the <code>name</code> refers to a scalar attribute, then the <code>value</code> is the value of the attribute.<br/>If the <code>name</code> refers to an object attribute, then the <code>value</code> is not populated.",
+        "requirement": "optional",
+        "caption": "Value",
+        "type_name": "String",
+        "_source": "observable"
+      }
+    },
+    {
+      "type_id": {
+        "type": "integer_t",
+        "enum": {
+          "3": {
+            "description": "Observable by Dictionary Type.<br>Media Access Control (MAC) address. For example: <code>18:36:F3:98:4F:9A</code>.",
+            "caption": "MAC Address",
+            "_observable_kind": "Dictionary Type"
+          },
+          "6": {
+            "description": "Observable by Dictionary Type.<br>Uniform Resource Locator (URL) string. For example: <code>http://www.example.com/download/trouble.exe</code>.",
+            "caption": "URL String",
+            "_observable_kind": "Dictionary Type"
+          },
+          "99": {
+            "description": "The observable data type is not mapped. See the <code>type</code> attribute, which may contain data source specific value.",
+            "caption": "Other"
+          },
+          "0": {
+            "description": "Unknown observable data type.",
+            "caption": "Unknown"
+          },
+          "1": {
+            "description": "Observable by Dictionary Type.<br>Unique name assigned to a device connected to a computer network. A domain name in general is an Internet address that can be resolved through the Domain Name System (DNS). For example: <code>r2-d2.example.com</code>.",
+            "caption": "Hostname",
+            "_observable_kind": "Dictionary Type"
+          },
+          "2": {
+            "description": "Observable by Dictionary Type.<br>Internet Protocol address (IP address), in either IPv4 or IPv6 format. For example, <code>192.168.200.24</code> or <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>.",
+            "caption": "IP Address",
+            "_observable_kind": "Dictionary Type"
+          },
+          "10": {
+            "description": "Observable by Dictionary Type.<br>Resource unique identifier. For example, S3 Bucket name or EC2 Instance ID.",
+            "caption": "Resource UID",
+            "_observable_kind": "Dictionary Type"
+          },
+          "4": {
+            "description": "Observable by Dictionary Type.<br>User name. For example: <code>john_doe</code>.",
+            "caption": "User Name",
+            "_observable_kind": "Dictionary Type"
+          },
+          "5": {
+            "description": "Observable by Dictionary Type.<br>Email address. For example: <code>john_doe@example.com</code>.",
+            "caption": "Email Address",
+            "_observable_kind": "Dictionary Type"
+          },
+          "7": {
+            "description": "Observable by Dictionary Type.<br>File name. For example: <code>text-file.txt</code>.",
+            "caption": "File Name",
+            "_observable_kind": "Dictionary Type"
+          },
+          "8": {
+            "description": "Observable by Dictionary Type.<br>Hash. A unique value that corresponds to the content of the file, image, ja3_hash or hassh found in the schema. For example MD5: <code>3172ac7e2b55cbb81f04a6e65855a628</code>.",
+            "caption": "Hash",
+            "_observable_kind": "Dictionary Type"
+          },
+          "9": {
+            "description": "Observable by Dictionary Type.<br>Process name. For example: <code>Notepad</code>.",
+            "caption": "Process Name",
+            "_observable_kind": "Dictionary Type"
+          },
+          "20": {
+            "description": "Observable by Object.<br>The Endpoint object describes a physical or virtual device that connects to and exchanges information with a computer network. Some examples of endpoints are mobile devices, desktop computers, virtual machines, embedded devices, and servers. Internet-of-Things devices\u2014like cameras, lighting, refrigerators, security systems, smart speakers, and thermostats\u2014are also endpoints.",
+            "caption": "Endpoint",
+            "_observable_kind": "Object"
+          },
+          "21": {
+            "description": "Observable by Object.<br>The User object describes the characteristics of a user/person or a security principal. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:UserAccount/'>d3f:UserAccount</a>.",
+            "caption": "User",
+            "_observable_kind": "Object"
+          },
+          "22": {
+            "description": "Observable by Object.<br>The Email object describes the email metadata such as sender, recipients, and direction. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Email/'>d3f:Email</a>.",
+            "caption": "Email",
+            "_observable_kind": "Object"
+          },
+          "23": {
+            "description": "Observable by Object.<br>The Uniform Resource Locator(URL) object describes the characteristics of a URL. Defined in <a target='_blank' href='https://datatracker.ietf.org/doc/html/rfc1738'>RFC 1738</a> and by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:URL/'>d3f:URL</a>.",
+            "caption": "Uniform Resource Locator",
+            "_observable_kind": "Object"
+          },
+          "24": {
+            "description": "Observable by Object.<br>The File object represents the metadata associated with a file stored in a computer system. It encompasses information about the file itself, including its attributes, properties, and organizational details. Defined by D3FEND <a target='_blank' href='https://next.d3fend.mitre.org/dao/artifact/d3f:File/'>d3f:File</a>.",
+            "caption": "File",
+            "_observable_kind": "Object"
+          },
+          "25": {
+            "description": "Observable by Object.<br>The Process object describes a running instance of a launched program. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Process/'>d3f:Process</a>.",
+            "caption": "Process",
+            "_observable_kind": "Object"
+          },
+          "26": {
+            "description": "Observable by Object.<br>The Geo Location object describes a geographical location, usually associated with an IP address. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:PhysicalLocation/'>d3f:PhysicalLocation</a>.",
+            "caption": "Geo Location",
+            "_observable_kind": "Object"
+          },
+          "27": {
+            "description": "Observable by Object.<br>The Container object describes an instance of a specific container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+            "caption": "Container",
+            "_observable_kind": "Object"
+          },
+          "29": {
+            "description": "Observable by Object.<br>The registry value object describes a Windows registry value.",
+            "caption": "Registry Value",
+            "_observable_kind": "Object"
+          },
+          "30": {
+            "description": "Observable by Object.<br>The Fingerprint object provides detailed information about a digital fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key or file content. It contains the algorithm and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+            "caption": "Fingerprint",
+            "_observable_kind": "Object"
+          },
+          "28": {
+            "description": "Observable by Object.<br>The registry key object describes a Windows registry key. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:WindowsRegistryKey/'>d3f:WindowsRegistryKey</a>.",
+            "caption": "Registry Key",
+            "_observable_kind": "Object"
+          }
+        },
+        "description": "The observable value type identifier.",
+        "requirement": "required",
+        "caption": "Type ID",
+        "type_name": "Integer",
+        "sibling": "type",
+        "_source": "observable"
+      }
+    },
+    {
+      "reputation": {
+        "type": "object_t",
+        "description": "Contains the original and normalized reputation scores.",
+        "requirement": "optional",
+        "caption": "Reputation Scores",
+        "object_name": "Reputation",
+        "object_type": "reputation",
+        "_source": "observable"
+      }
+    }
+  ],
+  "name": "observable",
+  "description": "The observable object is a pivot element that contains related information found in many places in the event.",
+  "extends": "object",
+  "objects": {
+    "reputation": {
+      "attributes": [
+        {
+          "base_score": {
+            "type": "float_t",
+            "description": "The reputation score as reported by the event source.",
+            "requirement": "required",
+            "caption": "Reputation Score",
+            "type_name": "Float",
+            "_source": "reputation"
+          }
+        },
+        {
+          "provider": {
+            "type": "string_t",
+            "description": "The provider of the reputation information.",
+            "requirement": "recommended",
+            "caption": "Provider",
+            "type_name": "String",
+            "_source": "reputation"
+          }
+        },
+        {
+          "score": {
+            "type": "string_t",
+            "description": "The reputation score, normalized to the caption of the score_id value. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Reputation Score",
+            "type_name": "String",
+            "_source": "reputation",
+            "_sibling_of": "score_id"
+          }
+        },
+        {
+          "score_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "Reasonable history of good behavior.",
+                "caption": "Probably Safe"
+              },
+              "6": {
+                "description": "Starting to establish a history of suspicious or risky behavior.",
+                "caption": "Exercise Caution"
+              },
+              "99": {
+                "description": "The reputation score is not mapped. See the <code>rep_score</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The reputation score is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "Long history of good behavior.",
+                "caption": "Very Safe"
+              },
+              "2": {
+                "description": "Consistently good behavior.",
+                "caption": "Safe"
+              },
+              "10": {
+                "description": "Proven evidence of maliciousness.",
+                "caption": "Malicious"
+              },
+              "4": {
+                "description": "Starting to establish a history of normal behavior.",
+                "caption": "Leans Safe"
+              },
+              "5": {
+                "description": "No established history of normal behavior.",
+                "caption": "May not be Safe"
+              },
+              "7": {
+                "description": "A site with a history of suspicious or risky behavior. (spam, scam, potentially unwanted software, potentially malicious).",
+                "caption": "Suspicious/Risky"
+              },
+              "8": {
+                "description": "Strong possibility of maliciousness.",
+                "caption": "Possibly Malicious"
+              },
+              "9": {
+                "description": "Indicators of maliciousness.",
+                "caption": "Probably Malicious"
+              }
+            },
+            "description": "The normalized reputation score identifier.",
+            "requirement": "required",
+            "caption": "Reputation Score ID",
+            "type_name": "Integer",
+            "sibling": "score",
+            "_source": "reputation"
+          }
+        }
+      ],
+      "name": "reputation",
+      "description": "The Reputation object describes the reputation/risk score of an entity (e.g. device, user, domain).",
+      "extends": "object",
+      "caption": "Reputation"
+    }
+  },
+  "caption": "Observable"
+}

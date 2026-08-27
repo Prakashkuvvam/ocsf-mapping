@@ -1,0 +1,2619 @@
+{
+  "attributes": [
+    {
+      "name": {
+        "type": "process_name_t",
+        "description": "The friendly name of the process, for example: <code>Notepad++</code>.",
+        "requirement": "recommended",
+        "caption": "Name",
+        "type_name": "String",
+        "_source": "process"
+      }
+    },
+    {
+      "pid": {
+        "type": "integer_t",
+        "description": "The process identifier, as reported by the operating system. Process ID (PID) is a number used by the operating system to uniquely identify an active process.",
+        "requirement": "recommended",
+        "caption": "Process ID",
+        "type_name": "Integer",
+        "_source": "process"
+      }
+    },
+    {
+      "session": {
+        "type": "object_t",
+        "description": "The user session under which this process is running.",
+        "requirement": "optional",
+        "caption": "Session",
+        "object_name": "Session",
+        "object_type": "session",
+        "_source": "process"
+      }
+    },
+    {
+      "file": {
+        "type": "object_t",
+        "description": "The process file object.",
+        "requirement": "recommended",
+        "caption": "File",
+        "object_name": "File",
+        "object_type": "file",
+        "_source": "process"
+      }
+    },
+    {
+      "user": {
+        "type": "object_t",
+        "description": "The user under which this process is running.",
+        "requirement": "recommended",
+        "caption": "User",
+        "object_name": "User",
+        "object_type": "user",
+        "_source": "process"
+      }
+    },
+    {
+      "group": {
+        "profile": "linux/linux_users",
+        "type": "object_t",
+        "description": "The group under which this process is running.",
+        "requirement": "recommended",
+        "caption": "Group",
+        "object_name": "Group",
+        "object_type": "group",
+        "_source": "linux/process",
+        "_source_patched": "process"
+      }
+    },
+    {
+      "tid": {
+        "type": "integer_t",
+        "description": "The Identifier of the thread associated with the event, as returned by the operating system.",
+        "requirement": "optional",
+        "caption": "Thread ID",
+        "type_name": "Integer",
+        "_source": "process"
+      }
+    },
+    {
+      "uid": {
+        "type": "string_t",
+        "description": "A unique identifier for this process assigned by the producer (tool).  Facilitates correlation of a process event with other events for that process.",
+        "requirement": "recommended",
+        "caption": "Unique ID",
+        "type_name": "String",
+        "_source": "process"
+      }
+    },
+    {
+      "loaded_modules": {
+        "type": "string_t",
+        "description": "The list of loaded module names.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Loaded Modules",
+        "type_name": "String",
+        "_source": "process"
+      }
+    },
+    {
+      "cmd_line": {
+        "type": "string_t",
+        "description": "The full command line used to launch an application, service, process, or job. For example: <code>ssh user@10.0.0.10</code>. If the command line is unavailable or missing, the empty string <code>''</code> is to be used",
+        "requirement": "recommended",
+        "caption": "Command Line",
+        "type_name": "String",
+        "_source": "process"
+      }
+    },
+    {
+      "container": {
+        "profile": "container",
+        "type": "object_t",
+        "description": "The information describing an instance of a container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+        "group": "context",
+        "requirement": "recommended",
+        "caption": "Container",
+        "object_name": "Container",
+        "object_type": "container",
+        "_source": "process"
+      }
+    },
+    {
+      "created_time": {
+        "type": "timestamp_t",
+        "description": "The time when the process was created/started.",
+        "requirement": "recommended",
+        "caption": "Created Time",
+        "type_name": "Timestamp",
+        "_source": "process"
+      }
+    },
+    {
+      "integrity": {
+        "type": "string_t",
+        "description": "The process integrity level, normalized to the caption of the direction_id value. In the case of 'Other', it is defined by the event source (Windows only).",
+        "requirement": "optional",
+        "caption": "Integrity",
+        "type_name": "String",
+        "_source": "process",
+        "_sibling_of": "integrity_id"
+      }
+    },
+    {
+      "integrity_id": {
+        "type": "integer_t",
+        "enum": {
+          "3": {
+            "caption": "Medium"
+          },
+          "6": {
+            "caption": "Protected"
+          },
+          "99": {
+            "caption": "Other"
+          },
+          "0": {
+            "caption": "Unknown"
+          },
+          "1": {
+            "caption": "Untrusted"
+          },
+          "2": {
+            "caption": "Low"
+          },
+          "4": {
+            "caption": "High"
+          },
+          "5": {
+            "caption": "System"
+          }
+        },
+        "description": "The normalized identifier of the process integrity level (Windows only).",
+        "requirement": "optional",
+        "caption": "Integrity Level",
+        "type_name": "Integer",
+        "sibling": "integrity",
+        "_source": "process"
+      }
+    },
+    {
+      "lineage": {
+        "type": "string_t",
+        "description": "The lineage of the process, represented by a list of paths for each ancestor process. For example: <code>['/usr/sbin/sshd', '/usr/bin/bash', '/usr/bin/whoami']</code>.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Lineage",
+        "type_name": "String",
+        "_source": "process"
+      }
+    },
+    {
+      "namespace_pid": {
+        "profile": "container",
+        "type": "integer_t",
+        "description": "If running under a process namespace (such as in a container), the process identifier within that process namespace.",
+        "group": "context",
+        "requirement": "recommended",
+        "caption": "Namespace PID",
+        "type_name": "Integer",
+        "_source": "process"
+      }
+    },
+    {
+      "parent_process": {
+        "type": "object_t",
+        "description": "The parent process of this process object. It is recommended to only populate this field for the first process object, to prevent deep nesting.",
+        "requirement": "recommended",
+        "caption": "Parent Process",
+        "object_name": "Process",
+        "object_type": "process",
+        "_source": "process"
+      }
+    },
+    {
+      "sandbox": {
+        "type": "string_t",
+        "description": "The name of the containment jail (i.e., sandbox). For example, hardened_ps, high_security_ps, oracle_ps, netsvcs_ps, or default_ps.",
+        "requirement": "optional",
+        "caption": "Sandbox",
+        "type_name": "String",
+        "_source": "process"
+      }
+    },
+    {
+      "terminated_time": {
+        "type": "timestamp_t",
+        "description": "The time when the process was terminated.",
+        "requirement": "optional",
+        "caption": "Terminated Time",
+        "type_name": "Timestamp",
+        "_source": "process"
+      }
+    },
+    {
+      "xattributes": {
+        "type": "object_t",
+        "description": "An unordered collection of zero or more name/value pairs that represent a process extended attribute.",
+        "requirement": "optional",
+        "caption": "Extended Attributes",
+        "object_name": "Object",
+        "object_type": "object",
+        "_source": "process"
+      }
+    },
+    {
+      "auid": {
+        "profile": "linux/linux_users",
+        "type": "integer_t",
+        "description": "The audit user assigned at login by the audit subsystem.",
+        "extension": "linux",
+        "requirement": "optional",
+        "extension_id": 1,
+        "caption": "Audit User ID",
+        "type_name": "Integer",
+        "_source": "linux/process",
+        "_source_patched": "process"
+      }
+    },
+    {
+      "euid": {
+        "profile": "linux/linux_users",
+        "type": "integer_t",
+        "description": "The effective user under which this process is running.",
+        "extension": "linux",
+        "requirement": "optional",
+        "extension_id": 1,
+        "caption": "Effective User ID",
+        "type_name": "Integer",
+        "_source": "linux/process",
+        "_source_patched": "process"
+      }
+    },
+    {
+      "egid": {
+        "profile": "linux/linux_users",
+        "type": "integer_t",
+        "description": "The effective group under which this process is running.",
+        "extension": "linux",
+        "requirement": "optional",
+        "extension_id": 1,
+        "caption": "Effective Group ID",
+        "type_name": "Integer",
+        "_source": "linux/process",
+        "_source_patched": "process"
+      }
+    },
+    {
+      "created_time_dt": {
+        "profile": "datetime",
+        "type": "datetime_t",
+        "description": "The time when the process was created/started.",
+        "requirement": "optional",
+        "caption": "Created Time",
+        "type_name": "Datetime",
+        "_source": "process"
+      }
+    },
+    {
+      "terminated_time_dt": {
+        "profile": "datetime",
+        "type": "datetime_t",
+        "description": "The time when the process was terminated.",
+        "requirement": "optional",
+        "caption": "Terminated Time",
+        "type_name": "Datetime",
+        "_source": "process"
+      }
+    }
+  ],
+  "name": "process",
+  "description": "The Process object describes a running instance of a launched program. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Process/'>d3f:Process</a>.",
+  "extends": "_entity",
+  "objects": {
+    "process": {
+      "attributes": [
+        {
+          "name": {
+            "type": "process_name_t",
+            "description": "The friendly name of the process, for example: <code>Notepad++</code>.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "process"
+          }
+        },
+        {
+          "pid": {
+            "type": "integer_t",
+            "description": "The process identifier, as reported by the operating system. Process ID (PID) is a number used by the operating system to uniquely identify an active process.",
+            "requirement": "recommended",
+            "caption": "Process ID",
+            "type_name": "Integer",
+            "_source": "process"
+          }
+        },
+        {
+          "session": {
+            "type": "object_t",
+            "description": "The user session under which this process is running.",
+            "requirement": "optional",
+            "caption": "Session",
+            "object_name": "Session",
+            "object_type": "session",
+            "_source": "process"
+          }
+        },
+        {
+          "file": {
+            "type": "object_t",
+            "description": "The process file object.",
+            "requirement": "recommended",
+            "caption": "File",
+            "object_name": "File",
+            "object_type": "file",
+            "_source": "process"
+          }
+        },
+        {
+          "user": {
+            "type": "object_t",
+            "description": "The user under which this process is running.",
+            "requirement": "recommended",
+            "caption": "User",
+            "object_name": "User",
+            "object_type": "user",
+            "_source": "process"
+          }
+        },
+        {
+          "group": {
+            "profile": "linux/linux_users",
+            "type": "object_t",
+            "description": "The group under which this process is running.",
+            "requirement": "recommended",
+            "caption": "Group",
+            "object_name": "Group",
+            "object_type": "group",
+            "_source": "linux/process",
+            "_source_patched": "process"
+          }
+        },
+        {
+          "tid": {
+            "type": "integer_t",
+            "description": "The Identifier of the thread associated with the event, as returned by the operating system.",
+            "requirement": "optional",
+            "caption": "Thread ID",
+            "type_name": "Integer",
+            "_source": "process"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "A unique identifier for this process assigned by the producer (tool).  Facilitates correlation of a process event with other events for that process.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "process"
+          }
+        },
+        {
+          "loaded_modules": {
+            "type": "string_t",
+            "description": "The list of loaded module names.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Loaded Modules",
+            "type_name": "String",
+            "_source": "process"
+          }
+        },
+        {
+          "cmd_line": {
+            "type": "string_t",
+            "description": "The full command line used to launch an application, service, process, or job. For example: <code>ssh user@10.0.0.10</code>. If the command line is unavailable or missing, the empty string <code>''</code> is to be used",
+            "requirement": "recommended",
+            "caption": "Command Line",
+            "type_name": "String",
+            "_source": "process"
+          }
+        },
+        {
+          "container": {
+            "profile": "container",
+            "type": "object_t",
+            "description": "The information describing an instance of a container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+            "group": "context",
+            "requirement": "recommended",
+            "caption": "Container",
+            "object_name": "Container",
+            "object_type": "container",
+            "_source": "process"
+          }
+        },
+        {
+          "created_time": {
+            "type": "timestamp_t",
+            "description": "The time when the process was created/started.",
+            "requirement": "recommended",
+            "caption": "Created Time",
+            "type_name": "Timestamp",
+            "_source": "process"
+          }
+        },
+        {
+          "integrity": {
+            "type": "string_t",
+            "description": "The process integrity level, normalized to the caption of the direction_id value. In the case of 'Other', it is defined by the event source (Windows only).",
+            "requirement": "optional",
+            "caption": "Integrity",
+            "type_name": "String",
+            "_source": "process",
+            "_sibling_of": "integrity_id"
+          }
+        },
+        {
+          "integrity_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "caption": "Medium"
+              },
+              "6": {
+                "caption": "Protected"
+              },
+              "99": {
+                "caption": "Other"
+              },
+              "0": {
+                "caption": "Unknown"
+              },
+              "1": {
+                "caption": "Untrusted"
+              },
+              "2": {
+                "caption": "Low"
+              },
+              "4": {
+                "caption": "High"
+              },
+              "5": {
+                "caption": "System"
+              }
+            },
+            "description": "The normalized identifier of the process integrity level (Windows only).",
+            "requirement": "optional",
+            "caption": "Integrity Level",
+            "type_name": "Integer",
+            "sibling": "integrity",
+            "_source": "process"
+          }
+        },
+        {
+          "lineage": {
+            "type": "string_t",
+            "description": "The lineage of the process, represented by a list of paths for each ancestor process. For example: <code>['/usr/sbin/sshd', '/usr/bin/bash', '/usr/bin/whoami']</code>.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Lineage",
+            "type_name": "String",
+            "_source": "process"
+          }
+        },
+        {
+          "namespace_pid": {
+            "profile": "container",
+            "type": "integer_t",
+            "description": "If running under a process namespace (such as in a container), the process identifier within that process namespace.",
+            "group": "context",
+            "requirement": "recommended",
+            "caption": "Namespace PID",
+            "type_name": "Integer",
+            "_source": "process"
+          }
+        },
+        {
+          "parent_process": {
+            "type": "object_t",
+            "description": "The parent process of this process object. It is recommended to only populate this field for the first process object, to prevent deep nesting.",
+            "requirement": "recommended",
+            "caption": "Parent Process",
+            "object_name": "Process",
+            "object_type": "process",
+            "_source": "process"
+          }
+        },
+        {
+          "sandbox": {
+            "type": "string_t",
+            "description": "The name of the containment jail (i.e., sandbox). For example, hardened_ps, high_security_ps, oracle_ps, netsvcs_ps, or default_ps.",
+            "requirement": "optional",
+            "caption": "Sandbox",
+            "type_name": "String",
+            "_source": "process"
+          }
+        },
+        {
+          "terminated_time": {
+            "type": "timestamp_t",
+            "description": "The time when the process was terminated.",
+            "requirement": "optional",
+            "caption": "Terminated Time",
+            "type_name": "Timestamp",
+            "_source": "process"
+          }
+        },
+        {
+          "xattributes": {
+            "type": "object_t",
+            "description": "An unordered collection of zero or more name/value pairs that represent a process extended attribute.",
+            "requirement": "optional",
+            "caption": "Extended Attributes",
+            "object_name": "Object",
+            "object_type": "object",
+            "_source": "process"
+          }
+        },
+        {
+          "auid": {
+            "profile": "linux/linux_users",
+            "type": "integer_t",
+            "description": "The audit user assigned at login by the audit subsystem.",
+            "extension": "linux",
+            "requirement": "optional",
+            "extension_id": 1,
+            "caption": "Audit User ID",
+            "type_name": "Integer",
+            "_source": "linux/process",
+            "_source_patched": "process"
+          }
+        },
+        {
+          "euid": {
+            "profile": "linux/linux_users",
+            "type": "integer_t",
+            "description": "The effective user under which this process is running.",
+            "extension": "linux",
+            "requirement": "optional",
+            "extension_id": 1,
+            "caption": "Effective User ID",
+            "type_name": "Integer",
+            "_source": "linux/process",
+            "_source_patched": "process"
+          }
+        },
+        {
+          "egid": {
+            "profile": "linux/linux_users",
+            "type": "integer_t",
+            "description": "The effective group under which this process is running.",
+            "extension": "linux",
+            "requirement": "optional",
+            "extension_id": 1,
+            "caption": "Effective Group ID",
+            "type_name": "Integer",
+            "_source": "linux/process",
+            "_source_patched": "process"
+          }
+        },
+        {
+          "created_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The time when the process was created/started.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Datetime",
+            "_source": "process"
+          }
+        },
+        {
+          "terminated_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The time when the process was terminated.",
+            "requirement": "optional",
+            "caption": "Terminated Time",
+            "type_name": "Datetime",
+            "_source": "process"
+          }
+        }
+      ],
+      "name": "process",
+      "description": "The Process object describes a running instance of a launched program. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Process/'>d3f:Process</a>.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "pid",
+          "uid"
+        ]
+      },
+      "profiles": [
+        "container",
+        "linux/linux_users",
+        "datetime"
+      ],
+      "caption": "Process",
+      "observable": 25
+    },
+    "session": {
+      "attributes": [
+        {
+          "count": {
+            "type": "integer_t",
+            "description": "The number of identical sessions spawned from the same source IP, destination IP, application, and content/threat type seen over a period of time.",
+            "requirement": "optional",
+            "caption": "Count",
+            "type_name": "Integer",
+            "_source": "session"
+          }
+        },
+        {
+          "terminal": {
+            "type": "string_t",
+            "description": "The Pseudo Terminal associated with the session. Ex: the tty or pts value.",
+            "requirement": "optional",
+            "caption": "Terminal",
+            "type_name": "String",
+            "_source": "session"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the session.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "session"
+          }
+        },
+        {
+          "uuid": {
+            "type": "uuid_t",
+            "description": "The universally unique identifier of the session.",
+            "requirement": "optional",
+            "caption": "UUID",
+            "type_name": "UUID",
+            "_source": "session"
+          }
+        },
+        {
+          "issuer": {
+            "type": "string_t",
+            "description": "The identifier of the session issuer.",
+            "requirement": "recommended",
+            "caption": "Issuer Details",
+            "type_name": "String",
+            "_source": "session"
+          }
+        },
+        {
+          "created_time": {
+            "type": "timestamp_t",
+            "description": "The time when the session was created.",
+            "requirement": "recommended",
+            "caption": "Created Time",
+            "type_name": "Timestamp",
+            "_source": "session"
+          }
+        },
+        {
+          "credential_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the user's credential. For example, AWS Access Key ID.",
+            "requirement": "optional",
+            "caption": "User Credential ID",
+            "type_name": "String",
+            "_source": "session"
+          }
+        },
+        {
+          "expiration_reason": {
+            "type": "string_t",
+            "description": "The reason which triggered the session expiration.",
+            "requirement": "optional",
+            "caption": "Expiration Reason",
+            "type_name": "String",
+            "_source": "session"
+          }
+        },
+        {
+          "expiration_time": {
+            "type": "timestamp_t",
+            "description": "The session expiration time.",
+            "requirement": "optional",
+            "caption": "Expiration Time",
+            "type_name": "Timestamp",
+            "_source": "session"
+          }
+        },
+        {
+          "is_mfa": {
+            "type": "boolean_t",
+            "description": "Indicates whether Multi Factor Authentication was used during authentication.",
+            "requirement": "optional",
+            "caption": "Multi Factor Authentication",
+            "type_name": "Boolean",
+            "_source": "session"
+          }
+        },
+        {
+          "is_remote": {
+            "type": "boolean_t",
+            "description": "The indication of whether the session is remote.",
+            "requirement": "recommended",
+            "caption": "Remote",
+            "type_name": "Boolean",
+            "_source": "session"
+          }
+        },
+        {
+          "is_vpn": {
+            "type": "boolean_t",
+            "description": "The indication of whether the session is a VPN session.",
+            "requirement": "optional",
+            "caption": "VPN Session",
+            "type_name": "Boolean",
+            "_source": "session"
+          }
+        },
+        {
+          "uid_alt": {
+            "type": "string_t",
+            "description": "The alternate unique identifier of the session. e.g. AWS ARN - <code>arn:aws:sts::123344444444:assumed-role/Admin/example-session</code>.",
+            "requirement": "optional",
+            "caption": "Alternate ID",
+            "type_name": "String",
+            "_source": "session"
+          }
+        },
+        {
+          "expiration_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The session expiration time.",
+            "requirement": "optional",
+            "caption": "Expiration Time",
+            "type_name": "Datetime",
+            "_source": "session"
+          }
+        },
+        {
+          "created_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The time when the session was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Datetime",
+            "_source": "session"
+          }
+        }
+      ],
+      "name": "session",
+      "description": "The Session object describes details about an authenticated session. e.g. Session Creation Time, Session Issuer. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Session/'>d3f:Session</a>.",
+      "extends": "object",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Session"
+    },
+    "file": {
+      "attributes": [
+        {
+          "attributes": {
+            "type": "integer_t",
+            "description": "The bitmask value that represents the file attributes.",
+            "requirement": "optional",
+            "caption": "Attributes",
+            "type_name": "Integer",
+            "_source": "file"
+          }
+        },
+        {
+          "name": {
+            "type": "file_name_t",
+            "description": "The name of the file. For example: <code>svchost.exe</code>",
+            "requirement": "required",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "file"
+          }
+        },
+        {
+          "owner": {
+            "type": "object_t",
+            "description": "The user that owns the file/object.",
+            "requirement": "optional",
+            "caption": "Owner",
+            "object_name": "User",
+            "object_type": "user",
+            "_source": "file"
+          }
+        },
+        {
+          "size": {
+            "type": "long_t",
+            "description": "The size of data, in bytes.",
+            "requirement": "optional",
+            "caption": "Size",
+            "type_name": "Long",
+            "_source": "file"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The file type.",
+            "requirement": "optional",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "file",
+            "_sibling_of": "type_id"
+          }
+        },
+        {
+          "version": {
+            "type": "string_t",
+            "description": "The file version. For example: <code>8.0.7601.17514</code>.",
+            "requirement": "optional",
+            "caption": "Version",
+            "type_name": "String",
+            "_source": "file"
+          }
+        },
+        {
+          "path": {
+            "type": "string_t",
+            "description": "The full path to the file. For example: <code>c:\\windows\\system32\\svchost.exe</code>.",
+            "requirement": "recommended",
+            "caption": "Path",
+            "type_name": "String",
+            "_source": "file"
+          }
+        },
+        {
+          "signature": {
+            "type": "object_t",
+            "description": "The digital signature of the file.",
+            "requirement": "optional",
+            "caption": "Digital Signature",
+            "object_name": "Digital Signature",
+            "object_type": "digital_signature",
+            "_source": "file"
+          }
+        },
+        {
+          "modifier": {
+            "type": "object_t",
+            "description": "The user that last modified the file.",
+            "requirement": "optional",
+            "caption": "Modifier",
+            "object_name": "User",
+            "object_type": "user",
+            "_source": "file"
+          }
+        },
+        {
+          "product": {
+            "type": "object_t",
+            "description": "The product that created or installed the file.",
+            "requirement": "optional",
+            "caption": "Product",
+            "object_name": "Product",
+            "object_type": "product",
+            "_source": "file"
+          }
+        },
+        {
+          "desc": {
+            "type": "string_t",
+            "description": "The description of the file, as returned by file system. For example: the description as returned by the Unix file command or the Windows file type.",
+            "requirement": "optional",
+            "caption": "Description",
+            "type_name": "String",
+            "_source": "file"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the file as defined by the storage system, such the file system file ID.",
+            "requirement": "optional",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "file"
+          }
+        },
+        {
+          "type_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "caption": "Character Device"
+              },
+              "6": {
+                "caption": "Named Pipe"
+              },
+              "99": {
+                "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The type is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "caption": "Regular File"
+              },
+              "2": {
+                "caption": "Folder"
+              },
+              "4": {
+                "caption": "Block Device"
+              },
+              "5": {
+                "caption": "Local Socket"
+              },
+              "7": {
+                "caption": "Symbolic Link"
+              }
+            },
+            "description": "The file type ID.",
+            "requirement": "required",
+            "caption": "Type ID",
+            "type_name": "Integer",
+            "sibling": "type",
+            "_source": "file"
+          }
+        },
+        {
+          "accessor": {
+            "type": "object_t",
+            "description": "The name of the user who last accessed the object.",
+            "requirement": "optional",
+            "caption": "Accessor",
+            "object_name": "User",
+            "object_type": "user",
+            "_source": "file"
+          }
+        },
+        {
+          "company_name": {
+            "type": "string_t",
+            "description": "The name of the company that published the file. For example: <code>Microsoft Corporation</code>.",
+            "requirement": "optional",
+            "caption": "Company Name",
+            "type_name": "String",
+            "_source": "file"
+          }
+        },
+        {
+          "creator": {
+            "type": "object_t",
+            "description": "The user that created the file.",
+            "requirement": "optional",
+            "caption": "Creator",
+            "object_name": "User",
+            "object_type": "user",
+            "_source": "file"
+          }
+        },
+        {
+          "mime_type": {
+            "type": "string_t",
+            "description": "The Multipurpose Internet Mail Extensions (MIME) type of the file, if applicable.",
+            "requirement": "optional",
+            "caption": "MIME type",
+            "type_name": "String",
+            "_source": "file"
+          }
+        },
+        {
+          "parent_folder": {
+            "type": "string_t",
+            "description": "The parent folder in which the file resides. For example: <code>c:\\windows\\system32</code>",
+            "requirement": "optional",
+            "caption": "Parent Folder",
+            "type_name": "String",
+            "_source": "file"
+          }
+        },
+        {
+          "accessed_time": {
+            "type": "timestamp_t",
+            "description": "The time when the file was last accessed.",
+            "requirement": "optional",
+            "caption": "Accessed Time",
+            "type_name": "Timestamp",
+            "_source": "file"
+          }
+        },
+        {
+          "confidentiality": {
+            "type": "string_t",
+            "description": "The file content confidentiality, normalized to the confidentiality_id value. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Confidentiality",
+            "type_name": "String",
+            "_source": "file",
+            "_sibling_of": "confidentiality_id"
+          }
+        },
+        {
+          "confidentiality_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "caption": "Secret"
+              },
+              "99": {
+                "description": "The confidentiality is not mapped. See the <code>confidentiality</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The confidentiality is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "caption": "Not Confidential"
+              },
+              "2": {
+                "caption": "Confidential"
+              },
+              "4": {
+                "caption": "Top Secret"
+              }
+            },
+            "description": "The normalized identifier of the file content confidentiality indicator.",
+            "requirement": "optional",
+            "caption": "Confidentiality ID",
+            "type_name": "Integer",
+            "sibling": "confidentiality",
+            "_source": "file"
+          }
+        },
+        {
+          "created_time": {
+            "type": "timestamp_t",
+            "description": "The time when the file was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Timestamp",
+            "_source": "file"
+          }
+        },
+        {
+          "hashes": {
+            "type": "object_t",
+            "description": "An array of hash attributes.",
+            "is_array": true,
+            "requirement": "recommended",
+            "caption": "Hashes",
+            "object_name": "Fingerprint",
+            "object_type": "fingerprint",
+            "_source": "file"
+          }
+        },
+        {
+          "is_system": {
+            "type": "boolean_t",
+            "description": "The indication of whether the object is part of the operating system.",
+            "requirement": "optional",
+            "caption": "System",
+            "type_name": "Boolean",
+            "_source": "file"
+          }
+        },
+        {
+          "modified_time": {
+            "type": "timestamp_t",
+            "description": "The time when the file was last modified.",
+            "requirement": "optional",
+            "caption": "Modified Time",
+            "type_name": "Timestamp",
+            "_source": "file"
+          }
+        },
+        {
+          "security_descriptor": {
+            "type": "string_t",
+            "description": "The object security descriptor.",
+            "requirement": "optional",
+            "caption": "Security Descriptor",
+            "type_name": "String",
+            "_source": "file"
+          }
+        },
+        {
+          "xattributes": {
+            "type": "object_t",
+            "description": "An unordered collection of zero or more name/value pairs where each pair represents a file or folder extended attribute.</p>For example: Windows alternate data stream attributes (ADS stream name, ADS size, etc.), user-defined or application-defined attributes, ACL, owner, primary group, etc. Examples from DCS: </p><ul><li><strong>ads_name</strong></li><li><strong>ads_size</strong></li><li><strong>dacl</strong></li><li><strong>owner</strong></li><li><strong>primary_group</strong></li><li><strong>link_name</strong> - name of the link associated to the file.</li><li><strong>hard_link_count</strong> - the number of links that are associated to the file.</li></ul>",
+            "requirement": "optional",
+            "caption": "Extended Attributes",
+            "object_name": "Object",
+            "object_type": "object",
+            "_source": "file"
+          }
+        },
+        {
+          "modified_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The time when the file was last modified.",
+            "requirement": "optional",
+            "caption": "Modified Time",
+            "type_name": "Datetime",
+            "_source": "file"
+          }
+        },
+        {
+          "accessed_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The time when the file was last accessed.",
+            "requirement": "optional",
+            "caption": "Accessed Time",
+            "type_name": "Datetime",
+            "_source": "file"
+          }
+        },
+        {
+          "created_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The time when the file was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Datetime",
+            "_source": "file"
+          }
+        }
+      ],
+      "name": "file",
+      "description": "The File object represents the metadata associated with a file stored in a computer system. It encompasses information about the file itself, including its attributes, properties, and organizational details. Defined by D3FEND <a target='_blank' href='https://next.d3fend.mitre.org/dao/artifact/d3f:File/'>d3f:File</a>.",
+      "extends": "_entity",
+      "constraints": {},
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "File",
+      "observable": 24
+    },
+    "user": {
+      "attributes": [
+        {
+          "name": {
+            "type": "username_t",
+            "description": "The username. For example, <code>janedoe1</code>.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "user"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The type of the user. For example, System, AWS IAM User, etc.",
+            "requirement": "optional",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "user",
+            "_sibling_of": "type_id"
+          }
+        },
+        {
+          "domain": {
+            "type": "string_t",
+            "description": "The domain where the user is defined. For example: the LDAP or Active Directory domain.",
+            "requirement": "optional",
+            "caption": "Domain",
+            "type_name": "String",
+            "_source": "user"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique user identifier. For example, the Windows user SID, ActiveDirectory DN or AWS user ARN.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "user"
+          }
+        },
+        {
+          "org": {
+            "type": "object_t",
+            "description": "Organization and org unit related to the user.",
+            "requirement": "optional",
+            "caption": "Organization",
+            "object_name": "Organization",
+            "object_type": "organization",
+            "_source": "user"
+          }
+        },
+        {
+          "groups": {
+            "type": "object_t",
+            "description": "The administrative groups to which the user belongs.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Groups",
+            "object_name": "Group",
+            "object_type": "group",
+            "_source": "user"
+          }
+        },
+        {
+          "type_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "System account. For example, Windows computer accounts with a trailing dollar sign ($).",
+                "caption": "System"
+              },
+              "99": {
+                "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The type is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "Regular user account.",
+                "caption": "User"
+              },
+              "2": {
+                "description": "Admin/root user account.",
+                "caption": "Admin"
+              }
+            },
+            "description": "The account type identifier.",
+            "requirement": "recommended",
+            "caption": "Type ID",
+            "type_name": "Integer",
+            "sibling": "type",
+            "_source": "user"
+          }
+        },
+        {
+          "full_name": {
+            "type": "string_t",
+            "description": "The full name of the person, as per the LDAP Common Name attribute (cn).",
+            "requirement": "optional",
+            "caption": "Full Name",
+            "type_name": "String",
+            "_source": "user"
+          }
+        },
+        {
+          "account": {
+            "type": "object_t",
+            "description": "The user's account or the account associated with the user.",
+            "requirement": "optional",
+            "caption": "Account",
+            "object_name": "Account",
+            "object_type": "account",
+            "_source": "user"
+          }
+        },
+        {
+          "credential_uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the user's credential. For example, AWS Access Key ID.",
+            "requirement": "optional",
+            "caption": "User Credential ID",
+            "type_name": "String",
+            "_source": "user"
+          }
+        },
+        {
+          "email_addr": {
+            "type": "email_t",
+            "description": "The user's primary email address.",
+            "requirement": "optional",
+            "caption": "Email Address",
+            "type_name": "Email Address",
+            "_source": "user"
+          }
+        },
+        {
+          "ldap_person": {
+            "type": "object_t",
+            "description": "The additional LDAP attributes that describe a person.",
+            "requirement": "optional",
+            "caption": "LDAP Person",
+            "object_name": "LDAP Person",
+            "object_type": "ldap_person",
+            "_source": "user"
+          }
+        },
+        {
+          "uid_alt": {
+            "type": "string_t",
+            "description": "The alternate user identifier. For example, the Active Directory user GUID or AWS user Principal ID.",
+            "requirement": "optional",
+            "caption": "Alternate ID",
+            "type_name": "String",
+            "_source": "user"
+          }
+        }
+      ],
+      "name": "user",
+      "description": "The User object describes the characteristics of a user/person or a security principal. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:UserAccount/'>d3f:UserAccount</a>.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "account",
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "User",
+      "observable": 21
+    },
+    "group": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The group name.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The type of the group or account.",
+            "requirement": "optional",
+            "caption": "Account Type",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "domain": {
+            "type": "string_t",
+            "description": "The domain where the group is defined. For example: the LDAP or Active Directory domain.",
+            "requirement": "optional",
+            "caption": "Domain",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "desc": {
+            "type": "string_t",
+            "description": "The group description.",
+            "requirement": "optional",
+            "caption": "Description",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the group. For example, for Windows events this is the security identifier (SID) of the group.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "group"
+          }
+        },
+        {
+          "privileges": {
+            "type": "string_t",
+            "description": "The group privileges.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Privileges",
+            "type_name": "String",
+            "_source": "group"
+          }
+        }
+      ],
+      "name": "group",
+      "description": "The Group object represents a collection or association of entities, such as users, policies, or devices. It serves as a logical grouping mechanism to organize and manage entities with similar characteristics or permissions within a system or organization.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Group"
+    },
+    "location": {
+      "attributes": [
+        {
+          "desc": {
+            "type": "string_t",
+            "description": "The description of the geographical location.",
+            "requirement": "optional",
+            "caption": "Description",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "city": {
+            "type": "string_t",
+            "description": "The name of the city.",
+            "requirement": "recommended",
+            "caption": "City",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "country": {
+            "type": "string_t",
+            "description": "The ISO 3166-1 Alpha-2 country code. For the complete list of country codes see <a target='_blank' href='https://www.iso.org/obp/ui/#iso:pub:PUB500001:en' >ISO 3166-1 alpha-2 codes</a>.<p><b>Note:</b> The two letter country code should be capitalized. For example: <code>US</code> or <code>CA</code>.</p>",
+            "requirement": "recommended",
+            "caption": "Country",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "coordinates": {
+            "type": "float_t",
+            "description": "A two-element array, containing a longitude/latitude pair. The format conforms with <a target='_blank' href='https://geojson.org'>GeoJSON</a>. For example: <code>[-73.983, 40.719]</code>.",
+            "is_array": true,
+            "requirement": "recommended",
+            "caption": "Coordinates",
+            "type_name": "Float",
+            "_source": "location"
+          }
+        },
+        {
+          "continent": {
+            "type": "string_t",
+            "description": "The name of the continent.",
+            "requirement": "recommended",
+            "caption": "Continent",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "is_on_premises": {
+            "type": "boolean_t",
+            "description": "The indication of whether the location is on premises.",
+            "requirement": "optional",
+            "caption": "On Premises",
+            "type_name": "Boolean",
+            "_source": "location"
+          }
+        },
+        {
+          "isp": {
+            "type": "string_t",
+            "description": "The name of the Internet Service Provider (ISP).",
+            "requirement": "optional",
+            "caption": "ISP",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "postal_code": {
+            "type": "string_t",
+            "description": "The postal code of the location.",
+            "requirement": "optional",
+            "caption": "Postal Code",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "provider": {
+            "type": "string_t",
+            "description": "The provider of the geographical location data.",
+            "requirement": "optional",
+            "caption": "Provider",
+            "type_name": "String",
+            "_source": "location"
+          }
+        },
+        {
+          "region": {
+            "type": "string_t",
+            "description": "The alphanumeric code that identifies the principal subdivision (e.g. province or state) of the country. Region codes are defined at <a target='_blank' href='https://www.iso.org/iso-3166-country-codes.html'>ISO 3166-2</a> and have a limit of three characters. For example, see <a target='_blank' href='https://www.iso.org/obp/ui/#iso:code:3166:US'>the region codes for the US</a>.",
+            "requirement": "optional",
+            "caption": "Region",
+            "type_name": "String",
+            "_source": "location"
+          }
+        }
+      ],
+      "name": "location",
+      "description": "The Geo Location object describes a geographical location, usually associated with an IP address. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:PhysicalLocation/'>d3f:PhysicalLocation</a>.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "coordinates",
+          "city",
+          "country",
+          "postal_code",
+          "region"
+        ]
+      },
+      "caption": "Geo Location",
+      "observable": 26
+    },
+    "product": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the product.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "product"
+          }
+        },
+        {
+          "version": {
+            "type": "string_t",
+            "description": "The version of the product, as defined by the event source. For example: <code>2013.1.3-beta</code>.",
+            "requirement": "recommended",
+            "caption": "Version",
+            "type_name": "String",
+            "_source": "product"
+          }
+        },
+        {
+          "path": {
+            "type": "string_t",
+            "description": "The installation path of the product.",
+            "requirement": "optional",
+            "caption": "Path",
+            "type_name": "String",
+            "_source": "product"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the product.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "product"
+          }
+        },
+        {
+          "feature": {
+            "type": "object_t",
+            "description": "The feature that reported the event.",
+            "requirement": "optional",
+            "caption": "Feature",
+            "object_name": "Feature",
+            "object_type": "feature",
+            "_source": "product"
+          }
+        },
+        {
+          "lang": {
+            "type": "string_t",
+            "description": "The two letter lower case language codes, as defined by <a target='_blank' href='https://en.wikipedia.org/wiki/ISO_639-1'>ISO 639-1</a>. For example: <code>en</code> (English), <code>de</code> (German), or <code>fr</code> (French).",
+            "requirement": "optional",
+            "caption": "Language",
+            "type_name": "String",
+            "_source": "product"
+          }
+        },
+        {
+          "cpe_name": {
+            "type": "string_t",
+            "description": "The Common Platform Enumeration (CPE) name as described by (<a target='_blank' href='https://nvd.nist.gov/products/cpe'>NIST</a>) For example: <code>cpe:/a:apple:safari:16.2</code>.",
+            "requirement": "optional",
+            "caption": "The product CPE identifier",
+            "type_name": "String",
+            "_source": "product"
+          }
+        },
+        {
+          "url_string": {
+            "type": "url_t",
+            "description": "The URL pointing towards the product.",
+            "requirement": "optional",
+            "caption": "URL String",
+            "type_name": "URL String",
+            "_source": "product"
+          }
+        },
+        {
+          "vendor_name": {
+            "type": "string_t",
+            "description": "The name of the vendor of the product.",
+            "requirement": "required",
+            "caption": "Vendor Name",
+            "type_name": "String",
+            "_source": "product"
+          }
+        }
+      ],
+      "name": "product",
+      "description": "The Product object describes characteristics of a software product.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Product"
+    },
+    "image": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The image name. For example: <code>elixir</code>.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "tag": {
+            "type": "string_t",
+            "description": "The image tag. For example: <code>1.11-alpine</code>.",
+            "requirement": "optional",
+            "caption": "Image Tag",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "path": {
+            "type": "string_t",
+            "description": "The full path to the image file.",
+            "requirement": "optional",
+            "caption": "Path",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique image ID. For example: <code>77af4d6b9913</code>.",
+            "requirement": "required",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "image"
+          }
+        },
+        {
+          "labels": {
+            "type": "string_t",
+            "description": "The image labels.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Labels",
+            "type_name": "String",
+            "_source": "image"
+          }
+        }
+      ],
+      "name": "image",
+      "description": "The Image object provides a description of a specific Virtual Machine (VM) or Container image. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:ContainerImage/'>d3f:ContainerImage</a>.",
+      "extends": "_entity",
+      "constraints": {},
+      "caption": "Image"
+    },
+    "object": {
+      "attributes": [],
+      "name": "object",
+      "description": "An unordered collection of attributes. It defines a set of attributes available in all objects. It can be also used as a generic object to log objects that are not otherwise defined by the schema.",
+      "caption": "Object"
+    },
+    "feature": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the feature.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "feature"
+          }
+        },
+        {
+          "version": {
+            "type": "string_t",
+            "description": "The version of the feature.",
+            "requirement": "recommended",
+            "caption": "Version",
+            "type_name": "String",
+            "_source": "feature"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the feature.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "feature"
+          }
+        }
+      ],
+      "name": "feature",
+      "description": "The Feature object provides information about the software product feature that generated a specific event. It encompasses details related to the capabilities, components, user interface (UI) design, and performance upgrades associated with the feature.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Feature"
+    },
+    "certificate": {
+      "attributes": [
+        {
+          "version": {
+            "type": "string_t",
+            "description": "The certificate version.",
+            "requirement": "recommended",
+            "caption": "Version",
+            "type_name": "String",
+            "_source": "certificate"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the certificate.",
+            "requirement": "optional",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "certificate"
+          }
+        },
+        {
+          "subject": {
+            "type": "string_t",
+            "description": "The certificate subject distinguished name.",
+            "requirement": "recommended",
+            "caption": "Subject Distinguished Name",
+            "type_name": "String",
+            "_source": "certificate"
+          }
+        },
+        {
+          "issuer": {
+            "type": "string_t",
+            "description": "The certificate issuer distinguished name.",
+            "requirement": "required",
+            "caption": "Issuer Distinguished Name",
+            "type_name": "String",
+            "_source": "certificate"
+          }
+        },
+        {
+          "fingerprints": {
+            "type": "object_t",
+            "description": "The fingerprint list of the certificate.",
+            "is_array": true,
+            "requirement": "required",
+            "caption": "Fingerprints",
+            "object_name": "Fingerprint",
+            "object_type": "fingerprint",
+            "_source": "certificate"
+          }
+        },
+        {
+          "created_time": {
+            "type": "timestamp_t",
+            "description": "The time when the certificate was created.",
+            "requirement": "recommended",
+            "caption": "Created Time",
+            "type_name": "Timestamp",
+            "_source": "certificate"
+          }
+        },
+        {
+          "expiration_time": {
+            "type": "timestamp_t",
+            "description": "The expiration time of the certificate.",
+            "requirement": "recommended",
+            "caption": "Expiration Time",
+            "type_name": "Timestamp",
+            "_source": "certificate"
+          }
+        },
+        {
+          "serial_number": {
+            "type": "string_t",
+            "description": "The serial number of the certificate used to create the digital signature.",
+            "requirement": "required",
+            "caption": "Certificate Serial Number",
+            "type_name": "String",
+            "_source": "certificate"
+          }
+        },
+        {
+          "expiration_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The expiration time of the certificate.",
+            "requirement": "optional",
+            "caption": "Expiration Time",
+            "type_name": "Datetime",
+            "_source": "certificate"
+          }
+        },
+        {
+          "created_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The time when the certificate was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Datetime",
+            "_source": "certificate"
+          }
+        }
+      ],
+      "name": "certificate",
+      "description": "The Digital Certificate, also known as a Public Key Certificate, object contains information about the ownership and usage of a public key. It serves as a means to establish trust in the authenticity and integrity of the public key and the associated entity. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Certificate/'>d3f:Certificate</a>.",
+      "extends": "object",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Digital Certificate"
+    },
+    "fingerprint": {
+      "attributes": [
+        {
+          "value": {
+            "type": "file_hash_t",
+            "description": "The digital fingerprint value.",
+            "requirement": "required",
+            "caption": "Value",
+            "type_name": "String",
+            "_source": "fingerprint"
+          }
+        },
+        {
+          "algorithm": {
+            "type": "string_t",
+            "description": "The hash algorithm used to create the digital fingerprint, normalized to the caption of 'algorithm_id'. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Algorithm",
+            "type_name": "String",
+            "_source": "fingerprint",
+            "_sibling_of": "algorithm_id"
+          }
+        },
+        {
+          "algorithm_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+                "caption": "SHA-256"
+              },
+              "6": {
+                "description": "The TLSH fuzzy hashing algorithm.",
+                "caption": "TLSH"
+              },
+              "99": {
+                "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The algorithm is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+                "caption": "MD5"
+              },
+              "2": {
+                "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+                "caption": "SHA-1"
+              },
+              "4": {
+                "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+                "caption": "SHA-512"
+              },
+              "5": {
+                "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+                "caption": "CTPH"
+              },
+              "7": {
+                "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+                "caption": "quickXorHash"
+              }
+            },
+            "description": "The identifier of the normalized hash algorithm, which was used to create the digital fingerprint.",
+            "requirement": "required",
+            "caption": "Algorithm ID",
+            "type_name": "Integer",
+            "sibling": "algorithm",
+            "_source": "fingerprint"
+          }
+        }
+      ],
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a digital fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key or file content. It contains the algorithm and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "caption": "Fingerprint",
+      "observable": 30
+    },
+    "account": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the account (e.g. GCP Account Name).",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "account"
+          }
+        },
+        {
+          "type": {
+            "type": "string_t",
+            "description": "The account type, normalized to the caption of 'account_type_id'. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Type",
+            "type_name": "String",
+            "_source": "account",
+            "_sibling_of": "type_id"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the account (e.g. AWS Account ID).",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "account"
+          }
+        },
+        {
+          "type_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "caption": "AWS IAM User"
+              },
+              "6": {
+                "caption": "Azure AD Account"
+              },
+              "99": {
+                "description": "The account type is not mapped.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The account type is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "caption": "LDAP Account"
+              },
+              "2": {
+                "caption": "Windows Account"
+              },
+              "10": {
+                "caption": "AWS Account"
+              },
+              "4": {
+                "caption": "AWS IAM Role"
+              },
+              "5": {
+                "caption": "GCP Account"
+              },
+              "7": {
+                "caption": "Mac OS Account"
+              },
+              "8": {
+                "caption": "Apple Account"
+              },
+              "9": {
+                "caption": "Linux Account"
+              }
+            },
+            "description": "The normalized account type identifier.",
+            "requirement": "recommended",
+            "caption": "Type ID",
+            "type_name": "Integer",
+            "sibling": "type",
+            "_source": "account"
+          }
+        }
+      ],
+      "name": "account",
+      "description": "The Account object contains details about the account that initiated or performed a specific activity within a system or application.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Account"
+    },
+    "container": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The container name.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "runtime": {
+            "type": "string_t",
+            "description": "The backend running the container, such as containerd or cri-o.",
+            "requirement": "optional",
+            "caption": "Runtime",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "size": {
+            "type": "long_t",
+            "description": "The size of the container image.",
+            "requirement": "recommended",
+            "caption": "Size",
+            "type_name": "Long",
+            "_source": "container"
+          }
+        },
+        {
+          "tag": {
+            "type": "string_t",
+            "description": "The tag used by the container. It can indicate version, format, OS.",
+            "requirement": "optional",
+            "caption": "Image Tag",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The full container unique identifier for this instantiation of the container. For example: <code>ac2ea168264a08f9aaca0dfc82ff3551418dfd22d02b713142a6843caa2f61bf</code>.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "image": {
+            "type": "object_t",
+            "description": "The container image used as a template to run the container.",
+            "requirement": "recommended",
+            "caption": "Image",
+            "object_name": "Image",
+            "object_type": "image",
+            "_source": "container"
+          }
+        },
+        {
+          "hash": {
+            "type": "object_t",
+            "description": "Commit hash of image created for docker or the SHA256 hash of the container. For example: <code>13550340a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de</code>.",
+            "requirement": "recommended",
+            "caption": "Hash",
+            "object_name": "Fingerprint",
+            "object_type": "fingerprint",
+            "_source": "container"
+          }
+        },
+        {
+          "network_driver": {
+            "type": "string_t",
+            "description": "The network driver used by the container. For example, bridge, overlay, host, none, etc.",
+            "requirement": "optional",
+            "caption": "Network Driver",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "orchestrator": {
+            "type": "string_t",
+            "description": "The orchestrator managing the container, such as ECS, EKS, K8s, or OpenShift.",
+            "requirement": "optional",
+            "caption": "Orchestrator",
+            "type_name": "String",
+            "_source": "container"
+          }
+        },
+        {
+          "pod_uuid": {
+            "type": "uuid_t",
+            "description": "The unique identifier of the pod (or equivalent) that the container is executing on.",
+            "requirement": "optional",
+            "caption": "Pod UUID",
+            "type_name": "UUID",
+            "_source": "container"
+          }
+        }
+      ],
+      "name": "container",
+      "description": "The Container object describes an instance of a specific container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "uid",
+          "name"
+        ]
+      },
+      "caption": "Container",
+      "observable": 27
+    },
+    "ldap_person": {
+      "attributes": [
+        {
+          "location": {
+            "type": "object_t",
+            "description": "The geographical location associated with a user. This is typically the user's usual work location.",
+            "requirement": "optional",
+            "caption": "Geo Location",
+            "object_name": "Geo Location",
+            "object_type": "location",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "labels": {
+            "type": "string_t",
+            "description": "The labels associated with the user. For example in AD this could be the <code>userType</code>, <code>employeeType</code>. For example: <code>Member, Employee</code>.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Labels",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "manager": {
+            "type": "object_t",
+            "description": "The user's manager. This helps in understanding an org hierarchy. This should only ever be populated once in an event. I.e. there should not be a manager's manager in an event.",
+            "requirement": "optional",
+            "caption": "Manager",
+            "object_name": "User",
+            "object_type": "user",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "cost_center": {
+            "type": "string_t",
+            "description": "The cost center associated with the user.",
+            "requirement": "optional",
+            "caption": "Cost Center",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "created_time": {
+            "type": "timestamp_t",
+            "description": "The timestamp when the user was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "deleted_time": {
+            "type": "timestamp_t",
+            "description": "The timestamp when the user was deleted. In Active Directory (AD), when a user is deleted they are moved to a temporary container and then removed after 30 days. So, this field can be populated even after a user is deleted for the next 30 days.",
+            "requirement": "optional",
+            "caption": "Deleted Time",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "email_addrs": {
+            "type": "email_t",
+            "description": "A list of additional email addresses for the user.",
+            "is_array": true,
+            "requirement": "optional",
+            "caption": "Email Addresses",
+            "type_name": "Email Address",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "employee_uid": {
+            "type": "string_t",
+            "description": "The employee identifier assigned to the user by the organization.",
+            "requirement": "optional",
+            "caption": "Employee ID",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "given_name": {
+            "type": "string_t",
+            "description": "The given or first name of the user.",
+            "requirement": "optional",
+            "caption": "Given Name",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "hire_time": {
+            "type": "timestamp_t",
+            "description": "The timestamp when the user was or will be hired by the organization.",
+            "requirement": "optional",
+            "caption": "Hire Time",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "job_title": {
+            "type": "string_t",
+            "description": "The user's job title.",
+            "requirement": "optional",
+            "caption": "Job Title",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "last_login_time": {
+            "type": "timestamp_t",
+            "description": "The last time when the user logged in.",
+            "requirement": "optional",
+            "caption": "Last Login",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "ldap_cn": {
+            "type": "string_t",
+            "description": "The LDAP and X.500 <code>commonName</code> attribute, typically the full name of the person. For example, <code>John Doe</code>.",
+            "requirement": "optional",
+            "caption": "LDAP Common Name",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "ldap_dn": {
+            "type": "string_t",
+            "description": "The X.500 Distinguished Name (DN) is a structured string that uniquely identifies an entry, such as a user, in an X.500 directory service For example, <code>cn=John Doe,ou=People,dc=example,dc=com</code>.",
+            "requirement": "optional",
+            "caption": "LDAP Distinguished Name",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "leave_time": {
+            "type": "timestamp_t",
+            "description": "The timestamp when the user left or will be leaving the organization.",
+            "requirement": "optional",
+            "caption": "Leave Time",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "modified_time": {
+            "type": "timestamp_t",
+            "description": "The timestamp when the user entry was last modified.",
+            "requirement": "optional",
+            "caption": "Modified Time",
+            "type_name": "Timestamp",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "office_location": {
+            "type": "string_t",
+            "description": "The primary office location associated with the user. This could be any string and isn't a specific address. For example, <code>South East Virtual</code>.",
+            "requirement": "optional",
+            "caption": "Office Location",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "surname": {
+            "type": "string_t",
+            "description": "The last or family name for the user.",
+            "requirement": "optional",
+            "caption": "Surname",
+            "type_name": "String",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "deleted_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The timestamp when the user was deleted. In Active Directory (AD), when a user is deleted they are moved to a temporary container and then removed after 30 days. So, this field can be populated even after a user is deleted for the next 30 days.",
+            "requirement": "optional",
+            "caption": "Deleted Time",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "leave_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The timestamp when the user left or will be leaving the organization.",
+            "requirement": "optional",
+            "caption": "Leave Time",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "modified_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The timestamp when the user entry was last modified.",
+            "requirement": "optional",
+            "caption": "Modified Time",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "hire_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The timestamp when the user was or will be hired by the organization.",
+            "requirement": "optional",
+            "caption": "Hire Time",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "created_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The timestamp when the user was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        },
+        {
+          "last_login_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The last time when the user logged in.",
+            "requirement": "optional",
+            "caption": "Last Login",
+            "type_name": "Datetime",
+            "_source": "ldap_person"
+          }
+        }
+      ],
+      "name": "ldap_person",
+      "description": "The additional LDAP attributes that describe a person.",
+      "extends": "object",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "LDAP Person"
+    },
+    "organization": {
+      "attributes": [
+        {
+          "name": {
+            "type": "string_t",
+            "description": "The name of the organization. For example, Widget, Inc.",
+            "requirement": "recommended",
+            "caption": "Name",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        },
+        {
+          "uid": {
+            "type": "string_t",
+            "description": "The unique identifier of the organization. For example, its Active Directory or AWS Org ID.",
+            "requirement": "recommended",
+            "caption": "Unique ID",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        },
+        {
+          "ou_name": {
+            "type": "string_t",
+            "description": "The name of the organizational unit, within an organization.  For example, Finance, IT, R&D",
+            "requirement": "recommended",
+            "caption": "Org Unit Name",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        },
+        {
+          "ou_uid": {
+            "type": "string_t",
+            "description": "The alternate identifier for an entity's unique identifier. For example, its Active Directory OU DN or AWS OU ID.",
+            "requirement": "optional",
+            "caption": "Org Unit ID",
+            "type_name": "String",
+            "_source": "organization"
+          }
+        }
+      ],
+      "name": "organization",
+      "description": "The Organization object describes characteristics of an organization or company and its division if any.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Organization"
+    },
+    "digital_signature": {
+      "attributes": [
+        {
+          "digest": {
+            "type": "object_t",
+            "description": "The message digest attribute contains the fixed length message hash representation and the corresponding hashing algorithm information.",
+            "requirement": "optional",
+            "caption": "Message Digest",
+            "object_name": "Fingerprint",
+            "object_type": "fingerprint",
+            "_source": "digital_signature"
+          }
+        },
+        {
+          "certificate": {
+            "type": "object_t",
+            "description": "The certificate object containing information about the digital certificate.",
+            "requirement": "recommended",
+            "caption": "Certificate",
+            "object_name": "Digital Certificate",
+            "object_type": "certificate",
+            "_source": "digital_signature"
+          }
+        },
+        {
+          "algorithm": {
+            "type": "string_t",
+            "description": "The digital signature algorithm used to create the signature, normalized to the caption of 'algorithm_id'. In the case of 'Other', it is defined by the event source.",
+            "requirement": "optional",
+            "caption": "Algorithm",
+            "type_name": "String",
+            "_source": "digital_signature",
+            "_sibling_of": "algorithm_id"
+          }
+        },
+        {
+          "algorithm_id": {
+            "type": "integer_t",
+            "enum": {
+              "3": {
+                "description": "Elliptic Curve Digital Signature Algorithm.",
+                "caption": "ECDSA"
+              },
+              "99": {
+                "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+                "caption": "Other"
+              },
+              "0": {
+                "description": "The algorithm is unknown.",
+                "caption": "Unknown"
+              },
+              "1": {
+                "description": "Digital Signature Algorithm (DSA).",
+                "caption": "DSA"
+              },
+              "2": {
+                "description": "Rivest-Shamir-Adleman (RSA) Algorithm.",
+                "caption": "RSA"
+              },
+              "4": {
+                "description": "Microsoft Authenticode Digital Signature Algorithm.",
+                "caption": "Authenticode"
+              }
+            },
+            "description": "The identifier of the normalized digital signature algorithm.",
+            "requirement": "required",
+            "caption": "Algorithm ID",
+            "type_name": "Integer",
+            "sibling": "algorithm",
+            "_source": "digital_signature"
+          }
+        },
+        {
+          "created_time": {
+            "type": "timestamp_t",
+            "description": "The time when the digital signature was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Timestamp",
+            "_source": "digital_signature"
+          }
+        },
+        {
+          "developer_uid": {
+            "type": "string_t",
+            "description": "The developer ID on the certificate that signed the file.",
+            "requirement": "optional",
+            "caption": "Developer UID",
+            "type_name": "String",
+            "_source": "digital_signature"
+          }
+        },
+        {
+          "created_time_dt": {
+            "profile": "datetime",
+            "type": "datetime_t",
+            "description": "The time when the digital signature was created.",
+            "requirement": "optional",
+            "caption": "Created Time",
+            "type_name": "Datetime",
+            "_source": "digital_signature"
+          }
+        }
+      ],
+      "name": "digital_signature",
+      "description": "The Digital Signature object contains information about the cryptographic mechanism used to verify the authenticity, integrity, and origin of the file or application.",
+      "extends": "object",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Digital Signature"
+    }
+  },
+  "constraints": {
+    "at_least_one": [
+      "pid",
+      "uid"
+    ]
+  },
+  "profiles": [
+    "container",
+    "linux/linux_users",
+    "datetime"
+  ],
+  "caption": "Process",
+  "observable": 25
+}

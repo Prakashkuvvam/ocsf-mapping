@@ -1,0 +1,1050 @@
+[
+  {
+    "name": "actor",
+    "description": "The Actor object contains details about the user, role, or process that initiated or performed a specific activity.",
+    "extends": "object",
+    "constraints": {
+      "at_least_one": [
+        "process",
+        "user",
+        "invoked_by",
+        "session"
+      ]
+    },
+    "profiles": [
+      "container",
+      "linux/linux_users"
+    ],
+    "caption": "Actor"
+  },
+  {
+    "name": "reputation",
+    "description": "The Reputation object describes the reputation/risk score of an entity (e.g. device, user, domain).",
+    "extends": "object",
+    "caption": "Reputation"
+  },
+  {
+    "name": "device_hw_info",
+    "description": "The Device Hardware Information object contains details and specifications of the physical components that make up a device. This information provides an overview of the hardware capabilities, configuration, and characteristics of the device.",
+    "extends": "object",
+    "caption": "Device Hardware Info"
+  },
+  {
+    "name": "fingerprint",
+    "description": "The Fingerprint object provides detailed information about a digital fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key or file content. It contains the algorithm and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+    "extends": "object",
+    "caption": "Fingerprint",
+    "observable": 30
+  },
+  {
+    "name": "sub_technique",
+    "description": "The Sub Technique object describes the sub technique ID and/or name associated to an attack, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Sub Technique"
+  },
+  {
+    "name": "peripheral_device",
+    "description": "The peripheral device object describes the identity, vendor and model of a peripheral device.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Peripheral Device"
+  },
+  {
+    "name": "table",
+    "description": "The table object represents a table within a structured relational database or datastore, which contains columns and rows of data that are able to be create, updated, deleted and queried.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Table"
+  },
+  {
+    "name": "http_cookie",
+    "description": "The HTTP Cookie object, also known as a web cookie or browser cookie, contains details and values pertaining to a small piece of data that a server sends to a user's web browser. This data is then stored by the browser and sent back to the server with subsequent requests, allowing the server to remember and track certain information about the user's browsing session or preferences.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "HTTP Cookie"
+  },
+  {
+    "name": "cis_control",
+    "description": "The CIS Control (aka Critical Security Control) object describes a prioritized set of actions to protect your organization and data from cyber-attack vectors. The <a target='_blank' href='https://www.cisecurity.org/controls'>CIS Controls</a> are defined by the Center for Internet Security.",
+    "extends": "object",
+    "caption": "CIS Control"
+  },
+  {
+    "name": "keyboard_info",
+    "description": "The Keyboard Information object contains details and attributes related to a computer or device keyboard. It encompasses information that describes the characteristics, capabilities, and configuration of the keyboard.",
+    "extends": "object",
+    "caption": "Keyboard Information"
+  },
+  {
+    "name": "metric",
+    "description": "The Metric object defines a simple name/value pair entity for a metric.",
+    "extends": "object",
+    "caption": "Metric"
+  },
+  {
+    "name": "tls",
+    "description": "The Transport Layer Security (TLS) object describes the negotiated TLS protocol used for secure communications over an establish network connection.",
+    "extends": "object",
+    "caption": "Transport Layer Security (TLS)"
+  },
+  {
+    "name": "affected_code",
+    "description": "The Affected Code object describes details about a code block identified as vulnerable.",
+    "extends": "object",
+    "caption": "Affected Code"
+  },
+  {
+    "name": "endpoint_connection",
+    "description": "The Endpoint Connection object contains information detailing a connection attempt to an endpoint.",
+    "extends": "object",
+    "constraints": {
+      "at_least_one": [
+        "network_endpoint",
+        "code"
+      ]
+    },
+    "profiles": [
+      "container"
+    ],
+    "caption": "Endpoint Connection"
+  },
+  {
+    "name": "finding",
+    "description": "The Finding object describes metadata related to a security finding generated by a security tool or system.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Finding",
+    "@deprecated": {
+      "message": "Use the new <code>finding_info</code> object.",
+      "since": "1.0.0"
+    }
+  },
+  {
+    "name": "evidences",
+    "description": "A collection of evidence artifacts associated to the activity/activities that triggered a security detection.",
+    "extends": "object",
+    "constraints": {
+      "at_least_one": [
+        "actor",
+        "api",
+        "connection_info",
+        "data",
+        "dst_endpoint",
+        "file",
+        "process",
+        "query",
+        "src_endpoint"
+      ]
+    },
+    "profiles": [
+      "container",
+      "linux/linux_users"
+    ],
+    "caption": "Evidence Artifacts"
+  },
+  {
+    "name": "cis_benchmark",
+    "description": "The CIS Benchmark object describes best practices for securely configuring IT systems, software, networks, and cloud infrastructure as defined by the <a target='_blank' href='https://www.cisecurity.org/cis-benchmarks/'>Center for Internet Security</a>. See also <a target='_blank' href='https://www.cisecurity.org/insights/blog/getting-to-know-the-cis-benchmarks'>Getting to Know the CIS Benchmarks</a>.",
+    "extends": "object",
+    "caption": "CIS Benchmark"
+  },
+  {
+    "name": "kb_article",
+    "description": "The KB Article object contains metadata that describes the patch or update.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "KB Article"
+  },
+  {
+    "name": "kernel",
+    "description": "The Kernel Resource object provides information about a specific kernel resource, including its name and type. It describes essential attributes associated with a resource managed by the kernel of an operating system. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Kernel/'>d3f:Kernel</a>.",
+    "extends": "object",
+    "caption": "Kernel Resource"
+  },
+  {
+    "name": "display",
+    "description": "The Display object contains information about the physical or virtual display connected to a computer system.",
+    "extends": "object",
+    "caption": "Display"
+  },
+  {
+    "name": "cve",
+    "description": "The Common Vulnerabilities and Exposures (CVE) object represents publicly disclosed cybersecurity vulnerabilities defined in CVE Program catalog (<a target='_blank' href='https://cve.mitre.org/'>CVE</a>). There is one CVE Record for each vulnerability in the catalog.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "CVE"
+  },
+  {
+    "name": "rpc_interface",
+    "description": "The RPC Interface represents the remote procedure call interface used in the DCE/RPC session.",
+    "extends": "object",
+    "caption": "RPC Interface"
+  },
+  {
+    "name": "related_event",
+    "description": "The Related Event object describes an event related to a finding or detection as identified by the security product.",
+    "extends": "object",
+    "caption": "Related Event"
+  },
+  {
+    "name": "managed_entity",
+    "description": "The Managed Entity object describes the type and version of an entity, such as a policy or configuration.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Managed Entity"
+  },
+  {
+    "name": "url",
+    "description": "The Uniform Resource Locator(URL) object describes the characteristics of a URL. Defined in <a target='_blank' href='https://datatracker.ietf.org/doc/html/rfc1738'>RFC 1738</a> and by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:URL/'>d3f:URL</a>.",
+    "extends": "object",
+    "constraints": {
+      "at_least_one": [
+        "url_string",
+        "path"
+      ]
+    },
+    "caption": "Uniform Resource Locator",
+    "observable": 23
+  },
+  {
+    "name": "request",
+    "description": "The Request Elements object describes characteristics of an API request.",
+    "extends": "object",
+    "caption": "Request Elements"
+  },
+  {
+    "name": "dns_query",
+    "description": "The DNS query object represents a specific request made to the Domain Name System (DNS) to retrieve information about a domain or perform a DNS operation. This object encapsulates the necessary attributes and methods to construct and send DNS queries, specify the query type (e.g., A, AAAA, MX). Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:DNSLookup/'>d3f:DNSLookup</a>.",
+    "extends": "_dns",
+    "caption": "DNS Query"
+  },
+  {
+    "name": "policy",
+    "description": "The Policy object describes the policies that are applicable. <p>Policy attributes provide traceability to the operational state of the security product at the time that the event was captured, facilitating forensics, troubleshooting, and policy tuning/adjustments.</p>",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Policy"
+  },
+  {
+    "name": "web_resource",
+    "description": "The Web Resource object describes characteristics of a web resource that was affected by the activity/event.",
+    "extends": "_resource",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Web Resource"
+  },
+  {
+    "name": "location",
+    "description": "The Geo Location object describes a geographical location, usually associated with an IP address. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:PhysicalLocation/'>d3f:PhysicalLocation</a>.",
+    "extends": "object",
+    "constraints": {
+      "at_least_one": [
+        "coordinates",
+        "city",
+        "country",
+        "postal_code",
+        "region"
+      ]
+    },
+    "caption": "Geo Location",
+    "observable": 26
+  },
+  {
+    "name": "win_resource",
+    "description": "The Windows resource object describes a resource object managed by Windows, such as mutant or timer.",
+    "extension": "win",
+    "extends": "_resource",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "extension_id": 2,
+    "caption": "Windows Resource"
+  },
+  {
+    "name": "kernel_driver",
+    "description": "The Kernel Extension object describes a kernel driver that has been loaded or unloaded into the operating system (OS) kernel. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:KernelModule/'>d3f:KernelModule</a>.",
+    "extends": "object",
+    "caption": "Kernel Extension"
+  },
+  {
+    "name": "dns_answer",
+    "description": "The DNS Answer object represents a specific response provided by the Domain Name System (DNS) when querying for information about a domain or performing a DNS operation. It encapsulates the relevant details and data returned by the DNS server in response to a query.",
+    "extends": "_dns",
+    "caption": "DNS Answer"
+  },
+  {
+    "name": "cvss",
+    "description": "The Common Vulnerability Scoring System (<a target='_blank' href='https://www.first.org/cvss/'>CVSS</a>) object provides a way to capture the principal characteristics of a vulnerability and produce a numerical score reflecting its severity.",
+    "extends": "object",
+    "caption": "CVSS Score"
+  },
+  {
+    "name": "query_info",
+    "description": "The query info object holds information related to data access within a datastore. To access, manipulate, delete, or retrieve data from a datastore, a query must be written using a specific syntax.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Query Information"
+  },
+  {
+    "name": "logger",
+    "description": "The Logger object represents the device and product where events are stored with times for receipt and transmission.  This may be at the source device where the event occurred, a remote scanning device, intermediate hops, or the ultimate destination.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "profiles": [
+      "container",
+      "datetime"
+    ],
+    "caption": "Logger"
+  },
+  {
+    "name": "network_connection_info",
+    "description": "The Network Connection Information object describes characteristics of a network connection. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:NetworkSession/'>d3f:NetworkSession</a>.",
+    "extends": "object",
+    "caption": "Network Connection Information"
+  },
+  {
+    "name": "network_proxy",
+    "description": "The network proxy endpoint object describes a proxy server, which acts as an intermediary between a client requesting a resource and the server providing that resource.  Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:ProxyServer/'>d3f:ProxyServer</a>.",
+    "extends": "network_endpoint",
+    "constraints": {
+      "at_least_one": [
+        "ip",
+        "uid",
+        "name",
+        "hostname",
+        "svc_name",
+        "instance_uid",
+        "interface_uid",
+        "interface_name"
+      ]
+    },
+    "profiles": [
+      "container"
+    ],
+    "caption": "Network Proxy Endpoint",
+    "observable": 20
+  },
+  {
+    "name": "attack",
+    "description": "The <a target='_blank' href='https://attack.mitre.org'>MITRE ATT&CK\u00ae</a> object describes the tactic, technique & sub-technique associated to an attack as defined in <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+    "extends": "object",
+    "constraints": {
+      "at_least_one": [
+        "tactic",
+        "technique",
+        "sub_technique"
+      ]
+    },
+    "caption": "MITRE ATT&CK\u00ae"
+  },
+  {
+    "name": "email",
+    "description": "The Email object describes the email metadata such as sender, recipients, and direction. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Email/'>d3f:Email</a>.",
+    "extends": "object",
+    "caption": "Email",
+    "observable": 22
+  },
+  {
+    "name": "email_auth",
+    "description": "The Email Authentication object describes the Sender Policy Framework (SPF), DomainKeys Identified Mail (DKIM) and Domain-based Message Authentication, Reporting and Conformance (DMARC) attributes of an email.",
+    "extends": "object",
+    "caption": "Email Authentication"
+  },
+  {
+    "name": "vulnerability",
+    "description": "The vulnerability is an unintended characteristic of a computing component or system configuration that multiplies the risk of an adverse event or a loss occurring either due to accidental exposure, deliberate attack, or conflict with new system components.",
+    "extends": "object",
+    "constraints": {
+      "at_least_one": [
+        "cve",
+        "cwe"
+      ]
+    },
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Vulnerability Details"
+  },
+  {
+    "name": "endpoint",
+    "description": "The Endpoint object describes a physical or virtual device that connects to and exchanges information with a computer network. Some examples of endpoints are mobile devices, desktop computers, virtual machines, embedded devices, and servers. Internet-of-Things devices\u2014like cameras, lighting, refrigerators, security systems, smart speakers, and thermostats\u2014are also endpoints.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "ip",
+        "uid",
+        "name",
+        "hostname",
+        "instance_uid",
+        "interface_uid",
+        "interface_name"
+      ]
+    },
+    "profiles": [
+      "container"
+    ],
+    "caption": "Endpoint",
+    "observable": 20
+  },
+  {
+    "name": "finding_info",
+    "description": "The Finding Information object describes metadata related to a security finding generated by a security tool or system.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Finding Information"
+  },
+  {
+    "name": "session",
+    "description": "The Session object describes details about an authenticated session. e.g. Session Creation Time, Session Issuer. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Session/'>d3f:Session</a>.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Session"
+  },
+  {
+    "name": "http_header",
+    "description": "TThe HTTP Header object represents the headers sent in an HTTP request or response. HTTP headers are key-value pairs that convey additional information about the HTTP message, including details about the content, caching, authentication, encoding, and other aspects of the communication.",
+    "extends": "object",
+    "caption": "HTTP Header"
+  },
+  {
+    "name": "database",
+    "description": "The database object is used for databases which are typically datastore services that contain an organized collection of structured and unstructured data or a types of data.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Database"
+  },
+  {
+    "name": "compliance",
+    "description": "The Compliance object contains information about Industry and Regulatory Framework standards, controls and requirements.",
+    "extends": "object",
+    "caption": "Compliance"
+  },
+  {
+    "name": "load_balancer",
+    "description": "The load balancer object describes the load balancer entity and contains additional information regarding the distribution of traffic across a network.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "profiles": [
+      "container"
+    ],
+    "caption": "Load Balancer"
+  },
+  {
+    "name": "user",
+    "description": "The User object describes the characteristics of a user/person or a security principal. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:UserAccount/'>d3f:UserAccount</a>.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "account",
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "User",
+    "observable": 21
+  },
+  {
+    "name": "account",
+    "description": "The Account object contains details about the account that initiated or performed a specific activity within a system or application.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Account"
+  },
+  {
+    "name": "rule",
+    "description": "The Rule object describes characteristics of a rule associated with a policy or an event.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Rule"
+  },
+  {
+    "name": "resource_details",
+    "description": "The Resource Details object describes details about resources that were affected by the activity/event.",
+    "extends": "_resource",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Resource Details"
+  },
+  {
+    "name": "security_state",
+    "description": "The Security State object describes the security related state of a managed entity.",
+    "extends": "object",
+    "caption": "Security State"
+  },
+  {
+    "name": "epss",
+    "description": "The Exploit Prediction Scoring System (EPSS) object describes the estimated probability a vulnerability will be exploited. EPSS is a community-driven effort to combine descriptive information about vulnerabilities (CVEs) with evidence of actual exploitation in-the-wild. (<a target='_blank' href='https://www.first.org/epss/'>EPSS</a>).",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "EPSS"
+  },
+  {
+    "name": "cis_csc",
+    "description": "The CIS Critical Security Control (CSC) contains information as defined by the Center for Internet Security Critical Security Control <a target='_blank' href='https://www.cisecurity.org/controls'>(CIS CSC)</a>. Prioritized set of actions to protect your organization and data from cyber-attack vectors.",
+    "extends": "object",
+    "caption": "CIS CSC"
+  },
+  {
+    "name": "group",
+    "description": "The Group object represents a collection or association of entities, such as users, policies, or devices. It serves as a logical grouping mechanism to organize and manage entities with similar characteristics or permissions within a system or organization.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Group"
+  },
+  {
+    "name": "cloud",
+    "description": "The Cloud object contains information about a cloud account such as AWS Account ID, regions, etc.",
+    "extends": "object",
+    "caption": "Cloud"
+  },
+  {
+    "name": "observable",
+    "description": "The observable object is a pivot element that contains related information found in many places in the event.",
+    "extends": "object",
+    "caption": "Observable"
+  },
+  {
+    "name": "hassh",
+    "description": "The HASSH object contains SSH network fingerprinting values for specific client/server implementations. It provides a standardized way of identifying and categorizing SSH connections based on their unique characteristics and behavior.",
+    "extends": "object",
+    "caption": "HASSH"
+  },
+  {
+    "name": "extension",
+    "description": "The OCSF Schema Extension object provides detailed information about the schema extension used to construct the event. The schema extensions are registered in the <a target='_blank' href='https://github.com/ocsf/ocsf-schema/blob/main/extensions.md'>extensions.md</a> file.",
+    "extends": "_entity",
+    "constraints": {},
+    "caption": "Schema Extension"
+  },
+  {
+    "name": "cwe",
+    "description": "The CWE object represents a weakness in a software system that can be exploited by a threat actor to perform an attack. The CWE object is based on the <a target='_blank' href='https://cwe.mitre.org/'>Common Weakness Enumeration (CWE)</a> catalog.",
+    "extends": "object",
+    "caption": "CWE"
+  },
+  {
+    "name": "package",
+    "description": "The Software Package object describes details about a software package. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:SoftwarePackage/'>d3f:SoftwarePackage</a>.",
+    "extends": "object",
+    "caption": "Software Package"
+  },
+  {
+    "name": "firewall_rule",
+    "description": "The Firewall Rule object represents a specific rule within a firewall policy or event. It contains information about a rule's configuration, properties, and associated actions that define how network traffic is handled by the firewall.",
+    "extends": "rule",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Firewall Rule"
+  },
+  {
+    "name": "remediation",
+    "description": "The Remediation object describes the recommended remediation steps to address identified issue(s).",
+    "extends": "object",
+    "caption": "Remediation"
+  },
+  {
+    "name": "malware",
+    "description": "The Malware object describes the classification of known malicious software, which is intentionally designed to cause damage to a computer, server, client, or computer network.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Malware"
+  },
+  {
+    "name": "organization",
+    "description": "The Organization object describes characteristics of an organization or company and its division if any.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Organization"
+  },
+  {
+    "name": "network_endpoint",
+    "description": "The Network Endpoint object describes characteristics of a network endpoint. These can be a source or destination of a network connection.",
+    "extends": "endpoint",
+    "constraints": {
+      "at_least_one": [
+        "ip",
+        "uid",
+        "name",
+        "hostname",
+        "svc_name",
+        "instance_uid",
+        "interface_uid",
+        "interface_name"
+      ]
+    },
+    "profiles": [
+      "container"
+    ],
+    "caption": "Network Endpoint",
+    "observable": 20
+  },
+  {
+    "name": "os",
+    "description": "The Operating System (OS) object describes characteristics of an OS, such as Linux or Windows. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:OperatingSystem/'>d3f:OperatingSystem</a>.",
+    "extends": "object",
+    "caption": "Operating System (OS)"
+  },
+  {
+    "name": "enrichment",
+    "description": "The Enrichment object provides inline enrichment data for specific attributes of interest within an event. It serves as a mechanism to enhance or supplement the information associated with the event by adding additional relevant details or context.",
+    "extends": "object",
+    "caption": "Enrichment"
+  },
+  {
+    "name": "metadata",
+    "description": "The Metadata object describes the metadata associated with the event. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Metadata/'>d3f:Metadata</a>.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Metadata"
+  },
+  {
+    "name": "image",
+    "description": "The Image object provides a description of a specific Virtual Machine (VM) or Container image. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:ContainerImage/'>d3f:ContainerImage</a>.",
+    "extends": "_entity",
+    "constraints": {},
+    "caption": "Image"
+  },
+  {
+    "name": "tactic",
+    "description": "The Tactic object describes the tactic ID and/or name that is associated to an attack, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Tactic"
+  },
+  {
+    "name": "http_request",
+    "description": "The HTTP Request object represents the attributes of a request made to a web server. It encapsulates the details and metadata associated with an HTTP request, including the request method, headers, URL, query parameters, body content, and other relevant information.",
+    "extends": "object",
+    "caption": "HTTP Request"
+  },
+  {
+    "name": "module",
+    "description": "The Module object describes the load attributes of a module.",
+    "extends": "object",
+    "caption": "Module"
+  },
+  {
+    "name": "tls_extension",
+    "description": "The TLS Extension object describes additional attributes that extend the base Transport Layer Security (TLS) object.",
+    "extends": "object",
+    "caption": "TLS Extension"
+  },
+  {
+    "name": "scan",
+    "description": "The Scan object describes characteristics of a proactive scan.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Scan"
+  },
+  {
+    "name": "technique",
+    "description": "The Technique object describes the technique ID and/or name associated to an attack, as defined by <a target='_blank' href='https://attack.mitre.org/wiki/ATT&CK_Matrix'>ATT&CK Matrix<sup>TM</sup></a>.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Technique"
+  },
+  {
+    "name": "container",
+    "description": "The Container object describes an instance of a specific container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+    "extends": "object",
+    "constraints": {
+      "at_least_one": [
+        "uid",
+        "name"
+      ]
+    },
+    "caption": "Container",
+    "observable": 27
+  },
+  {
+    "name": "file",
+    "description": "The File object represents the metadata associated with a file stored in a computer system. It encompasses information about the file itself, including its attributes, properties, and organizational details. Defined by D3FEND <a target='_blank' href='https://next.d3fend.mitre.org/dao/artifact/d3f:File/'>d3f:File</a>.",
+    "extends": "_entity",
+    "constraints": {},
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "File",
+    "observable": 24
+  },
+  {
+    "name": "authorization",
+    "description": "The Authorization Result object provides details about the authorization outcome and associated policies related to activity.",
+    "extends": "object",
+    "caption": "Authorization Result"
+  },
+  {
+    "name": "analytic",
+    "description": "The Analytic object contains details about the analytic technique used to analyze and derive insights from the data or information that led to the creation of a finding or conclusion.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Analytic"
+  },
+  {
+    "name": "reg_key",
+    "description": "The registry key object describes a Windows registry key. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:WindowsRegistryKey/'>d3f:WindowsRegistryKey</a>.",
+    "extension": "win",
+    "extends": "object",
+    "extension_id": 2,
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Registry Key",
+    "observable": 28
+  },
+  {
+    "name": "digital_signature",
+    "description": "The Digital Signature object contains information about the cryptographic mechanism used to verify the authenticity, integrity, and origin of the file or application.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Digital Signature"
+  },
+  {
+    "name": "process",
+    "description": "The Process object describes a running instance of a launched program. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Process/'>d3f:Process</a>.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "pid",
+        "uid"
+      ]
+    },
+    "profiles": [
+      "container",
+      "linux/linux_users",
+      "datetime"
+    ],
+    "caption": "Process",
+    "observable": 25
+  },
+  {
+    "name": "api",
+    "description": "The API, or Application Programming Interface, object represents  information pertaining to an API request and response.",
+    "extends": "object",
+    "caption": "API"
+  },
+  {
+    "name": "feature",
+    "description": "The Feature object provides information about the software product feature that generated a specific event. It encompasses details related to the capabilities, components, user interface (UI) design, and performance upgrades associated with the feature.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Feature"
+  },
+  {
+    "name": "reg_value",
+    "description": "The registry value object describes a Windows registry value.",
+    "extension": "win",
+    "extends": "object",
+    "extension_id": 2,
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Registry Value",
+    "observable": 29
+  },
+  {
+    "name": "device",
+    "description": "The Device object represents an addressable computer system or host, which is typically connected to a computer network and participates in the transmission or processing of data within the computer network. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Host/'>d3f:Host</a>.",
+    "extends": "endpoint",
+    "constraints": {
+      "at_least_one": [
+        "ip",
+        "uid",
+        "name",
+        "hostname",
+        "instance_uid",
+        "interface_uid",
+        "interface_name"
+      ]
+    },
+    "profiles": [
+      "container",
+      "datetime"
+    ],
+    "caption": "Device",
+    "observable": 20
+  },
+  {
+    "name": "response",
+    "description": "The Response Elements object describes characteristics of an API response.",
+    "extends": "object",
+    "caption": "Response Elements"
+  },
+  {
+    "name": "cis_benchmark_result",
+    "description": "The CIS Benchmark Result object contains information as defined by the Center for Internet Security (<a target='_blank' href='https://www.cisecurity.org/cis-benchmarks/'>CIS</a>) benchmark result. CIS Benchmarks are a collection of best practices for securely configuring IT systems, software, networks, and cloud infrastructure.",
+    "extends": "object",
+    "caption": "CIS Benchmark Result"
+  },
+  {
+    "name": "http_response",
+    "description": "The HTTP Response object contains detailed information about the response sent from a web server to the requester. It encompasses attributes and metadata that describe the response status, headers, body content, and other relevant information.",
+    "extends": "object",
+    "caption": "HTTP Response"
+  },
+  {
+    "name": "san",
+    "description": "The Subject Alternative name (SAN) object describes a SAN secured by a digital certificate",
+    "extends": "object",
+    "caption": "Subject Alternative Name"
+  },
+  {
+    "name": "dce_rpc",
+    "description": "The DCE/RPC, or Distributed Computing Environment/Remote Procedure Call, object describes the remote procedure call system for distributed computing environments. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:RemoteProcedureCall/'>d3f:RemoteProcedureCall</a>.",
+    "extends": "object",
+    "caption": "DCE/RPC"
+  },
+  {
+    "name": "affected_package",
+    "description": "The Affected Package object describes details about a software package identified as affected by a vulnerability/vulnerabilities.",
+    "extends": "package",
+    "caption": "Affected Software Package"
+  },
+  {
+    "name": "certificate",
+    "description": "The Digital Certificate, also known as a Public Key Certificate, object contains information about the ownership and usage of a public key. It serves as a means to establish trust in the authenticity and integrity of the public key and the associated entity. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Certificate/'>d3f:Certificate</a>.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Digital Certificate"
+  },
+  {
+    "name": "network_interface",
+    "description": "The Network Interface object describes the type and associated attributes of a network interface.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "ip",
+        "mac",
+        "name",
+        "hostname"
+      ]
+    },
+    "caption": "Network Interface"
+  },
+  {
+    "name": "ldap_person",
+    "description": "The additional LDAP attributes that describe a person.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "LDAP Person"
+  },
+  {
+    "name": "product",
+    "description": "The Product object describes characteristics of a software product.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Product"
+  },
+  {
+    "name": "network_traffic",
+    "description": "The Network Traffic object describes characteristics of network traffic. Network traffic refers to data moving across a network at a given point of time. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:NetworkTraffic/'>d3f:NetworkTraffic</a>.",
+    "extends": "object",
+    "caption": "Network Traffic"
+  },
+  {
+    "name": "kill_chain_phase",
+    "description": "The Kill Chain Phase object represents a single phase of a cyber attack, including the initial reconnaissance and planning stages up to the final objective of the attacker. It provides a detailed description of each phase and its associated activities within the broader context of a cyber attack. See <a target='_blank' href='https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html'>Cyber Kill Chain\u00ae</a>.",
+    "extends": "object",
+    "caption": "Kill Chain Phase"
+  },
+  {
+    "name": "databucket",
+    "description": "The databucket object is a basic container that holds data, typically organized through the use of data partitions.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Databucket"
+  },
+  {
+    "name": "service",
+    "description": "The Service object describes characteristics of a service, <code> e.g. AWS EC2. </code>",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Service"
+  },
+  {
+    "name": "object",
+    "description": "An unordered collection of attributes. It defines a set of attributes available in all objects. It can be also used as a generic object to log objects that are not otherwise defined by the schema.",
+    "caption": "Object"
+  },
+  {
+    "name": "job",
+    "description": "The Job object provides information about a scheduled job or task, including its name, command line, and state. It encompasses attributes that describe the properties and status of the scheduled job.",
+    "extends": "object",
+    "profiles": [
+      "datetime"
+    ],
+    "caption": "Job"
+  },
+  {
+    "name": "idp",
+    "description": "The Identity Provider object contains detailed information about a provider responsible for creating, maintaining, and managing identity information while offering authentication services to applications. An Identity Provider (IdP) serves as a trusted authority that verifies the identity of users and issues authentication tokens or assertions to enable secure access to applications or services.",
+    "extends": "_entity",
+    "constraints": {
+      "at_least_one": [
+        "name",
+        "uid"
+      ]
+    },
+    "caption": "Identity Provider"
+  }
+]

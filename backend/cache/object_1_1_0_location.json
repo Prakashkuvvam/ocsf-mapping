@@ -1,0 +1,119 @@
+{
+  "attributes": [
+    {
+      "desc": {
+        "type": "string_t",
+        "description": "The description of the geographical location.",
+        "requirement": "optional",
+        "caption": "Description",
+        "type_name": "String",
+        "_source": "location"
+      }
+    },
+    {
+      "city": {
+        "type": "string_t",
+        "description": "The name of the city.",
+        "requirement": "recommended",
+        "caption": "City",
+        "type_name": "String",
+        "_source": "location"
+      }
+    },
+    {
+      "country": {
+        "type": "string_t",
+        "description": "The ISO 3166-1 Alpha-2 country code. For the complete list of country codes see <a target='_blank' href='https://www.iso.org/obp/ui/#iso:pub:PUB500001:en' >ISO 3166-1 alpha-2 codes</a>.<p><b>Note:</b> The two letter country code should be capitalized. For example: <code>US</code> or <code>CA</code>.</p>",
+        "requirement": "recommended",
+        "caption": "Country",
+        "type_name": "String",
+        "_source": "location"
+      }
+    },
+    {
+      "coordinates": {
+        "type": "float_t",
+        "description": "A two-element array, containing a longitude/latitude pair. The format conforms with <a target='_blank' href='https://geojson.org'>GeoJSON</a>. For example: <code>[-73.983, 40.719]</code>.",
+        "is_array": true,
+        "requirement": "recommended",
+        "caption": "Coordinates",
+        "type_name": "Float",
+        "_source": "location"
+      }
+    },
+    {
+      "continent": {
+        "type": "string_t",
+        "description": "The name of the continent.",
+        "requirement": "recommended",
+        "caption": "Continent",
+        "type_name": "String",
+        "_source": "location"
+      }
+    },
+    {
+      "is_on_premises": {
+        "type": "boolean_t",
+        "description": "The indication of whether the location is on premises.",
+        "requirement": "optional",
+        "caption": "On Premises",
+        "type_name": "Boolean",
+        "_source": "location"
+      }
+    },
+    {
+      "isp": {
+        "type": "string_t",
+        "description": "The name of the Internet Service Provider (ISP).",
+        "requirement": "optional",
+        "caption": "ISP",
+        "type_name": "String",
+        "_source": "location"
+      }
+    },
+    {
+      "postal_code": {
+        "type": "string_t",
+        "description": "The postal code of the location.",
+        "requirement": "optional",
+        "caption": "Postal Code",
+        "type_name": "String",
+        "_source": "location"
+      }
+    },
+    {
+      "provider": {
+        "type": "string_t",
+        "description": "The provider of the geographical location data.",
+        "requirement": "optional",
+        "caption": "Provider",
+        "type_name": "String",
+        "_source": "location"
+      }
+    },
+    {
+      "region": {
+        "type": "string_t",
+        "description": "The alphanumeric code that identifies the principal subdivision (e.g. province or state) of the country. Region codes are defined at <a target='_blank' href='https://www.iso.org/iso-3166-country-codes.html'>ISO 3166-2</a> and have a limit of three characters. For example, see <a target='_blank' href='https://www.iso.org/obp/ui/#iso:code:3166:US'>the region codes for the US</a>.",
+        "requirement": "optional",
+        "caption": "Region",
+        "type_name": "String",
+        "_source": "location"
+      }
+    }
+  ],
+  "name": "location",
+  "description": "The Geo Location object describes a geographical location, usually associated with an IP address. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:PhysicalLocation/'>d3f:PhysicalLocation</a>.",
+  "extends": "object",
+  "constraints": {
+    "at_least_one": [
+      "coordinates",
+      "city",
+      "country",
+      "postal_code",
+      "region"
+    ]
+  },
+  "caption": "Geo Location",
+  "observable": 26
+}

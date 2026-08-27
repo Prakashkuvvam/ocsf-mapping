@@ -1,0 +1,528 @@
+{
+  "attributes": {
+    "args": {
+      "type": "string_t",
+      "description": "The arguments sent along with the HTTP request.",
+      "requirement": "optional",
+      "caption": "HTTP Arguments",
+      "type_name": "String"
+    },
+    "version": {
+      "type": "string_t",
+      "description": "The Hypertext Transfer Protocol (HTTP) version.",
+      "requirement": "recommended",
+      "caption": "HTTP Version",
+      "type_name": "String"
+    },
+    "length": {
+      "type": "integer_t",
+      "description": "The length of the entire HTTP request, in number of bytes.",
+      "requirement": "optional",
+      "caption": "Request Length",
+      "type_name": "Integer"
+    },
+    "uid": {
+      "type": "string_t",
+      "description": "The unique identifier of the http request.",
+      "requirement": "optional",
+      "caption": "Unique ID",
+      "type_name": "String"
+    },
+    "url": {
+      "type": "object_t",
+      "description": "The URL object that pertains to the request.",
+      "requirement": "recommended",
+      "caption": "URL",
+      "object_type": "url",
+      "object_name": "Uniform Resource Locator"
+    },
+    "x_forwarded_for": {
+      "type": "ip_t",
+      "description": "The X-Forwarded-For header identifying the originating IP address(es) of a client connecting to a web server through an HTTP proxy or a load balancer.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "X-Forwarded-For",
+      "type_name": "IP Address"
+    },
+    "body_length": {
+      "type": "integer_t",
+      "description": "The actual length of the HTTP request body, in number of bytes, independent of a potentially existing Content-Length header.",
+      "requirement": "optional",
+      "caption": "Request Body Length",
+      "type_name": "Integer"
+    },
+    "user_agent": {
+      "type": "string_t",
+      "description": "The request header that identifies the operating system and web browser.",
+      "requirement": "recommended",
+      "caption": "HTTP User-Agent",
+      "type_name": "String",
+      "observable": 16
+    },
+    "http_headers": {
+      "type": "object_t",
+      "description": "Additional HTTP headers of an HTTP request or response.",
+      "is_array": true,
+      "requirement": "recommended",
+      "caption": "HTTP Headers",
+      "object_type": "http_header",
+      "object_name": "HTTP Header"
+    },
+    "http_method": {
+      "type": "string_t",
+      "enum": {
+        "OPTIONS": {
+          "description": "The OPTIONS method describes the communication options for the target resource.",
+          "caption": "Options"
+        },
+        "GET": {
+          "description": "The GET method requests a representation of the specified resource. Requests using GET should only retrieve data.",
+          "caption": "Get"
+        },
+        "HEAD": {
+          "description": "The HEAD method asks for a response identical to a GET request, but without the response body.",
+          "caption": "Head"
+        },
+        "POST": {
+          "description": "The POST method submits an entity to the specified resource, often causing a change in state or side effects on the server.",
+          "caption": "Post"
+        },
+        "PUT": {
+          "description": "The PUT method replaces all current representations of the target resource with the request payload.",
+          "caption": "Put"
+        },
+        "DELETE": {
+          "description": "The DELETE method deletes the specified resource.",
+          "caption": "Delete"
+        },
+        "TRACE": {
+          "description": "The TRACE method performs a message loop-back test along the path to the target resource.",
+          "caption": "Trace"
+        },
+        "CONNECT": {
+          "description": "The CONNECT method establishes a tunnel to the server identified by the target resource.",
+          "caption": "Connect"
+        },
+        "PATCH": {
+          "description": "The PATCH method applies partial modifications to a resource.",
+          "caption": "Patch"
+        }
+      },
+      "description": "The <a target='_blank' href='https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods'>HTTP request method</a> indicates the desired action to be performed for a given resource.",
+      "requirement": "recommended",
+      "caption": "HTTP Method",
+      "type_name": "String"
+    },
+    "referrer": {
+      "type": "string_t",
+      "description": "The request header that identifies the address of the previous web page, which is linked to the current web page or resource being requested.",
+      "requirement": "optional",
+      "caption": "HTTP Referrer",
+      "type_name": "String"
+    }
+  },
+  "name": "http_request",
+  "description": "The HTTP Request object represents the attributes of a request made to a web server. It encapsulates the details and metadata associated with an HTTP request, including the request method, headers, URL, query parameters, body content, and other relevant information.",
+  "extends": "object",
+  "objects": {
+    "http_header": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the HTTP header.",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "value": {
+          "type": "string_t",
+          "description": "The value of the HTTP header.",
+          "requirement": "required",
+          "caption": "Value",
+          "type_name": "String"
+        }
+      },
+      "name": "http_header",
+      "description": "The HTTP Header object represents the headers sent in an HTTP request or response. HTTP headers are key-value pairs that convey additional information about the HTTP message, including details about the content, caching, authentication, encoding, and other aspects of the communication.",
+      "extends": "object",
+      "caption": "HTTP Header"
+    },
+    "url": {
+      "attributes": {
+        "port": {
+          "type": "port_t",
+          "description": "The URL port. For example: <code>80</code>.",
+          "requirement": "recommended",
+          "caption": "Port",
+          "type_name": "Port"
+        },
+        "scheme": {
+          "type": "string_t",
+          "description": "The scheme portion of the URL. For example: <code>http</code>, <code>https</code>, <code>ftp</code>, or <code>sftp</code>.",
+          "requirement": "recommended",
+          "caption": "Scheme",
+          "type_name": "String"
+        },
+        "path": {
+          "type": "string_t",
+          "description": "The URL path as extracted from the URL. For example: <code>/download/trouble</code> from <code>www.example.com/download/trouble</code>.",
+          "requirement": "recommended",
+          "caption": "Path",
+          "type_name": "String"
+        },
+        "domain": {
+          "type": "string_t",
+          "description": "The domain portion of the URL. For example: <code>example.com</code> in <code>https://sub.example.com</code>.",
+          "requirement": "optional",
+          "caption": "Domain",
+          "type_name": "String"
+        },
+        "hostname": {
+          "type": "hostname_t",
+          "description": "The URL host as extracted from the URL. For example: <code>www.example.com</code> from <code>www.example.com/download/trouble</code>.",
+          "requirement": "recommended",
+          "caption": "Hostname",
+          "type_name": "Hostname"
+        },
+        "query_string": {
+          "type": "string_t",
+          "description": "The query portion of the URL. For example: the query portion of the URL <code>http://www.example.com/search?q=bad&sort=date</code> is <code>q=bad&sort=date</code>.",
+          "requirement": "recommended",
+          "caption": "HTTP Query String",
+          "type_name": "String"
+        },
+        "categories": {
+          "type": "string_t",
+          "description": "The Website categorization names, as defined by <code>category_ids</code> enum values.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Website Categorization",
+          "type_name": "String"
+        },
+        "category_ids": {
+          "type": "integer_t",
+          "enum": {
+            "46": {
+              "caption": "News/Media"
+            },
+            "114": {
+              "caption": "TV/Video Streams"
+            },
+            "5": {
+              "caption": "Intimate Apparel/Swimsuit"
+            },
+            "84": {
+              "caption": "Audio/Video Clips"
+            },
+            "55": {
+              "caption": "Social Networking"
+            },
+            "89": {
+              "caption": "Web Hosting"
+            },
+            "17": {
+              "caption": "Hacking"
+            },
+            "45": {
+              "caption": "Job Search/Careers"
+            },
+            "98": {
+              "caption": "Placeholders"
+            },
+            "59": {
+              "caption": "Auctions"
+            },
+            "56": {
+              "caption": "File Storage/Sharing"
+            },
+            "36": {
+              "caption": "Political/Social Advocacy"
+            },
+            "83": {
+              "caption": "Peer-to-Peer (P2P)"
+            },
+            "65": {
+              "caption": "Sports/Recreation"
+            },
+            "20": {
+              "caption": "Entertainment"
+            },
+            "6": {
+              "caption": "Nudity"
+            },
+            "88": {
+              "caption": "Web Ads/Analytics"
+            },
+            "121": {
+              "caption": "Marijuana"
+            },
+            "61": {
+              "caption": "Society/Daily Living"
+            },
+            "113": {
+              "caption": "Radio/Audio Streams"
+            },
+            "50": {
+              "caption": "Mixed Content/Potentially Adult"
+            },
+            "86": {
+              "caption": "Proxy Avoidance"
+            },
+            "67": {
+              "caption": "Vehicles"
+            },
+            "16": {
+              "caption": "Abortion"
+            },
+            "96": {
+              "caption": "Non-Viewable/Infrastructure"
+            },
+            "24": {
+              "caption": "Tobacco"
+            },
+            "110": {
+              "caption": "Internet Telephony"
+            },
+            "34": {
+              "caption": "Government/Legal"
+            },
+            "68": {
+              "caption": "Humor/Jokes"
+            },
+            "30": {
+              "caption": "Art/Culture"
+            },
+            "51": {
+              "caption": "Chat (IM)/SMS"
+            },
+            "64": {
+              "caption": "Restaurants/Dining/Food"
+            },
+            "3": {
+              "caption": "Pornography"
+            },
+            "111": {
+              "caption": "Online Meetings"
+            },
+            "15": {
+              "caption": "Weapons"
+            },
+            "90": {
+              "caption": "Uncategorized"
+            },
+            "40": {
+              "caption": "Search Engines/Portals"
+            },
+            "103": {
+              "caption": "Dynamic DNS Host"
+            },
+            "106": {
+              "caption": "E-Card/Invitations"
+            },
+            "97": {
+              "caption": "Content Servers"
+            },
+            "63": {
+              "caption": "Personal Sites"
+            },
+            "54": {
+              "caption": "Religion"
+            },
+            "0": {
+              "description": "The Domain/URL category is unknown.",
+              "caption": "Unknown"
+            },
+            "118": {
+              "caption": "Piracy/Copyright Concerns"
+            },
+            "31": {
+              "caption": "Financial Services"
+            },
+            "9": {
+              "caption": "Scam/Questionable/Illegal"
+            },
+            "4": {
+              "caption": "Sex Education"
+            },
+            "44": {
+              "caption": "Malicious Outbound Data/Botnets"
+            },
+            "37": {
+              "caption": "Health"
+            },
+            "49": {
+              "caption": "Reference"
+            },
+            "99": {
+              "description": "The Domain/URL category is not mapped. See the <code>categories</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "33": {
+              "caption": "Games"
+            },
+            "25": {
+              "caption": "Controlled Substances"
+            },
+            "53": {
+              "caption": "Newsgroups/Forums"
+            },
+            "26": {
+              "caption": "Child Pornography"
+            },
+            "109": {
+              "caption": "Internet Connected Devices"
+            },
+            "101": {
+              "caption": "Spam"
+            },
+            "18": {
+              "caption": "Phishing"
+            },
+            "32": {
+              "caption": "Brokerage/Trading"
+            },
+            "22": {
+              "caption": "Alternative Spirituality/Belief"
+            },
+            "43": {
+              "caption": "Malicious Sources/Malnets"
+            },
+            "52": {
+              "caption": "Email"
+            },
+            "92": {
+              "caption": "Suspicious"
+            },
+            "112": {
+              "caption": "Media Sharing"
+            },
+            "57": {
+              "caption": "Remote Access Tools"
+            },
+            "35": {
+              "caption": "Military"
+            },
+            "95": {
+              "caption": "Translation"
+            },
+            "27": {
+              "caption": "Education"
+            },
+            "66": {
+              "caption": "Travel"
+            },
+            "29": {
+              "caption": "Charitable Organizations"
+            },
+            "102": {
+              "caption": "Potentially Unwanted Software"
+            },
+            "71": {
+              "caption": "Software Downloads"
+            },
+            "7": {
+              "caption": "Extreme"
+            },
+            "58": {
+              "caption": "Shopping"
+            },
+            "1": {
+              "caption": "Adult/Mature Content"
+            },
+            "14": {
+              "caption": "Violence/Hate/Racism"
+            },
+            "107": {
+              "caption": "Informational"
+            },
+            "47": {
+              "caption": "Personals/Dating"
+            },
+            "87": {
+              "caption": "For Kids"
+            },
+            "108": {
+              "caption": "Computer/Information Security"
+            },
+            "38": {
+              "caption": "Technology/Internet"
+            },
+            "93": {
+              "caption": "Sexual Expression"
+            },
+            "60": {
+              "caption": "Real Estate"
+            },
+            "23": {
+              "caption": "Alcohol"
+            },
+            "11": {
+              "caption": "Gambling"
+            },
+            "21": {
+              "caption": "Business/Economy"
+            },
+            "85": {
+              "caption": "Office/Business Applications"
+            }
+          },
+          "description": "The Website categorization identifiers.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Website Categorization IDs",
+          "sibling": "categories",
+          "type_name": "Integer"
+        },
+        "resource_type": {
+          "type": "string_t",
+          "description": "The context in which a resource was retrieved in a web request.",
+          "requirement": "optional",
+          "caption": "Resource Type",
+          "type_name": "String"
+        },
+        "subdomain": {
+          "type": "string_t",
+          "description": "The subdomain portion of the URL. For example: <code>sub</code> in <code>https://sub.example.com</code> or <code>sub2.sub1</code> in <code>https://sub2.sub1.example.com</code>.",
+          "requirement": "optional",
+          "caption": "Subdomain",
+          "type_name": "String"
+        },
+        "url_string": {
+          "type": "url_t",
+          "description": "The URL string. See RFC 1738. For example: <code>http://www.example.com/download/trouble.exe</code>. Note: The URL path should not populate the URL string.",
+          "requirement": "recommended",
+          "caption": "URL String",
+          "type_name": "URL String"
+        }
+      },
+      "name": "url",
+      "description": "The Uniform Resource Locator (URL) object describes the characteristics of a URL.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "url_string",
+          "path"
+        ]
+      },
+      "references": [
+        {
+          "description": "Defined in RFC 1738",
+          "url": "https://datatracker.ietf.org/doc/html/rfc1738"
+        },
+        {
+          "description": "D3FEND\u2122 Ontology d3f:URL",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:URL/"
+        }
+      ],
+      "caption": "Uniform Resource Locator",
+      "observable": 23
+    }
+  },
+  "references": [
+    {
+      "description": "D3FEND\u2122 Ontology d3f:OutboundInternetNetworkTraffic.",
+      "url": "https://d3fend.mitre.org/dao/artifact/d3f:OutboundInternetNetworkTraffic/"
+    }
+  ],
+  "caption": "HTTP Request"
+}

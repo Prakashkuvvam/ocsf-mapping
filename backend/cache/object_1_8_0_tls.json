@@ -1,0 +1,616 @@
+{
+  "attributes": {
+    "version": {
+      "type": "string_t",
+      "description": "The TLS protocol version.",
+      "requirement": "required",
+      "caption": "Version",
+      "type_name": "String"
+    },
+    "alert": {
+      "type": "integer_t",
+      "description": "The integer value of TLS alert if present. The alerts are defined in the TLS specification in <a target='_blank' href='https://datatracker.ietf.org/doc/html/rfc2246'>RFC-2246</a>.",
+      "requirement": "optional",
+      "caption": "Client TLS Alert",
+      "type_name": "Integer"
+    },
+    "key_length": {
+      "type": "integer_t",
+      "description": "The length of the encryption key.",
+      "requirement": "optional",
+      "caption": "Key Length",
+      "type_name": "Integer"
+    },
+    "certificate": {
+      "type": "object_t",
+      "description": "The certificate object containing information about the digital certificate.",
+      "requirement": "recommended",
+      "caption": "Certificate",
+      "object_type": "certificate",
+      "object_name": "Digital Certificate"
+    },
+    "cipher": {
+      "type": "string_t",
+      "description": "The negotiated cipher suite.",
+      "requirement": "recommended",
+      "caption": "Cipher Suite",
+      "type_name": "String"
+    },
+    "sni": {
+      "type": "string_t",
+      "description": " The Server Name Indication (SNI) extension sent by the client.",
+      "requirement": "recommended",
+      "caption": "Server Name Indication",
+      "type_name": "String"
+    },
+    "certificate_chain": {
+      "type": "string_t",
+      "description": "The Chain of Certificate Serial Numbers field provides a chain of Certificate Issuer Serial Numbers leading to the Root Certificate Issuer.",
+      "is_array": true,
+      "requirement": "recommended",
+      "caption": "Certificate Chain",
+      "type_name": "String"
+    },
+    "client_ciphers": {
+      "type": "string_t",
+      "description": "The client cipher suites that were exchanged during the TLS handshake negotiation.",
+      "is_array": true,
+      "requirement": "recommended",
+      "caption": "Client Cipher Suites",
+      "type_name": "String"
+    },
+    "extension_list": {
+      "type": "object_t",
+      "description": "The list of TLS extensions.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Extension List",
+      "object_type": "tls_extension",
+      "@deprecated": {
+        "message": "Use the <code>tls_extension_list</code> attribute instead.",
+        "since": "1.1.0"
+      },
+      "object_name": "TLS Extension"
+    },
+    "handshake_dur": {
+      "type": "integer_t",
+      "description": "The amount of total time for the TLS handshake to complete after the TCP connection is established, including client-side delays, in milliseconds.",
+      "requirement": "optional",
+      "caption": "Handshake Duration",
+      "type_name": "Integer"
+    },
+    "ja3_hash": {
+      "type": "object_t",
+      "description": "The MD5 hash of a JA3 string.",
+      "requirement": "recommended",
+      "caption": "JA3 Hash",
+      "object_type": "fingerprint",
+      "object_name": "Fingerprint"
+    },
+    "ja3s_hash": {
+      "type": "object_t",
+      "description": "The MD5 hash of a JA3S string.",
+      "requirement": "recommended",
+      "caption": "JA3S Hash",
+      "object_type": "fingerprint",
+      "object_name": "Fingerprint"
+    },
+    "sans": {
+      "type": "object_t",
+      "description": "The list of subject alternative names that are secured by a specific certificate.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Subject Alternative Names",
+      "object_type": "san",
+      "@deprecated": {
+        "message": "Use <code>tls.certificate.sans</code> attribute instead.",
+        "since": "1.4.0"
+      },
+      "object_name": "Subject Alternative Name"
+    },
+    "server_ciphers": {
+      "type": "string_t",
+      "description": "The server cipher suites that were exchanged during the TLS handshake negotiation.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Server Cipher Suites",
+      "type_name": "String"
+    },
+    "tls_extension_list": {
+      "type": "object_t",
+      "description": "The list of TLS extensions.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "TLS Extension List",
+      "object_type": "tls_extension",
+      "object_name": "TLS Extension"
+    }
+  },
+  "name": "tls",
+  "description": "The Transport Layer Security (TLS) object describes the negotiated TLS protocol used for secure communications over an establish network connection.",
+  "extends": "object",
+  "objects": {
+    "certificate": {
+      "attributes": {
+        "version": {
+          "type": "string_t",
+          "description": "The certificate version.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the certificate.",
+          "requirement": "optional",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "issuer": {
+          "type": "string_t",
+          "description": "The certificate issuer distinguished name.",
+          "requirement": "required",
+          "caption": "Issuer Distinguished Name",
+          "type_name": "String"
+        },
+        "is_self_signed": {
+          "type": "boolean_t",
+          "description": "Denotes whether a digital certificate is self-signed or signed by a known certificate authority (CA).",
+          "requirement": "recommended",
+          "caption": "Certificate Self-Signed",
+          "type_name": "Boolean"
+        },
+        "subject": {
+          "type": "string_t",
+          "description": "The certificate subject distinguished name.",
+          "requirement": "recommended",
+          "caption": "Subject Distinguished Name",
+          "type_name": "String"
+        },
+        "fingerprints": {
+          "type": "object_t",
+          "description": "The fingerprint list of the certificate.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Fingerprints",
+          "object_type": "fingerprint",
+          "object_name": "Fingerprint"
+        },
+        "created_time": {
+          "type": "timestamp_t",
+          "description": "The time when the certificate was created.",
+          "requirement": "recommended",
+          "caption": "Created Time",
+          "type_name": "Timestamp"
+        },
+        "expiration_time": {
+          "type": "timestamp_t",
+          "description": "The expiration time of the certificate.",
+          "requirement": "recommended",
+          "caption": "Expiration Time",
+          "type_name": "Timestamp"
+        },
+        "sans": {
+          "type": "object_t",
+          "description": "The list of subject alternative names that are secured by a specific certificate.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Subject Alternative Names",
+          "object_type": "san",
+          "object_name": "Subject Alternative Name"
+        },
+        "serial_number": {
+          "type": "string_t",
+          "description": "The serial number of the certificate used to create the digital signature.",
+          "requirement": "required",
+          "caption": "Certificate Serial Number",
+          "type_name": "String",
+          "observable": 37
+        },
+        "created_time_dt": {
+          "type": "datetime_t",
+          "description": "The time when the certificate was created.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Created Time",
+          "type_name": "Datetime"
+        },
+        "expiration_time_dt": {
+          "type": "datetime_t",
+          "description": "The expiration time of the certificate.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Expiration Time",
+          "type_name": "Datetime"
+        }
+      },
+      "name": "certificate",
+      "description": "The Digital Certificate, also known as a Public Key Certificate, object contains information about the ownership and usage of a public key. It serves as a means to establish trust in the authenticity and integrity of the public key and the associated entity.",
+      "extends": "object",
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:Certificate.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:Certificate/"
+        }
+      ],
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Digital Certificate"
+    },
+    "fingerprint": {
+      "attributes": {
+        "value": {
+          "type": "file_hash_t",
+          "description": "The fingerprint value.<p><b>Note:</b> This uses type <code>file_hash_t</code> (&quot;Hash&quot;), which has been generalized for all fingerprints but retains the same name and caption for backwards compatibility.</p>",
+          "requirement": "required",
+          "caption": "Value",
+          "type_name": "Hash"
+        },
+        "algorithm": {
+          "type": "string_t",
+          "description": "The algorithm or scheme used to create the fingerprint, normalized to the caption of <code>algorithm_id</code>. In the case of <code>Other</code>, it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Algorithm",
+          "type_name": "String"
+        },
+        "algorithm_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-256"
+            },
+            "6": {
+              "description": "The TLSH fuzzy hashing algorithm.",
+              "caption": "TLSH"
+            },
+            "0": {
+              "description": "The algorithm is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "RFC 1321",
+                  "url": "https://www.rfc-editor.org/rfc/rfc1321"
+                }
+              ],
+              "caption": "MD5"
+            },
+            "2": {
+              "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-1"
+            },
+            "99": {
+              "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512"
+            },
+            "5": {
+              "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+              "caption": "CTPH"
+            },
+            "7": {
+              "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+              "caption": "quickXorHash"
+            },
+            "8": {
+              "description": "Secure Hash Algorithm 2 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-224"
+            },
+            "9": {
+              "description": "Secure Hash Algorithm 2 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-384"
+            },
+            "10": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/224"
+            },
+            "11": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/256"
+            },
+            "12": {
+              "description": "Secure Hash Algorithm 3 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-224"
+            },
+            "14": {
+              "description": "Secure Hash Algorithm 3 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-384"
+            },
+            "15": {
+              "description": "Secure Hash Algorithm 3 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-512"
+            },
+            "16": {
+              "description": "xxHash H3 producing a 64-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 64-bit"
+            },
+            "17": {
+              "description": "xxHash H3 producing a 128-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 128-bit"
+            },
+            "18": {
+              "description": "Import hash (imphash) based on the import table of a Portable Executable (PE) file producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "Tracking Malware with Import Hashing",
+                  "url": "https://cloud.google.com/blog/topics/threat-intelligence/tracking-malware-import-hashing/"
+                }
+              ],
+              "caption": "Imphash"
+            },
+            "20": {
+              "description": "HASSH is a network fingerprinting standard which can be used to identify specific SSH client and server implementations.",
+              "caption": "HASSH"
+            },
+            "13": {
+              "description": "Secure Hash Algorithm 3 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-256"
+            },
+            "19": {
+              "description": "Network Protocol Fingerprint (NPF) used to identify network protocols and applications.",
+              "references": [
+                {
+                  "description": "Mercury Network Protocol Fingerprint Documentation",
+                  "url": "https://github.com/cisco/mercury/blob/main/doc/npf.md"
+                }
+              ],
+              "caption": "NPF"
+            }
+          },
+          "description": "The identifier of the normalized algorithm or scheme, which was used to create the fingerprint.",
+          "requirement": "required",
+          "caption": "Algorithm ID",
+          "sibling": "algorithm",
+          "type_name": "Integer"
+        }
+      },
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key, file content, or application implementation. It contains the algorithm or scheme and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:DigitalFingerprint.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:DigitalFingerprint/"
+        }
+      ],
+      "caption": "Fingerprint",
+      "observable": 30
+    },
+    "san": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "Name of SAN (e.g. The actual IP Address or domain.)",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "Type descriptor of SAN (e.g. IP Address/domain/etc.)",
+          "requirement": "required",
+          "caption": "Type",
+          "type_name": "String"
+        }
+      },
+      "name": "san",
+      "description": "The Subject Alternative name (SAN) object describes a SAN secured by a digital certificate",
+      "extends": "object",
+      "caption": "Subject Alternative Name"
+    },
+    "tls_extension": {
+      "attributes": {
+        "data": {
+          "type": "json_t",
+          "description": "The data contains information specific to the particular extension type.",
+          "requirement": "recommended",
+          "caption": "Data",
+          "type_name": "JSON"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The TLS extension type. For example: <code>Server Name</code>.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "0": {
+              "description": "The Server Name Indication extension.",
+              "caption": "server_name"
+            },
+            "1": {
+              "description": "The Maximum Fragment Length Negotiation extension.",
+              "caption": "maximum_fragment_length"
+            },
+            "99": {
+              "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "5": {
+              "description": "The Certificate Status Request extension.",
+              "caption": "status_request"
+            },
+            "10": {
+              "description": "The Supported Groups extension.",
+              "caption": "supported_groups"
+            },
+            "14": {
+              "description": "The Use SRTP data protection extension.",
+              "caption": "use_srtp"
+            },
+            "15": {
+              "description": "The Heartbeat extension.",
+              "caption": "heartbeat"
+            },
+            "16": {
+              "description": "The Application-Layer Protocol Negotiation extension.",
+              "caption": "application_layer_protocol_negotiation"
+            },
+            "18": {
+              "description": "The Signed Certificate Timestamp extension.",
+              "caption": "signed_certificate_timestamp"
+            },
+            "20": {
+              "description": "The Server Certificate Type extension.",
+              "caption": "server_certificate_type"
+            },
+            "21": {
+              "description": "The Padding extension.",
+              "caption": "padding"
+            },
+            "43": {
+              "description": "The Supported Versions extension.",
+              "caption": "supported_versions"
+            },
+            "44": {
+              "description": "The Cookie extension.",
+              "caption": "cookie"
+            },
+            "45": {
+              "description": "The Pre-Shared Key Exchange Modes extension.",
+              "caption": "psk_key_exchange_modes"
+            },
+            "47": {
+              "description": "The Certificate Authorities extension.",
+              "caption": "certificate_authorities"
+            },
+            "49": {
+              "description": "The Post-Handshake Client Authentication extension.",
+              "caption": "post_handshake_auth"
+            },
+            "50": {
+              "description": "The Signature Algorithms extension.",
+              "caption": "signature_algorithms_cert"
+            },
+            "51": {
+              "description": "The Key Share extension.",
+              "caption": "key_share"
+            },
+            "13": {
+              "description": "The Signature Algorithms extension.",
+              "caption": "signature_algorithms"
+            },
+            "19": {
+              "description": "The Client Certificate Type extension.",
+              "caption": "client_certificate_type"
+            },
+            "48": {
+              "description": "The OID Filters extension.",
+              "caption": "oid_filters"
+            },
+            "41": {
+              "description": "The Pre Shared Key extension.",
+              "caption": "pre_shared_key"
+            },
+            "42": {
+              "description": "The Early Data extension.",
+              "caption": "early_data"
+            }
+          },
+          "description": "The TLS extension type identifier. See <a target='_blank' href='https://datatracker.ietf.org/doc/html/rfc8446#page-35'>The Transport Layer Security (TLS) extension page</a>.",
+          "requirement": "required",
+          "caption": "Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        }
+      },
+      "name": "tls_extension",
+      "description": "The TLS Extension object describes additional attributes that extend the base Transport Layer Security (TLS) object.",
+      "extends": "object",
+      "caption": "TLS Extension"
+    }
+  },
+  "caption": "Transport Layer Security (TLS)"
+}

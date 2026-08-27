@@ -1,0 +1,258 @@
+{
+  "attributes": [
+    {
+      "bios_date": {
+        "type": "string_t",
+        "description": "The BIOS date. For example: <code>03/31/16</code>.",
+        "requirement": "optional",
+        "caption": "BIOS Date",
+        "type_name": "String",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "bios_manufacturer": {
+        "type": "string_t",
+        "description": "The BIOS manufacturer. For example: <code>LENOVO</code>.",
+        "requirement": "optional",
+        "caption": "BIOS Manufacturer",
+        "type_name": "String",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "bios_ver": {
+        "type": "string_t",
+        "description": "The BIOS version. For example: <code>LENOVO G5ETA2WW (2.62)</code>.",
+        "requirement": "optional",
+        "caption": "BIOS Version",
+        "type_name": "String",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "chassis": {
+        "type": "string_t",
+        "description": "The chassis type describes the system enclosure or physical form factor. Such as the following examples for Windows <a target='_blank' href='https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-systemenclosure'>Windows Chassis Types</a>",
+        "requirement": "optional",
+        "caption": "Chassis",
+        "type_name": "String",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "cpu_bits": {
+        "type": "integer_t",
+        "description": "The cpu architecture, the number of bits used for addressing in memory. For example: <code>32</code> or <code>64</code>.",
+        "requirement": "optional",
+        "caption": "CPU Bits",
+        "type_name": "Integer",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "cpu_cores": {
+        "type": "integer_t",
+        "description": "The number of processor cores in all installed processors. For Example: <code>42</code>.",
+        "requirement": "optional",
+        "caption": "CPU Cores",
+        "type_name": "Integer",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "cpu_count": {
+        "type": "integer_t",
+        "description": "The number of physical processors on a system. For example: <code>1</code>.",
+        "requirement": "optional",
+        "caption": "CPU Count",
+        "type_name": "Integer",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "cpu_speed": {
+        "type": "integer_t",
+        "description": "The speed of the processor in Mhz. For Example: <code>4200</code>.",
+        "requirement": "optional",
+        "caption": "Processor Speed",
+        "type_name": "Integer",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "cpu_type": {
+        "type": "string_t",
+        "description": "The processor type. For example: <code>x86 Family 6 Model 37 Stepping 5</code>.",
+        "requirement": "optional",
+        "caption": "Processor Type",
+        "type_name": "String",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "desktop_display": {
+        "type": "object_t",
+        "description": "The desktop display affiliated with the event",
+        "requirement": "optional",
+        "caption": "Desktop Display",
+        "object_name": "Display",
+        "object_type": "display",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "keyboard_info": {
+        "type": "object_t",
+        "description": "The keyboard detailed information.",
+        "requirement": "optional",
+        "caption": "Keyboard Information",
+        "object_name": "Keyboard Information",
+        "object_type": "keyboard_info",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "ram_size": {
+        "type": "integer_t",
+        "description": "The total amount of installed RAM, in Megabytes. For example: <code>2048</code>.",
+        "requirement": "optional",
+        "caption": "RAM Size",
+        "type_name": "Integer",
+        "_source": "device_hw_info"
+      }
+    },
+    {
+      "serial_number": {
+        "type": "string_t",
+        "description": "The device manufacturer serial number.",
+        "requirement": "optional",
+        "caption": "Serial Number",
+        "type_name": "String",
+        "_source": "device_hw_info"
+      }
+    }
+  ],
+  "name": "device_hw_info",
+  "description": "The Device Hardware Information object contains details and specifications of the physical components that make up a device. This information provides an overview of the hardware capabilities, configuration, and characteristics of the device.",
+  "extends": "object",
+  "objects": {
+    "display": {
+      "attributes": [
+        {
+          "color_depth": {
+            "type": "integer_t",
+            "description": "The numeric color depth.",
+            "requirement": "optional",
+            "caption": "Color Depth",
+            "type_name": "Integer",
+            "_source": "display"
+          }
+        },
+        {
+          "physical_height": {
+            "type": "integer_t",
+            "description": "The numeric physical height of display.",
+            "requirement": "optional",
+            "caption": "Physical Height",
+            "type_name": "Integer",
+            "_source": "display"
+          }
+        },
+        {
+          "physical_orientation": {
+            "type": "integer_t",
+            "description": "The numeric physical orientation of display.",
+            "requirement": "optional",
+            "caption": "Physical Orientation",
+            "type_name": "Integer",
+            "_source": "display"
+          }
+        },
+        {
+          "physical_width": {
+            "type": "integer_t",
+            "description": "The numeric physical width of display.",
+            "requirement": "optional",
+            "caption": "Physical Width",
+            "type_name": "Integer",
+            "_source": "display"
+          }
+        },
+        {
+          "scale_factor": {
+            "type": "integer_t",
+            "description": "The numeric scale factor of display.",
+            "requirement": "optional",
+            "caption": "Scale Factor",
+            "type_name": "Integer",
+            "_source": "display"
+          }
+        }
+      ],
+      "name": "display",
+      "description": "The Display object contains information about the physical or virtual display connected to a computer system.",
+      "extends": "object",
+      "caption": "Display"
+    },
+    "keyboard_info": {
+      "attributes": [
+        {
+          "function_keys": {
+            "type": "integer_t",
+            "description": "The number of function keys on client keyboard.",
+            "requirement": "optional",
+            "caption": "Function Keys",
+            "type_name": "Integer",
+            "_source": "keyboard_info"
+          }
+        },
+        {
+          "ime": {
+            "type": "string_t",
+            "description": "The Input Method Editor (IME) file name.",
+            "requirement": "optional",
+            "caption": "IME",
+            "type_name": "String",
+            "_source": "keyboard_info"
+          }
+        },
+        {
+          "keyboard_layout": {
+            "type": "string_t",
+            "description": "The keyboard locale identifier name (e.g., en-US).",
+            "requirement": "optional",
+            "caption": "Keyboard Layout",
+            "type_name": "String",
+            "_source": "keyboard_info"
+          }
+        },
+        {
+          "keyboard_subtype": {
+            "type": "integer_t",
+            "description": "The keyboard numeric code.",
+            "requirement": "optional",
+            "caption": "Keyboard Subtype",
+            "type_name": "Integer",
+            "_source": "keyboard_info"
+          }
+        },
+        {
+          "keyboard_type": {
+            "type": "string_t",
+            "description": "The keyboard type (e.g., xt, ico).",
+            "requirement": "optional",
+            "caption": "Keyboard Type",
+            "type_name": "String",
+            "_source": "keyboard_info"
+          }
+        }
+      ],
+      "name": "keyboard_info",
+      "description": "The Keyboard Information object contains details and attributes related to a computer or device keyboard. It encompasses information that describes the characteristics, capabilities, and configuration of the keyboard.",
+      "extends": "object",
+      "caption": "Keyboard Information"
+    }
+  },
+  "caption": "Device Hardware Info"
+}

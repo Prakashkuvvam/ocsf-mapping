@@ -1,0 +1,544 @@
+{
+  "attributes": {
+    "name": {
+      "type": "string_t",
+      "description": "The name of the SSO resource.",
+      "requirement": "recommended",
+      "caption": "Name",
+      "type_name": "String"
+    },
+    "uid": {
+      "type": "string_t",
+      "description": "A unique identifier for a SSO resource.",
+      "requirement": "recommended",
+      "caption": "Unique ID",
+      "type_name": "String"
+    },
+    "protocol_name": {
+      "type": "string_t",
+      "description": "The supported protocol for the SSO resource. E.g., <code>SAML</code> or <code>OIDC</code>.",
+      "requirement": "optional",
+      "caption": "Supported Protocol",
+      "type_name": "String"
+    },
+    "certificate": {
+      "type": "object_t",
+      "description": "Digital Signature associated with the SSO resource, e.g., SAML X.509 certificate details.",
+      "requirement": "recommended",
+      "caption": "SAML Certificate",
+      "object_type": "certificate",
+      "object_name": "Digital Certificate"
+    },
+    "idle_timeout": {
+      "type": "integer_t",
+      "description": "Duration (in minutes) of allowed inactivity before Single Sign-On (SSO) session expiration.",
+      "requirement": "optional",
+      "caption": "SSO Idle Timeout",
+      "type_name": "Integer"
+    },
+    "auth_protocol": {
+      "type": "string_t",
+      "description": "The authorization protocol as defined by the caption of <code>auth_protocol_id</code>. In the case of <code>Other</code>, it is defined by the event source.",
+      "requirement": "optional",
+      "caption": "Auth Protocol",
+      "type_name": "String"
+    },
+    "auth_protocol_id": {
+      "type": "integer_t",
+      "enum": {
+        "3": {
+          "caption": "Digest"
+        },
+        "6": {
+          "caption": "OAUTH 2.0"
+        },
+        "0": {
+          "description": "The authentication protocol is unknown.",
+          "caption": "Unknown"
+        },
+        "1": {
+          "caption": "NTLM"
+        },
+        "2": {
+          "caption": "Kerberos"
+        },
+        "99": {
+          "description": "The authentication protocol is not mapped. See the <code>auth_protocol</code> attribute, which contains a data source specific value.",
+          "caption": "Other"
+        },
+        "4": {
+          "caption": "OpenID"
+        },
+        "5": {
+          "caption": "SAML"
+        },
+        "7": {
+          "caption": "PAP"
+        },
+        "8": {
+          "caption": "CHAP"
+        },
+        "9": {
+          "caption": "EAP"
+        },
+        "10": {
+          "caption": "RADIUS"
+        },
+        "11": {
+          "caption": "Basic Authentication"
+        },
+        "12": {
+          "caption": "LDAP"
+        }
+      },
+      "description": "The normalized identifier of the authentication protocol used by the SSO resource.",
+      "requirement": "optional",
+      "caption": "Auth Protocol ID",
+      "sibling": "auth_protocol",
+      "type_name": "Integer"
+    },
+    "created_time": {
+      "type": "timestamp_t",
+      "description": "When the SSO resource was created.",
+      "requirement": "optional",
+      "caption": "Created Time",
+      "type_name": "Timestamp"
+    },
+    "duration_mins": {
+      "type": "integer_t",
+      "description": "The duration (in minutes) for an SSO session, after which re-authentication is required.",
+      "requirement": "optional",
+      "caption": "SSO Session Duration",
+      "type_name": "Integer"
+    },
+    "login_endpoint": {
+      "type": "url_t",
+      "description": "URL for initiating an SSO login request.",
+      "requirement": "optional",
+      "caption": "SSO Login Endpoint",
+      "type_name": "URL String"
+    },
+    "logout_endpoint": {
+      "type": "url_t",
+      "description": "URL for initiating an SSO logout request, allowing sessions to be terminated across applications.",
+      "requirement": "optional",
+      "caption": "SSO Logout Endpoint",
+      "type_name": "URL String"
+    },
+    "metadata_endpoint": {
+      "type": "url_t",
+      "description": "URL where metadata about the SSO configuration is available (e.g., for SAML configurations).",
+      "requirement": "optional",
+      "caption": "SSO Metadata Endpoint",
+      "type_name": "URL String"
+    },
+    "modified_time": {
+      "type": "timestamp_t",
+      "description": "The most recent time when the SSO resource was updated.",
+      "requirement": "optional",
+      "caption": "Modified Time",
+      "type_name": "Timestamp"
+    },
+    "scopes": {
+      "type": "string_t",
+      "description": "Scopes define the specific permissions or actions that the client is allowed to perform on behalf of the user. Each scope represents a different set of permissions, and the user can selectively grant or deny access to specific scopes during the authorization process.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Scopes",
+      "type_name": "String"
+    },
+    "vendor_name": {
+      "type": "string_t",
+      "description": "Name of the vendor or service provider implementing SSO. E.g., <code>Okta</code>, <code>Auth0</code>, <code>Microsoft</code>.",
+      "requirement": "optional",
+      "caption": "Service Provider",
+      "type_name": "String"
+    },
+    "created_time_dt": {
+      "type": "datetime_t",
+      "description": "When the SSO resource was created.",
+      "requirement": "optional",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Created Time",
+      "type_name": "Datetime"
+    },
+    "modified_time_dt": {
+      "type": "datetime_t",
+      "description": "The most recent time when the SSO resource was updated.",
+      "requirement": "optional",
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Modified Time",
+      "type_name": "Datetime"
+    }
+  },
+  "name": "sso",
+  "description": "The Single Sign-On (SSO) object provides a structure for normalizing SSO attributes, configuration, and/or settings from Identity Providers.",
+  "extends": "object",
+  "objects": {
+    "certificate": {
+      "attributes": {
+        "version": {
+          "type": "string_t",
+          "description": "The certificate version.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the certificate.",
+          "requirement": "optional",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "issuer": {
+          "type": "string_t",
+          "description": "The certificate issuer distinguished name.",
+          "requirement": "required",
+          "caption": "Issuer Distinguished Name",
+          "type_name": "String"
+        },
+        "is_self_signed": {
+          "type": "boolean_t",
+          "description": "Denotes whether a digital certificate is self-signed or signed by a known certificate authority (CA).",
+          "requirement": "recommended",
+          "caption": "Certificate Self-Signed",
+          "type_name": "Boolean"
+        },
+        "subject": {
+          "type": "string_t",
+          "description": "The certificate subject distinguished name.",
+          "requirement": "recommended",
+          "caption": "Subject Distinguished Name",
+          "type_name": "String"
+        },
+        "fingerprints": {
+          "type": "object_t",
+          "description": "The fingerprint list of the certificate.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Fingerprints",
+          "object_type": "fingerprint",
+          "object_name": "Fingerprint"
+        },
+        "created_time": {
+          "type": "timestamp_t",
+          "description": "The time when the certificate was created.",
+          "requirement": "recommended",
+          "caption": "Created Time",
+          "type_name": "Timestamp"
+        },
+        "expiration_time": {
+          "type": "timestamp_t",
+          "description": "The expiration time of the certificate.",
+          "requirement": "recommended",
+          "caption": "Expiration Time",
+          "type_name": "Timestamp"
+        },
+        "sans": {
+          "type": "object_t",
+          "description": "The list of subject alternative names that are secured by a specific certificate.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Subject Alternative Names",
+          "object_type": "san",
+          "object_name": "Subject Alternative Name"
+        },
+        "serial_number": {
+          "type": "string_t",
+          "description": "The serial number of the certificate used to create the digital signature.",
+          "requirement": "required",
+          "caption": "Certificate Serial Number",
+          "type_name": "String",
+          "observable": 37
+        },
+        "created_time_dt": {
+          "type": "datetime_t",
+          "description": "The time when the certificate was created.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Created Time",
+          "type_name": "Datetime"
+        },
+        "expiration_time_dt": {
+          "type": "datetime_t",
+          "description": "The expiration time of the certificate.",
+          "requirement": "optional",
+          "profiles": [
+            "datetime"
+          ],
+          "caption": "Expiration Time",
+          "type_name": "Datetime"
+        }
+      },
+      "name": "certificate",
+      "description": "The Digital Certificate, also known as a Public Key Certificate, object contains information about the ownership and usage of a public key. It serves as a means to establish trust in the authenticity and integrity of the public key and the associated entity.",
+      "extends": "object",
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:Certificate.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:Certificate/"
+        }
+      ],
+      "profiles": [
+        "datetime"
+      ],
+      "caption": "Digital Certificate"
+    },
+    "fingerprint": {
+      "attributes": {
+        "value": {
+          "type": "file_hash_t",
+          "description": "The fingerprint value.<p><b>Note:</b> This uses type <code>file_hash_t</code> (&quot;Hash&quot;), which has been generalized for all fingerprints but retains the same name and caption for backwards compatibility.</p>",
+          "requirement": "required",
+          "caption": "Value",
+          "type_name": "Hash"
+        },
+        "algorithm": {
+          "type": "string_t",
+          "description": "The algorithm or scheme used to create the fingerprint, normalized to the caption of <code>algorithm_id</code>. In the case of <code>Other</code>, it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Algorithm",
+          "type_name": "String"
+        },
+        "algorithm_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-256"
+            },
+            "6": {
+              "description": "The TLSH fuzzy hashing algorithm.",
+              "caption": "TLSH"
+            },
+            "0": {
+              "description": "The algorithm is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "RFC 1321",
+                  "url": "https://www.rfc-editor.org/rfc/rfc1321"
+                }
+              ],
+              "caption": "MD5"
+            },
+            "2": {
+              "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-1"
+            },
+            "99": {
+              "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512"
+            },
+            "5": {
+              "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+              "caption": "CTPH"
+            },
+            "7": {
+              "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+              "caption": "quickXorHash"
+            },
+            "8": {
+              "description": "Secure Hash Algorithm 2 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-224"
+            },
+            "9": {
+              "description": "Secure Hash Algorithm 2 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-384"
+            },
+            "10": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/224"
+            },
+            "11": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/256"
+            },
+            "12": {
+              "description": "Secure Hash Algorithm 3 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-224"
+            },
+            "14": {
+              "description": "Secure Hash Algorithm 3 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-384"
+            },
+            "15": {
+              "description": "Secure Hash Algorithm 3 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-512"
+            },
+            "16": {
+              "description": "xxHash H3 producing a 64-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 64-bit"
+            },
+            "17": {
+              "description": "xxHash H3 producing a 128-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 128-bit"
+            },
+            "18": {
+              "description": "Import hash (imphash) based on the import table of a Portable Executable (PE) file producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "Tracking Malware with Import Hashing",
+                  "url": "https://cloud.google.com/blog/topics/threat-intelligence/tracking-malware-import-hashing/"
+                }
+              ],
+              "caption": "Imphash"
+            },
+            "20": {
+              "description": "HASSH is a network fingerprinting standard which can be used to identify specific SSH client and server implementations.",
+              "caption": "HASSH"
+            },
+            "13": {
+              "description": "Secure Hash Algorithm 3 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-256"
+            },
+            "19": {
+              "description": "Network Protocol Fingerprint (NPF) used to identify network protocols and applications.",
+              "references": [
+                {
+                  "description": "Mercury Network Protocol Fingerprint Documentation",
+                  "url": "https://github.com/cisco/mercury/blob/main/doc/npf.md"
+                }
+              ],
+              "caption": "NPF"
+            }
+          },
+          "description": "The identifier of the normalized algorithm or scheme, which was used to create the fingerprint.",
+          "requirement": "required",
+          "caption": "Algorithm ID",
+          "sibling": "algorithm",
+          "type_name": "Integer"
+        }
+      },
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key, file content, or application implementation. It contains the algorithm or scheme and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:DigitalFingerprint.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:DigitalFingerprint/"
+        }
+      ],
+      "caption": "Fingerprint",
+      "observable": 30
+    },
+    "san": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "Name of SAN (e.g. The actual IP Address or domain.)",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "Type descriptor of SAN (e.g. IP Address/domain/etc.)",
+          "requirement": "required",
+          "caption": "Type",
+          "type_name": "String"
+        }
+      },
+      "name": "san",
+      "description": "The Subject Alternative name (SAN) object describes a SAN secured by a digital certificate",
+      "extends": "object",
+      "caption": "Subject Alternative Name"
+    }
+  },
+  "profiles": [
+    "datetime"
+  ],
+  "caption": "SSO"
+}

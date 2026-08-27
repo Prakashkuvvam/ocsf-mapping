@@ -1,0 +1,163 @@
+{
+  "attributes": [
+    {
+      "count": {
+        "type": "integer_t",
+        "description": "The number of identical sessions spawned from the same source IP, destination IP, application, and content/threat type seen over a period of time.",
+        "requirement": "optional",
+        "caption": "Count",
+        "type_name": "Integer",
+        "_source": "session"
+      }
+    },
+    {
+      "terminal": {
+        "type": "string_t",
+        "description": "The Pseudo Terminal associated with the session. Ex: the tty or pts value.",
+        "requirement": "optional",
+        "caption": "Terminal",
+        "type_name": "String",
+        "_source": "session"
+      }
+    },
+    {
+      "uid": {
+        "type": "string_t",
+        "description": "The unique identifier of the session.",
+        "requirement": "recommended",
+        "caption": "Unique ID",
+        "type_name": "String",
+        "_source": "session"
+      }
+    },
+    {
+      "uuid": {
+        "type": "uuid_t",
+        "description": "The universally unique identifier of the session.",
+        "requirement": "optional",
+        "caption": "UUID",
+        "type_name": "UUID",
+        "_source": "session"
+      }
+    },
+    {
+      "issuer": {
+        "type": "string_t",
+        "description": "The identifier of the session issuer.",
+        "requirement": "recommended",
+        "caption": "Issuer Details",
+        "type_name": "String",
+        "_source": "session"
+      }
+    },
+    {
+      "created_time": {
+        "type": "timestamp_t",
+        "description": "The time when the session was created.",
+        "requirement": "recommended",
+        "caption": "Created Time",
+        "type_name": "Timestamp",
+        "_source": "session"
+      }
+    },
+    {
+      "credential_uid": {
+        "type": "string_t",
+        "description": "The unique identifier of the user's credential. For example, AWS Access Key ID.",
+        "requirement": "optional",
+        "caption": "User Credential ID",
+        "type_name": "String",
+        "_source": "session"
+      }
+    },
+    {
+      "expiration_reason": {
+        "type": "string_t",
+        "description": "The reason which triggered the session expiration.",
+        "requirement": "optional",
+        "caption": "Expiration Reason",
+        "type_name": "String",
+        "_source": "session"
+      }
+    },
+    {
+      "expiration_time": {
+        "type": "timestamp_t",
+        "description": "The session expiration time.",
+        "requirement": "optional",
+        "caption": "Expiration Time",
+        "type_name": "Timestamp",
+        "_source": "session"
+      }
+    },
+    {
+      "is_mfa": {
+        "type": "boolean_t",
+        "description": "Indicates whether Multi Factor Authentication was used during authentication.",
+        "requirement": "optional",
+        "caption": "Multi Factor Authentication",
+        "type_name": "Boolean",
+        "_source": "session"
+      }
+    },
+    {
+      "is_remote": {
+        "type": "boolean_t",
+        "description": "The indication of whether the session is remote.",
+        "requirement": "recommended",
+        "caption": "Remote",
+        "type_name": "Boolean",
+        "_source": "session"
+      }
+    },
+    {
+      "is_vpn": {
+        "type": "boolean_t",
+        "description": "The indication of whether the session is a VPN session.",
+        "requirement": "optional",
+        "caption": "VPN Session",
+        "type_name": "Boolean",
+        "_source": "session"
+      }
+    },
+    {
+      "uid_alt": {
+        "type": "string_t",
+        "description": "The alternate unique identifier of the session. e.g. AWS ARN - <code>arn:aws:sts::123344444444:assumed-role/Admin/example-session</code>.",
+        "requirement": "optional",
+        "caption": "Alternate ID",
+        "type_name": "String",
+        "_source": "session"
+      }
+    },
+    {
+      "expiration_time_dt": {
+        "profile": "datetime",
+        "type": "datetime_t",
+        "description": "The session expiration time.",
+        "requirement": "optional",
+        "caption": "Expiration Time",
+        "type_name": "Datetime",
+        "_source": "session"
+      }
+    },
+    {
+      "created_time_dt": {
+        "profile": "datetime",
+        "type": "datetime_t",
+        "description": "The time when the session was created.",
+        "requirement": "optional",
+        "caption": "Created Time",
+        "type_name": "Datetime",
+        "_source": "session"
+      }
+    }
+  ],
+  "name": "session",
+  "description": "The Session object describes details about an authenticated session. e.g. Session Creation Time, Session Issuer. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Session/'>d3f:Session</a>.",
+  "extends": "object",
+  "profiles": [
+    "datetime"
+  ],
+  "caption": "Session"
+}

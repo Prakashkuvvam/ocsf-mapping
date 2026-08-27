@@ -1,0 +1,60 @@
+{
+  "attributes": [
+    {
+      "name": {
+        "type": "string_t",
+        "description": "The image name. For example: <code>elixir</code>.",
+        "requirement": "recommended",
+        "caption": "Name",
+        "type_name": "String",
+        "_source": "image"
+      }
+    },
+    {
+      "tag": {
+        "type": "string_t",
+        "description": "The image tag. For example: <code>1.11-alpine</code>.",
+        "requirement": "optional",
+        "caption": "Image Tag",
+        "type_name": "String",
+        "_source": "image"
+      }
+    },
+    {
+      "path": {
+        "type": "string_t",
+        "description": "The full path to the image file.",
+        "requirement": "optional",
+        "caption": "Path",
+        "type_name": "String",
+        "_source": "image"
+      }
+    },
+    {
+      "uid": {
+        "type": "string_t",
+        "description": "The unique image ID. For example: <code>77af4d6b9913</code>.",
+        "requirement": "required",
+        "caption": "Unique ID",
+        "type_name": "String",
+        "_source": "image"
+      }
+    },
+    {
+      "labels": {
+        "type": "string_t",
+        "description": "The image labels.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Labels",
+        "type_name": "String",
+        "_source": "image"
+      }
+    }
+  ],
+  "name": "image",
+  "description": "The Image object provides a description of a specific Virtual Machine (VM) or Container image. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:ContainerImage/'>d3f:ContainerImage</a>.",
+  "extends": "_entity",
+  "constraints": {},
+  "caption": "Image"
+}

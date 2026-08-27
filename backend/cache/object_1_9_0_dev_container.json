@@ -1,0 +1,446 @@
+{
+  "attributes": {
+    "name": {
+      "type": "string_t",
+      "description": "The container name.",
+      "requirement": "recommended",
+      "caption": "Name",
+      "type_name": "String"
+    },
+    "runtime": {
+      "type": "string_t",
+      "description": "The backend running the container, such as containerd or cri-o.",
+      "requirement": "optional",
+      "caption": "Runtime",
+      "type_name": "String"
+    },
+    "size": {
+      "type": "long_t",
+      "description": "The size of the container image.",
+      "requirement": "recommended",
+      "caption": "Size",
+      "type_name": "Long"
+    },
+    "tag": {
+      "type": "string_t",
+      "description": "The tag used by the container. It can indicate version, format, OS.",
+      "requirement": "optional",
+      "caption": "Image Tag",
+      "type_name": "String",
+      "@deprecated": {
+        "message": "Use the <code>labels or tags</code> attribute instead.",
+        "since": "1.4.0"
+      }
+    },
+    "uid": {
+      "type": "string_t",
+      "description": "The full container unique identifier for this instantiation of the container. For example: <code>ac2ea168264a08f9aaca0dfc82ff3551418dfd22d02b713142a6843caa2f61bf</code>.",
+      "requirement": "recommended",
+      "caption": "Unique ID",
+      "type_name": "String"
+    },
+    "image": {
+      "type": "object_t",
+      "description": "The container image used as a template to run the container.",
+      "requirement": "recommended",
+      "caption": "Image",
+      "object_type": "image",
+      "object_name": "Image"
+    },
+    "hash": {
+      "type": "object_t",
+      "description": "Commit hash of image created for docker or the SHA256 hash of the container. For example: <code>13550340a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de</code>.",
+      "requirement": "recommended",
+      "caption": "Hash",
+      "object_type": "fingerprint",
+      "object_name": "Fingerprint"
+    },
+    "labels": {
+      "type": "string_t",
+      "description": "The list of labels associated to the container.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Labels",
+      "type_name": "String"
+    },
+    "tags": {
+      "type": "object_t",
+      "description": "The list of tags; <code>{key:value}</code> pairs associated to the container.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Tags",
+      "object_type": "key_value_object",
+      "object_name": "Key:Value object"
+    },
+    "network_driver": {
+      "type": "string_t",
+      "description": "The network driver used by the container. For example, bridge, overlay, host, none, etc.",
+      "requirement": "optional",
+      "caption": "Network Driver",
+      "type_name": "String"
+    },
+    "orchestrator": {
+      "type": "string_t",
+      "description": "The orchestrator managing the container, such as ECS, EKS, K8s, or OpenShift.",
+      "requirement": "optional",
+      "caption": "Orchestrator",
+      "type_name": "String"
+    },
+    "pod_uuid": {
+      "type": "uuid_t",
+      "description": "The unique identifier of the pod (or equivalent) that the container is executing on.",
+      "requirement": "optional",
+      "caption": "Pod UUID",
+      "type_name": "UUID"
+    }
+  },
+  "name": "container",
+  "description": "The Container object describes an instance of a specific container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+  "extends": "object",
+  "objects": {
+    "image": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The image name. For example: <code>elixir</code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "tag": {
+          "type": "string_t",
+          "description": "The image tag. For example: <code>1.11-alpine</code>.",
+          "requirement": "optional",
+          "caption": "Image Tag",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Use the <code>labels or tags</code> attribute instead.",
+            "since": "1.4.0"
+          }
+        },
+        "path": {
+          "type": "file_path_t",
+          "description": "The full path to the image file.",
+          "requirement": "optional",
+          "caption": "Path",
+          "type_name": "File Path"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique image ID. For example: <code>77af4d6b9913</code>.",
+          "requirement": "required",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "labels": {
+          "type": "string_t",
+          "description": "The list of labels associated to the image.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Labels",
+          "type_name": "String"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the image.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        },
+        "uid_numeric": {
+          "type": "long_t",
+          "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+          "requirement": "optional",
+          "caption": "Numeric Unique ID",
+          "type_name": "Long"
+        }
+      },
+      "name": "image",
+      "description": "The Image object provides a description of a specific Virtual Machine (VM) or Container image.",
+      "extends": "_entity",
+      "constraints": {},
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:ContainerImage",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:ContainerImage/"
+        }
+      ],
+      "caption": "Image"
+    },
+    "fingerprint": {
+      "attributes": {
+        "value": {
+          "type": "file_hash_t",
+          "description": "The fingerprint value.<p><b>Note:</b> This uses type <code>file_hash_t</code> (&quot;Hash&quot;), which has been generalized for all fingerprints but retains the same name and caption for backwards compatibility.</p>",
+          "requirement": "required",
+          "caption": "Value",
+          "type_name": "Hash"
+        },
+        "algorithm": {
+          "type": "string_t",
+          "description": "The algorithm or scheme used to create the fingerprint, normalized to the caption of <code>algorithm_id</code>. In the case of <code>Other</code>, it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Algorithm",
+          "type_name": "String"
+        },
+        "algorithm_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-256"
+            },
+            "6": {
+              "description": "The TLSH fuzzy hashing algorithm.",
+              "caption": "TLSH"
+            },
+            "0": {
+              "description": "The algorithm is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "RFC 1321",
+                  "url": "https://www.rfc-editor.org/rfc/rfc1321"
+                }
+              ],
+              "caption": "MD5"
+            },
+            "2": {
+              "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-1"
+            },
+            "99": {
+              "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512"
+            },
+            "5": {
+              "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+              "caption": "CTPH"
+            },
+            "7": {
+              "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+              "caption": "quickXorHash"
+            },
+            "8": {
+              "description": "Secure Hash Algorithm 2 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-224"
+            },
+            "9": {
+              "description": "Secure Hash Algorithm 2 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-384"
+            },
+            "10": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/224"
+            },
+            "11": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/256"
+            },
+            "12": {
+              "description": "Secure Hash Algorithm 3 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-224"
+            },
+            "14": {
+              "description": "Secure Hash Algorithm 3 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-384"
+            },
+            "15": {
+              "description": "Secure Hash Algorithm 3 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-512"
+            },
+            "16": {
+              "description": "xxHash H3 producing a 64-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 64-bit"
+            },
+            "17": {
+              "description": "xxHash H3 producing a 128-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 128-bit"
+            },
+            "18": {
+              "description": "Import hash (imphash) based on the import table of a Portable Executable (PE) file producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "Tracking Malware with Import Hashing",
+                  "url": "https://cloud.google.com/blog/topics/threat-intelligence/tracking-malware-import-hashing/"
+                }
+              ],
+              "caption": "Imphash"
+            },
+            "20": {
+              "description": "HASSH is a network fingerprinting standard which can be used to identify specific SSH client and server implementations.",
+              "caption": "HASSH"
+            },
+            "13": {
+              "description": "Secure Hash Algorithm 3 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-256"
+            },
+            "19": {
+              "description": "Network Protocol Fingerprint (NPF) used to identify network protocols and applications.",
+              "references": [
+                {
+                  "description": "Mercury Network Protocol Fingerprint Documentation",
+                  "url": "https://github.com/cisco/mercury/blob/main/doc/npf.md"
+                }
+              ],
+              "caption": "NPF"
+            }
+          },
+          "description": "The identifier of the normalized algorithm or scheme, which was used to create the fingerprint.",
+          "requirement": "required",
+          "caption": "Algorithm ID",
+          "sibling": "algorithm",
+          "type_name": "Integer"
+        }
+      },
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key, file content, or application implementation. It contains the algorithm or scheme and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:DigitalFingerprint.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:DigitalFingerprint/"
+        }
+      ],
+      "caption": "Fingerprint",
+      "observable": 30
+    },
+    "key_value_object": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the key.",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "value": {
+          "type": "string_t",
+          "description": "The value associated to the key.",
+          "requirement": "recommended",
+          "caption": "Value",
+          "type_name": "String"
+        },
+        "values": {
+          "type": "string_t",
+          "description": "Optional, the values associated to the key. You can populate this attribute, when you have multiple values for the same key.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Values",
+          "type_name": "String"
+        }
+      },
+      "name": "key_value_object",
+      "description": "A generic object allowing to define a <code>{key:value}</code> pair.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "value",
+          "values"
+        ]
+      },
+      "caption": "Key:Value object"
+    }
+  },
+  "constraints": {
+    "at_least_one": [
+      "uid",
+      "name"
+    ]
+  },
+  "references": [
+    {
+      "description": "D3FEND\u2122 Ontology d3f:ContainerProcess.",
+      "url": "https://d3fend.mitre.org/dao/artifact/d3f:ContainerProcess/"
+    }
+  ],
+  "caption": "Container",
+  "observable": 27
+}

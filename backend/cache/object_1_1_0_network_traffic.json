@@ -1,0 +1,98 @@
+{
+  "attributes": [
+    {
+      "bytes_in": {
+        "type": "long_t",
+        "description": "The number of bytes sent from the destination to the source.",
+        "requirement": "optional",
+        "caption": "Bytes In",
+        "type_name": "Long",
+        "_source": "network_traffic"
+      }
+    },
+    {
+      "bytes_out": {
+        "type": "long_t",
+        "description": "The number of bytes sent from the source to the destination.",
+        "requirement": "optional",
+        "caption": "Bytes Out",
+        "type_name": "Long",
+        "_source": "network_traffic"
+      }
+    },
+    {
+      "chunks": {
+        "type": "long_t",
+        "description": "The total number of chunks (in and out).",
+        "requirement": "optional",
+        "caption": "Chunks",
+        "type_name": "Long",
+        "_source": "network_traffic"
+      }
+    },
+    {
+      "bytes": {
+        "type": "long_t",
+        "description": "The total number of bytes (in and out).",
+        "requirement": "recommended",
+        "caption": "Total Bytes",
+        "type_name": "Long",
+        "_source": "network_traffic"
+      }
+    },
+    {
+      "chunks_in": {
+        "type": "long_t",
+        "description": "The number of chunks sent from the destination to the source.",
+        "requirement": "optional",
+        "caption": "Chunks In",
+        "type_name": "Long",
+        "_source": "network_traffic"
+      }
+    },
+    {
+      "chunks_out": {
+        "type": "long_t",
+        "description": "The number of chunks sent from the source to the destination.",
+        "requirement": "optional",
+        "caption": "Chunks Out",
+        "type_name": "Long",
+        "_source": "network_traffic"
+      }
+    },
+    {
+      "packets": {
+        "type": "long_t",
+        "description": "The total number of packets (in and out).",
+        "requirement": "recommended",
+        "caption": "Total Packets",
+        "type_name": "Long",
+        "_source": "network_traffic"
+      }
+    },
+    {
+      "packets_in": {
+        "type": "long_t",
+        "description": "The number of packets sent from the destination to the source.",
+        "requirement": "optional",
+        "caption": "Packets In",
+        "type_name": "Long",
+        "_source": "network_traffic"
+      }
+    },
+    {
+      "packets_out": {
+        "type": "long_t",
+        "description": "The number of packets sent from the source to the destination.",
+        "requirement": "optional",
+        "caption": "Packets Out",
+        "type_name": "Long",
+        "_source": "network_traffic"
+      }
+    }
+  ],
+  "name": "network_traffic",
+  "description": "The Network Traffic object describes characteristics of network traffic. Network traffic refers to data moving across a network at a given point of time. Defined by D3FEND <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:NetworkTraffic/'>d3f:NetworkTraffic</a>.",
+  "extends": "object",
+  "caption": "Network Traffic"
+}

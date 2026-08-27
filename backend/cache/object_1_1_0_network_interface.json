@@ -1,0 +1,130 @@
+{
+  "attributes": [
+    {
+      "name": {
+        "type": "string_t",
+        "description": "The name of the network interface.",
+        "requirement": "recommended",
+        "caption": "Name",
+        "type_name": "String",
+        "_source": "network_interface"
+      }
+    },
+    {
+      "type": {
+        "type": "string_t",
+        "description": "The type of network interface.",
+        "requirement": "optional",
+        "caption": "Type",
+        "type_name": "String",
+        "_source": "network_interface",
+        "_sibling_of": "type_id"
+      }
+    },
+    {
+      "ip": {
+        "type": "ip_t",
+        "description": "The IP address associated with the network interface.",
+        "requirement": "recommended",
+        "caption": "IP Address",
+        "type_name": "IP Address",
+        "_source": "network_interface"
+      }
+    },
+    {
+      "hostname": {
+        "type": "hostname_t",
+        "description": "The hostname associated with the network interface.",
+        "requirement": "recommended",
+        "caption": "Hostname",
+        "type_name": "Hostname",
+        "_source": "network_interface"
+      }
+    },
+    {
+      "uid": {
+        "type": "string_t",
+        "description": "The unique identifier for the network interface.",
+        "requirement": "optional",
+        "caption": "Unique ID",
+        "type_name": "String",
+        "_source": "network_interface"
+      }
+    },
+    {
+      "mac": {
+        "type": "mac_t",
+        "description": "The MAC address of the network interface.",
+        "requirement": "recommended",
+        "caption": "MAC Address",
+        "type_name": "MAC Address",
+        "_source": "network_interface"
+      }
+    },
+    {
+      "namespace": {
+        "type": "string_t",
+        "description": "The namespace is useful in merger or acquisition situations. For example, when similar entities exist that you need to keep separate.",
+        "requirement": "optional",
+        "caption": "Namespace",
+        "type_name": "String",
+        "_source": "network_interface"
+      }
+    },
+    {
+      "type_id": {
+        "type": "integer_t",
+        "enum": {
+          "3": {
+            "caption": "Mobile"
+          },
+          "99": {
+            "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+            "caption": "Other"
+          },
+          "0": {
+            "description": "The type is unknown.",
+            "caption": "Unknown"
+          },
+          "1": {
+            "caption": "Wired"
+          },
+          "2": {
+            "caption": "Wireless"
+          },
+          "4": {
+            "caption": "Tunnel"
+          }
+        },
+        "description": "The network interface type identifier.",
+        "requirement": "required",
+        "caption": "Type ID",
+        "type_name": "Integer",
+        "sibling": "type",
+        "_source": "network_interface"
+      }
+    },
+    {
+      "subnet_prefix": {
+        "type": "integer_t",
+        "description": "The subnet prefix length determines the number of bits used to represent the network part of the IP address. The remaining bits are reserved for identifying individual hosts within that subnet.",
+        "requirement": "optional",
+        "caption": "Subnet Prefix Length",
+        "type_name": "Integer",
+        "_source": "network_interface"
+      }
+    }
+  ],
+  "name": "network_interface",
+  "description": "The Network Interface object describes the type and associated attributes of a network interface.",
+  "extends": "_entity",
+  "constraints": {
+    "at_least_one": [
+      "ip",
+      "mac",
+      "name",
+      "hostname"
+    ]
+  },
+  "caption": "Network Interface"
+}

@@ -1,0 +1,3268 @@
+{
+  "attributes": {
+    "is_managed": {
+      "type": "boolean_t",
+      "description": "The event occurred on a managed device.",
+      "requirement": "optional",
+      "caption": "Managed Device",
+      "type_name": "Boolean"
+    },
+    "os_machine_uuid": {
+      "type": "uuid_t",
+      "description": "The operating system assigned Machine ID. In Windows, this is the value stored at the registry path: <code>HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Cryptography\\MachineGuid</code>. In Linux, this is stored in the file: <code>/etc/machine-id</code>.",
+      "requirement": "optional",
+      "caption": "OS Machine UUID",
+      "type_name": "UUID"
+    },
+    "vpc_uid": {
+      "type": "string_t",
+      "description": "The unique identifier of the Virtual Private Cloud (VPC).",
+      "requirement": "optional",
+      "caption": "VPC UID",
+      "type_name": "String"
+    },
+    "agent_list": {
+      "type": "object_t",
+      "description": "A list of <code>agent</code> objects associated with a device, endpoint, or resource.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Agent List",
+      "object_type": "agent",
+      "object_name": "Agent"
+    },
+    "uid": {
+      "type": "string_t",
+      "description": "The unique identifier of the device. For example the Windows TargetSID or AWS EC2 ARN.",
+      "requirement": "recommended",
+      "caption": "Unique ID",
+      "type_name": "String",
+      "observable": 47
+    },
+    "risk_score": {
+      "type": "integer_t",
+      "description": "The risk score as reported by the event source.",
+      "requirement": "optional",
+      "caption": "Risk Score",
+      "type_name": "Integer"
+    },
+    "os": {
+      "type": "object_t",
+      "description": "The endpoint operating system.",
+      "requirement": "optional",
+      "caption": "OS",
+      "object_type": "os",
+      "object_name": "Operating System (OS)"
+    },
+    "risk_level_id": {
+      "type": "integer_t",
+      "enum": {
+        "3": {
+          "caption": "High"
+        },
+        "0": {
+          "caption": "Info"
+        },
+        "1": {
+          "caption": "Low"
+        },
+        "2": {
+          "caption": "Medium"
+        },
+        "99": {
+          "description": "The risk level is not mapped. See the <code>risk_level</code> attribute, which contains a data source specific value.",
+          "caption": "Other"
+        },
+        "4": {
+          "caption": "Critical"
+        }
+      },
+      "description": "The normalized risk level id.",
+      "requirement": "optional",
+      "caption": "Risk Level ID",
+      "sibling": "risk_level",
+      "type_name": "Integer",
+      "suppress_checks": [
+        "enum_convention"
+      ]
+    },
+    "meid": {
+      "type": "string_t",
+      "description": "The Mobile Equipment Identifier. It's a unique number that identifies a Code Division Multiple Access (CDMA) mobile device.",
+      "requirement": "optional",
+      "caption": "MEID",
+      "type_name": "String"
+    },
+    "last_seen_time": {
+      "type": "timestamp_t",
+      "description": "The most recent discovery time of the device.",
+      "requirement": "optional",
+      "caption": "Last Seen",
+      "type_name": "Timestamp"
+    },
+    "boot_time": {
+      "type": "timestamp_t",
+      "description": "The time the system was booted.",
+      "requirement": "optional",
+      "caption": "Boot Time",
+      "type_name": "Timestamp"
+    },
+    "owner": {
+      "type": "object_t",
+      "description": "The identity of the service or user account that owns the endpoint or was last logged into it.",
+      "requirement": "recommended",
+      "caption": "Owner",
+      "object_type": "user",
+      "object_name": "User"
+    },
+    "type": {
+      "type": "string_t",
+      "description": "The device type. For example: <code>unknown</code>, <code>server</code>, <code>desktop</code>, <code>laptop</code>, <code>tablet</code>, <code>mobile</code>, <code>virtual</code>, <code>browser</code>, or <code>other</code>.",
+      "requirement": "recommended",
+      "caption": "Type",
+      "type_name": "String"
+    },
+    "instance_uid": {
+      "type": "string_t",
+      "description": "The unique identifier of a VM instance.",
+      "requirement": "recommended",
+      "caption": "Instance ID",
+      "type_name": "String"
+    },
+    "last_seen_time_dt": {
+      "type": "datetime_t",
+      "description": "The most recent discovery time of the device.",
+      "requirement": "optional",
+      "caption": "Last Seen",
+      "profiles": [
+        "datetime"
+      ],
+      "type_name": "Datetime"
+    },
+    "domain": {
+      "type": "string_t",
+      "description": "The network domain where the device resides. For example: <code>work.example.com</code>.",
+      "requirement": "optional",
+      "caption": "Domain",
+      "type_name": "String"
+    },
+    "iccid": {
+      "type": "string_t",
+      "description": "The Integrated Circuit Card Identification of a mobile device. Typically it is a unique 18 to 22 digit number that identifies a SIM card.",
+      "requirement": "optional",
+      "caption": "ICCID",
+      "type_name": "String"
+    },
+    "pool": {
+      "type": "object_t",
+      "description": "The pool of desktops or virtual machines to which the endpoint belongs.",
+      "requirement": "optional",
+      "caption": "Pool",
+      "object_type": "group",
+      "object_name": "Group"
+    },
+    "imei": {
+      "type": "string_t",
+      "description": "The International Mobile Equipment Identity that is associated with the device.",
+      "requirement": "optional",
+      "caption": "IMEI",
+      "type_name": "String",
+      "@deprecated": {
+        "message": "Use the <code>imei_list</code> attribute instead.",
+        "since": "1.4.0"
+      }
+    },
+    "container": {
+      "type": "object_t",
+      "description": "The information describing an instance of a container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+      "group": "context",
+      "requirement": "recommended",
+      "caption": "Container",
+      "object_type": "container",
+      "profiles": [
+        "container"
+      ],
+      "object_name": "Container"
+    },
+    "eid": {
+      "type": "string_t",
+      "description": "An Embedded Identity Document, is a unique serial number that identifies an eSIM-enabled device.",
+      "requirement": "optional",
+      "caption": "EID",
+      "type_name": "String"
+    },
+    "is_supervised": {
+      "type": "boolean_t",
+      "description": "The event occurred on a supervised device. Devices that are supervised are typically mobile devices managed by a Mobile Device Management solution and are restricted from specific behaviors such as Apple AirDrop.",
+      "requirement": "optional",
+      "caption": "Supervised Device",
+      "type_name": "Boolean"
+    },
+    "image": {
+      "type": "object_t",
+      "description": "The image used as a template to run the virtual machine.",
+      "requirement": "optional",
+      "caption": "Image",
+      "object_type": "image",
+      "object_name": "Image"
+    },
+    "hypervisor": {
+      "type": "string_t",
+      "description": "The name of the hypervisor running on the device. For example, <code>Xen</code>, <code>VMware</code>, <code>Hyper-V</code>, <code>VirtualBox</code>, etc.",
+      "requirement": "optional",
+      "caption": "Hypervisor",
+      "type_name": "String"
+    },
+    "namespace_pid": {
+      "type": "integer_t",
+      "description": "If running under a process namespace (such as in a container), the process identifier within that process namespace.",
+      "group": "context",
+      "requirement": "recommended",
+      "caption": "Namespace PID",
+      "profiles": [
+        "container"
+      ],
+      "type_name": "Integer"
+    },
+    "created_time_dt": {
+      "type": "datetime_t",
+      "description": "The time when the device was known to have been created.",
+      "requirement": "optional",
+      "caption": "Created Time",
+      "profiles": [
+        "datetime"
+      ],
+      "type_name": "Datetime"
+    },
+    "first_seen_time_dt": {
+      "type": "datetime_t",
+      "description": "The initial discovery time of the device.",
+      "requirement": "optional",
+      "caption": "First Seen",
+      "profiles": [
+        "datetime"
+      ],
+      "type_name": "Datetime"
+    },
+    "interface_name": {
+      "type": "string_t",
+      "description": "The name of the network interface (e.g. eth2).",
+      "requirement": "recommended",
+      "caption": "Network Interface Name",
+      "type_name": "String"
+    },
+    "name": {
+      "type": "string_t",
+      "description": "The alternate device name, ordinarily as assigned by an administrator. <p><b>Note:</b> The <b>Name</b> could be any other string that helps to identify the device, such as a phone number; for example <code>310-555-1234</code>.</p>",
+      "requirement": "optional",
+      "caption": "Name",
+      "type_name": "String"
+    },
+    "mac": {
+      "type": "mac_t",
+      "description": "The Media Access Control (MAC) address of the endpoint.",
+      "requirement": "optional",
+      "caption": "MAC Address",
+      "type_name": "MAC Address"
+    },
+    "modified_time": {
+      "type": "timestamp_t",
+      "description": "The time when the device was last known to have been modified.",
+      "requirement": "optional",
+      "caption": "Modified Time",
+      "type_name": "Timestamp"
+    },
+    "is_compliant": {
+      "type": "boolean_t",
+      "description": "The event occurred on a compliant device.",
+      "requirement": "optional",
+      "caption": "Compliant Device",
+      "type_name": "Boolean"
+    },
+    "network_interfaces": {
+      "type": "object_t",
+      "description": "The physical or virtual network interfaces that are associated with the device, one for each unique MAC address/IP address/hostname/name combination.<p><b>Note:</b> The first element of the array is the network information that pertains to the event.</p>",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Network Interfaces",
+      "object_type": "network_interface",
+      "object_name": "Network Interface"
+    },
+    "is_backed_up": {
+      "type": "boolean_t",
+      "description": "Indicates whether the device or resource has a backup enabled, such as an automated snapshot or a cloud backup. For example, this is indicated by the <code>cloudBackupEnabled</code> value within JAMF Pro mobile devices or the registration of an AWS ARN with the AWS Backup service.",
+      "requirement": "optional",
+      "caption": "Back Ups Configured",
+      "type_name": "Boolean"
+    },
+    "interface_uid": {
+      "type": "string_t",
+      "description": "The unique identifier of the network interface.",
+      "requirement": "recommended",
+      "caption": "Network Interface ID",
+      "type_name": "String"
+    },
+    "desc": {
+      "type": "string_t",
+      "description": "The description of the device, ordinarily as reported by the operating system.",
+      "requirement": "optional",
+      "caption": "Description",
+      "type_name": "String"
+    },
+    "uid_alt": {
+      "type": "string_t",
+      "description": "An alternate unique identifier of the device if any. For example the ActiveDirectory DN.",
+      "requirement": "optional",
+      "caption": "Alternate ID",
+      "type_name": "String"
+    },
+    "org": {
+      "type": "object_t",
+      "description": "Organization and org unit related to the device.",
+      "requirement": "optional",
+      "caption": "Organization",
+      "object_type": "organization",
+      "object_name": "Organization"
+    },
+    "hostname": {
+      "type": "hostname_t",
+      "description": "The device hostname.",
+      "requirement": "recommended",
+      "caption": "Hostname",
+      "type_name": "Hostname"
+    },
+    "type_id": {
+      "type": "integer_t",
+      "enum": {
+        "3": {
+          "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:LaptopComputer/'>laptop computer</a>.",
+          "caption": "Laptop"
+        },
+        "6": {
+          "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:VirtualizationSoftware/'>virtual machine</a>.",
+          "caption": "Virtual"
+        },
+        "0": {
+          "description": "The type is unknown.",
+          "caption": "Unknown"
+        },
+        "1": {
+          "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Server/'>server</a>.",
+          "caption": "Server"
+        },
+        "2": {
+          "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:DesktopComputer/'>desktop computer</a>.",
+          "caption": "Desktop"
+        },
+        "99": {
+          "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+          "caption": "Other"
+        },
+        "4": {
+          "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:TabletComputer/'>tablet computer</a>.",
+          "caption": "Tablet"
+        },
+        "5": {
+          "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:MobilePhone/'>mobile phone</a>.",
+          "caption": "Mobile"
+        },
+        "7": {
+          "description": "An <a target='_blank' href='https://www.techtarget.com/iotagenda/definition/IoT-device'>IOT (Internet of Things) device</a>.",
+          "caption": "IOT"
+        },
+        "8": {
+          "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Browser/'>web browser</a>.",
+          "caption": "Browser"
+        },
+        "9": {
+          "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Firewall/'>networking firewall</a>.",
+          "caption": "Firewall"
+        },
+        "10": {
+          "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Switch/'>networking switch</a>.",
+          "caption": "Switch"
+        },
+        "11": {
+          "description": "A <a target='_blank' href='https://en.wikipedia.org/wiki/Ethernet_hub'>networking hub</a>.",
+          "caption": "Hub"
+        },
+        "12": {
+          "description": "A <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:Router/'>networking router</a>.",
+          "caption": "Router"
+        },
+        "14": {
+          "description": "An <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:IntrusionPreventionSystem/'>intrusion prevention system</a>.",
+          "caption": "IPS"
+        },
+        "15": {
+          "description": "A <a target='_blank' href='https://en.wikipedia.org/wiki/Load_balancing_(computing)'>Load Balancer device.</a>",
+          "caption": "Load Balancer"
+        },
+        "13": {
+          "description": "An <a target='_blank' href='https://d3fend.mitre.org/dao/artifact/d3f:IntrusionDetectionSystem/'>intrusion detection system</a>.",
+          "caption": "IDS"
+        }
+      },
+      "description": "The device type ID.",
+      "requirement": "required",
+      "caption": "Type ID",
+      "sibling": "type",
+      "type_name": "Integer"
+    },
+    "is_personal": {
+      "type": "boolean_t",
+      "description": "The event occurred on a personal device.",
+      "requirement": "optional",
+      "caption": "Personal Device",
+      "type_name": "Boolean"
+    },
+    "is_shared": {
+      "type": "boolean_t",
+      "description": "The event occurred on a shared device.",
+      "requirement": "optional",
+      "caption": "Shared Device",
+      "type_name": "Boolean"
+    },
+    "region": {
+      "type": "string_t",
+      "description": "The region where the virtual machine is located. For example, an AWS Region.",
+      "requirement": "recommended",
+      "caption": "Region",
+      "type_name": "String"
+    },
+    "first_seen_time": {
+      "type": "timestamp_t",
+      "description": "The initial discovery time of the device.",
+      "requirement": "optional",
+      "caption": "First Seen",
+      "type_name": "Timestamp"
+    },
+    "created_time": {
+      "type": "timestamp_t",
+      "description": "The time when the device was known to have been created.",
+      "requirement": "optional",
+      "caption": "Created Time",
+      "type_name": "Timestamp"
+    },
+    "uid_numeric": {
+      "type": "long_t",
+      "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+      "requirement": "optional",
+      "caption": "Numeric Unique ID",
+      "type_name": "Long"
+    },
+    "boot_time_dt": {
+      "type": "datetime_t",
+      "description": "The time the system was booted.",
+      "requirement": "optional",
+      "caption": "Boot Time",
+      "profiles": [
+        "datetime"
+      ],
+      "type_name": "Datetime"
+    },
+    "subnet_uid": {
+      "type": "string_t",
+      "description": "The unique identifier of a virtual subnet.",
+      "requirement": "optional",
+      "caption": "Subnet UID",
+      "type_name": "String"
+    },
+    "model": {
+      "type": "string_t",
+      "description": "The model of the device. For example <code>ThinkPad X1 Carbon</code>.",
+      "requirement": "optional",
+      "caption": "Model",
+      "type_name": "String"
+    },
+    "subnet": {
+      "type": "subnet_t",
+      "description": "The subnet mask.",
+      "requirement": "optional",
+      "caption": "Subnet",
+      "type_name": "Subnet"
+    },
+    "vendor_name": {
+      "type": "string_t",
+      "description": "The vendor for the device. For example <code>Dell</code> or <code>Lenovo</code>.",
+      "requirement": "recommended",
+      "caption": "Vendor Name",
+      "type_name": "String"
+    },
+    "risk_level": {
+      "type": "string_t",
+      "description": "The risk level, normalized to the caption of the risk_level_id value.",
+      "requirement": "optional",
+      "caption": "Risk Level",
+      "type_name": "String"
+    },
+    "is_mobile_account_active": {
+      "type": "boolean_t",
+      "description": "Indicates whether the device has an active mobile account. For example, this is indicated by the <code>itunesStoreAccountActive</code> value within JAMF Pro mobile devices.",
+      "requirement": "optional",
+      "caption": "Mobile Account Active",
+      "type_name": "Boolean"
+    },
+    "imei_list": {
+      "type": "string_t",
+      "description": "The International Mobile Equipment Identity values that are associated with the device.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "IMEI List",
+      "type_name": "String"
+    },
+    "modified_time_dt": {
+      "type": "datetime_t",
+      "description": "The time when the device was last known to have been modified.",
+      "requirement": "optional",
+      "caption": "Modified Time",
+      "profiles": [
+        "datetime"
+      ],
+      "type_name": "Datetime"
+    },
+    "groups": {
+      "type": "object_t",
+      "description": "The group names to which the device belongs. For example: <code>[\"Windows Laptops\", \"Engineering\"]</code>.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Groups",
+      "object_type": "group",
+      "object_name": "Group"
+    },
+    "peripheral_devices": {
+      "type": "object_t",
+      "description": "The peripheral devices that are attached or connected to the device.",
+      "is_array": true,
+      "requirement": "optional",
+      "caption": "Peripheral Device",
+      "object_type": "peripheral_device",
+      "object_name": "Peripheral Device"
+    },
+    "autoscale_uid": {
+      "type": "string_t",
+      "description": "The unique identifier of the cloud autoscale configuration.",
+      "requirement": "optional",
+      "caption": "Autoscale UID",
+      "type_name": "String"
+    },
+    "ip": {
+      "type": "ip_t",
+      "description": "The device IP address, in either IPv4 or IPv6 format.",
+      "requirement": "optional",
+      "caption": "IP Address",
+      "type_name": "IP Address"
+    },
+    "is_trusted": {
+      "type": "boolean_t",
+      "description": "The event occurred on a trusted device.",
+      "requirement": "optional",
+      "caption": "Trusted Device",
+      "type_name": "Boolean"
+    },
+    "mac_vendor": {
+      "type": "string_t",
+      "description": "The vendor or manufacturer of the endpoint's network interface controller (NIC), as identified from the MAC address.",
+      "references": [
+        {
+          "description": "IEEE Registration Authority",
+          "url": "https://standards.ieee.org/products-programs/regauth/"
+        }
+      ],
+      "requirement": "optional",
+      "caption": "MAC Vendor",
+      "type_name": "String"
+    },
+    "vlan_uid": {
+      "type": "string_t",
+      "description": "The Virtual LAN identifier.",
+      "requirement": "optional",
+      "caption": "VLAN",
+      "type_name": "String"
+    },
+    "zone": {
+      "type": "string_t",
+      "description": "The network zone or LAN segment.",
+      "requirement": "optional",
+      "caption": "Network Zone",
+      "type_name": "String"
+    },
+    "location": {
+      "type": "object_t",
+      "description": "The geographical location of the device.",
+      "requirement": "optional",
+      "caption": "Geo Location",
+      "object_type": "location",
+      "object_name": "Geo Location"
+    },
+    "boot_uid": {
+      "type": "string_t",
+      "description": "A unique identifier of the device that changes after every reboot. For example, the value of <code>/proc/sys/kernel/random/boot_id</code> from Linux's procfs.",
+      "references": [
+        {
+          "description": "Linux kernel's documentation",
+          "url": "https://docs.kernel.org/admin-guide/sysctl/kernel.html#random"
+        }
+      ],
+      "requirement": "optional",
+      "caption": "Boot UID",
+      "type_name": "String"
+    },
+    "hw_info": {
+      "type": "object_t",
+      "description": "The endpoint hardware information.",
+      "requirement": "optional",
+      "caption": "Hardware Info",
+      "object_type": "device_hw_info",
+      "object_name": "Device Hardware Info"
+    },
+    "udid": {
+      "type": "string_t",
+      "description": "The Apple assigned Unique Device Identifier (UDID). For iOS, iPadOS, tvOS, watchOS and visionOS devices, this is the UDID. For macOS devices, it is the Provisioning UDID. For example: <code>00008020-008D4548007B4F26</code>",
+      "references": [
+        {
+          "description": "Apple Wiki",
+          "url": "https://theapplewiki.com/wiki/UDID"
+        }
+      ],
+      "requirement": "optional",
+      "caption": "Unique Device Identifier",
+      "type_name": "String"
+    }
+  },
+  "name": "device",
+  "description": "The Device object represents an addressable computer system or host, which is typically connected to a computer network and participates in the transmission or processing of data within the computer network.",
+  "extends": "endpoint",
+  "objects": {
+    "display": {
+      "attributes": {
+        "scale_factor": {
+          "type": "integer_t",
+          "description": "The numeric scale factor of display.",
+          "requirement": "optional",
+          "caption": "Scale Factor",
+          "type_name": "Integer"
+        },
+        "color_depth": {
+          "type": "integer_t",
+          "description": "The numeric color depth.",
+          "requirement": "optional",
+          "caption": "Color Depth",
+          "type_name": "Integer"
+        },
+        "physical_height": {
+          "type": "integer_t",
+          "description": "The numeric physical height of display.",
+          "requirement": "optional",
+          "caption": "Physical Height",
+          "type_name": "Integer"
+        },
+        "physical_orientation": {
+          "type": "integer_t",
+          "description": "The numeric physical orientation of display.",
+          "requirement": "optional",
+          "caption": "Physical Orientation",
+          "type_name": "Integer"
+        },
+        "physical_width": {
+          "type": "integer_t",
+          "description": "The numeric physical width of display.",
+          "requirement": "optional",
+          "caption": "Physical Width",
+          "type_name": "Integer"
+        }
+      },
+      "name": "display",
+      "description": "The Display object contains information about the physical or virtual display connected to a computer system.",
+      "extends": "object",
+      "caption": "Display"
+    },
+    "port_info": {
+      "attributes": {
+        "port": {
+          "type": "port_t",
+          "description": "The port number. For example: <code>80</code>, <code>443</code>, <code>22</code>.",
+          "requirement": "required",
+          "caption": "Port",
+          "type_name": "Port"
+        },
+        "protocol_name": {
+          "type": "string_t",
+          "description": "The IP protocol name in lowercase, as defined by the Internet Assigned Numbers Authority (IANA). For example: <code>tcp</code> or <code>udp</code>.",
+          "references": [
+            {
+              "description": "IANA Protocol Numbers",
+              "url": "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml"
+            }
+          ],
+          "requirement": "recommended",
+          "caption": "Protocol Name",
+          "type_name": "String"
+        },
+        "protocol_num": {
+          "type": "integer_t",
+          "description": "The IP protocol number, as defined by the Internet Assigned Numbers Authority (IANA). For example: <code>6</code> for TCP and <code>17</code> for UDP.",
+          "references": [
+            {
+              "description": "IANA Protocol Numbers",
+              "url": "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml"
+            }
+          ],
+          "requirement": "optional",
+          "caption": "Protocol Number",
+          "type_name": "Integer"
+        }
+      },
+      "name": "port_info",
+      "description": "The Port Information object describes a port and its associated protocol details.",
+      "extends": "object",
+      "caption": "Port Information"
+    },
+    "os": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The operating system name.",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the operating system.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The version of the OS running on the device that originated the event. For example: \"Windows 10\", \"OS X 10.7\", or \"iOS 9\".",
+          "requirement": "optional",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "build": {
+          "type": "string_t",
+          "description": "The operating system build number.",
+          "requirement": "optional",
+          "caption": "OS Build",
+          "type_name": "String"
+        },
+        "country": {
+          "type": "string_t",
+          "description": "The operating system country code, as defined by the ISO 3166-1 standard (Alpha-2 code).<p><b>Note:</b> The two letter country code should be capitalized. For example: <code>US</code> or <code>CA</code>.</p>",
+          "references": [
+            {
+              "description": "ISO 3166-1 alpha-2 codes",
+              "url": "https://www.iso.org/obp/ui/#iso:pub:PUB500001:en"
+            }
+          ],
+          "requirement": "optional",
+          "caption": "Country",
+          "type_name": "String",
+          "observable": 14
+        },
+        "lang": {
+          "type": "string_t",
+          "description": "The two letter lower case language codes, as defined by <a target='_blank' href='https://en.wikipedia.org/wiki/ISO_639-1'>ISO 639-1</a>. For example: <code>en</code> (English), <code>de</code> (German), or <code>fr</code> (French).",
+          "requirement": "optional",
+          "caption": "Language",
+          "type_name": "String"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "0": {
+              "description": "The type is unknown.",
+              "caption": "Unknown"
+            },
+            "99": {
+              "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "101": {
+              "caption": "Windows Mobile"
+            },
+            "100": {
+              "caption": "Windows"
+            },
+            "200": {
+              "caption": "Linux"
+            },
+            "201": {
+              "caption": "Android"
+            },
+            "300": {
+              "caption": "macOS"
+            },
+            "301": {
+              "caption": "iOS"
+            },
+            "302": {
+              "caption": "iPadOS"
+            },
+            "400": {
+              "caption": "Solaris"
+            },
+            "401": {
+              "caption": "AIX"
+            },
+            "402": {
+              "caption": "HP-UX"
+            }
+          },
+          "description": "The type identifier of the operating system.",
+          "requirement": "required",
+          "caption": "Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "cpe_name": {
+          "type": "string_t",
+          "description": "The Common Platform Enumeration (CPE) name as described by (<a target='_blank' href='https://nvd.nist.gov/products/cpe'>NIST</a>) For example: <code>cpe:/a:apple:safari:16.2</code>.",
+          "requirement": "optional",
+          "caption": "The product CPE identifier",
+          "type_name": "String"
+        },
+        "cpu_bits": {
+          "type": "integer_t",
+          "description": "The cpu architecture, the number of bits used for addressing in memory. For example: <code>32</code> or <code>64</code>.",
+          "requirement": "optional",
+          "caption": "CPU Bits",
+          "type_name": "Integer"
+        },
+        "edition": {
+          "type": "string_t",
+          "description": "The operating system edition. For example: <code>Professional</code>.",
+          "requirement": "optional",
+          "caption": "OS Edition",
+          "type_name": "String"
+        },
+        "kernel_release": {
+          "type": "string_t",
+          "description": "The kernel release of the operating system. On Unix-based systems, this is determined from the <code>uname -r</code> command output, for example \"5.15.0-122-generic\".",
+          "requirement": "optional",
+          "caption": "Kernel Release",
+          "type_name": "String"
+        },
+        "sp_name": {
+          "type": "string_t",
+          "description": "The name of the latest Service Pack.",
+          "requirement": "optional",
+          "caption": "OS Service Pack",
+          "type_name": "String"
+        },
+        "sp_ver": {
+          "type": "integer_t",
+          "description": "The version number of the latest Service Pack.",
+          "requirement": "optional",
+          "caption": "OS Service Pack Version",
+          "type_name": "Integer"
+        }
+      },
+      "name": "os",
+      "description": "The Operating System (OS) object describes characteristics of an OS, such as Linux or Windows.",
+      "extends": "object",
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:OperatingSystem",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:OperatingSystem/"
+        }
+      ],
+      "caption": "Operating System (OS)"
+    },
+    "user": {
+      "attributes": {
+        "name": {
+          "type": "username_t",
+          "description": "The username. For example, <code>janedoe1</code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "User Name"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the user. For example, System, AWS IAM User, etc.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "domain": {
+          "type": "string_t",
+          "description": "The domain where the user is defined. For example: the LDAP or Active Directory domain.",
+          "requirement": "optional",
+          "caption": "Domain",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique user identifier. For example, the Windows user SID, ActiveDirectory DN or AWS user ARN.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String",
+          "observable": 31
+        },
+        "groups": {
+          "type": "object_t",
+          "description": "The administrative groups to which the user belongs.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Groups",
+          "object_type": "group",
+          "object_name": "Group"
+        },
+        "org": {
+          "type": "object_t",
+          "description": "Organization and org unit related to the user.",
+          "requirement": "optional",
+          "caption": "Organization",
+          "object_type": "organization",
+          "object_name": "Organization"
+        },
+        "full_name": {
+          "type": "string_t",
+          "description": "The full name of the user, as reported by the product.",
+          "requirement": "optional",
+          "caption": "Full Name",
+          "type_name": "String"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "System account. For example, Windows computer accounts with a trailing dollar sign ($).",
+              "caption": "System"
+            },
+            "0": {
+              "description": "The type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "Regular user account.",
+              "caption": "User"
+            },
+            "2": {
+              "description": "Admin/root user account.",
+              "caption": "Admin"
+            },
+            "99": {
+              "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Service account. For example, Windows service account.",
+              "caption": "Service"
+            }
+          },
+          "description": "The account type identifier.",
+          "requirement": "recommended",
+          "caption": "Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "account": {
+          "type": "object_t",
+          "description": "The user's account or the account associated with the user.",
+          "requirement": "optional",
+          "caption": "Account",
+          "object_type": "account",
+          "object_name": "Account"
+        },
+        "credential_uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the user's credential. For example, AWS Access Key ID.",
+          "requirement": "optional",
+          "caption": "User Credential ID",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Use <code>programmatic_credentials</code> instead.",
+            "since": "1.6.0"
+          },
+          "observable": 19
+        },
+        "display_name": {
+          "type": "string_t",
+          "description": "The display name of the user, as reported by the product.",
+          "requirement": "optional",
+          "caption": "Display Name",
+          "type_name": "String"
+        },
+        "email_addr": {
+          "type": "email_t",
+          "description": "The user's primary email address.",
+          "requirement": "optional",
+          "caption": "Email Address",
+          "type_name": "Email Address"
+        },
+        "forward_addr": {
+          "type": "email_t",
+          "description": "The user's forwarding email address.",
+          "requirement": "optional",
+          "caption": "Forwarding Address",
+          "type_name": "Email Address"
+        },
+        "has_mfa": {
+          "type": "boolean_t",
+          "description": "The user has a multi-factor or secondary-factor device assigned.",
+          "requirement": "recommended",
+          "caption": "MFA Assigned",
+          "type_name": "Boolean"
+        },
+        "ldap_person": {
+          "type": "object_t",
+          "description": "The additional LDAP attributes that describe a person.",
+          "requirement": "optional",
+          "caption": "LDAP Person",
+          "object_type": "ldap_person",
+          "object_name": "LDAP Person"
+        },
+        "phone_number": {
+          "type": "string_t",
+          "description": "The telephone number of the user.",
+          "requirement": "optional",
+          "caption": "Telephone Number",
+          "type_name": "String"
+        },
+        "programmatic_credentials": {
+          "type": "object_t",
+          "description": "Details about the programmatic credential (API keys, access tokens, certificates, etc) associated to the user.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Programmatic Credentials",
+          "object_type": "programmatic_credential",
+          "object_name": "Programmatic Credential"
+        },
+        "risk_level": {
+          "type": "string_t",
+          "description": "The risk level, normalized to the caption of the risk_level_id value.",
+          "requirement": "optional",
+          "caption": "Risk Level",
+          "type_name": "String"
+        },
+        "risk_level_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "caption": "High"
+            },
+            "0": {
+              "caption": "Info"
+            },
+            "1": {
+              "caption": "Low"
+            },
+            "2": {
+              "caption": "Medium"
+            },
+            "99": {
+              "description": "The risk level is not mapped. See the <code>risk_level</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "caption": "Critical"
+            }
+          },
+          "description": "The normalized risk level id.",
+          "requirement": "optional",
+          "caption": "Risk Level ID",
+          "sibling": "risk_level",
+          "type_name": "Integer",
+          "suppress_checks": [
+            "enum_convention"
+          ]
+        },
+        "risk_score": {
+          "type": "integer_t",
+          "description": "The risk score as reported by the event source.",
+          "requirement": "optional",
+          "caption": "Risk Score",
+          "type_name": "Integer"
+        },
+        "uid_alt": {
+          "type": "string_t",
+          "description": "The alternate user identifier. For example, the Active Directory user GUID or AWS user Principal ID.",
+          "requirement": "optional",
+          "caption": "Alternate ID",
+          "type_name": "String"
+        },
+        "uid_numeric": {
+          "type": "long_t",
+          "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+          "requirement": "optional",
+          "caption": "Numeric Unique ID",
+          "type_name": "Long"
+        }
+      },
+      "name": "user",
+      "description": "The User object describes the characteristics of a user/person or a security principal.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "account",
+          "name",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:UserAccount",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:UserAccount/"
+        }
+      ],
+      "caption": "User",
+      "observable": 21
+    },
+    "group": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The group name.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String",
+          "observable": 32
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of the group.",
+          "requirement": "optional",
+          "caption": "Group Type",
+          "type_name": "String"
+        },
+        "domain": {
+          "type": "string_t",
+          "description": "The domain where the group is defined. For example: the LDAP or Active Directory domain.",
+          "requirement": "optional",
+          "caption": "Domain",
+          "type_name": "String"
+        },
+        "desc": {
+          "type": "string_t",
+          "description": "The group description.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the group. For example, for Windows events this is the security identifier (SID) of the group. Another example, pool id or desktop id that the device belongs to.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String",
+          "observable": 33
+        },
+        "privileges": {
+          "type": "string_t",
+          "description": "The group privileges.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Privileges",
+          "type_name": "String"
+        },
+        "uid_alt": {
+          "type": "string_t",
+          "description": "The alternate unique identifier.",
+          "requirement": "optional",
+          "caption": "Alternate ID",
+          "type_name": "String"
+        },
+        "uid_numeric": {
+          "type": "long_t",
+          "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+          "requirement": "optional",
+          "caption": "Numeric Unique ID",
+          "type_name": "Long"
+        }
+      },
+      "name": "group",
+      "description": "The Group object represents a collection or association of entities, such as users, policies, or devices. It serves as a logical grouping mechanism to organize and manage entities with similar characteristics or permissions within a system or organization, including but not limited to purposes of access control.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:AccessControlGroup.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:AccessControlGroup/"
+        }
+      ],
+      "caption": "Group"
+    },
+    "location": {
+      "attributes": {
+        "desc": {
+          "type": "string_t",
+          "description": "The description of the geographical location.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "long": {
+          "type": "float_t",
+          "description": "The geographical Longitude coordinate represented in Decimal Degrees (DD). For example: <code>-71.057083</code>.",
+          "requirement": "optional",
+          "caption": "Longitude",
+          "type_name": "Float"
+        },
+        "city": {
+          "type": "string_t",
+          "description": "The name of the city.",
+          "requirement": "recommended",
+          "caption": "City",
+          "type_name": "String"
+        },
+        "country": {
+          "type": "string_t",
+          "description": "The ISO 3166-1 Alpha-2 country code.<p><b>Note:</b> The two letter country code should be capitalized. For example: <code>US</code> or <code>CA</code>.</p>",
+          "references": [
+            {
+              "description": "ISO 3166-1 alpha-2 codes",
+              "url": "https://www.iso.org/obp/ui/#iso:pub:PUB500001:en"
+            }
+          ],
+          "requirement": "recommended",
+          "caption": "Country",
+          "type_name": "String",
+          "observable": 14
+        },
+        "coordinates": {
+          "type": "float_t",
+          "description": "A two-element array, containing a longitude/latitude pair. The format conforms with <a target='_blank' href='https://geojson.org'>GeoJSON</a>. For example: <code>[-73.983, 40.719]</code>.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Coordinates",
+          "type_name": "Float",
+          "@deprecated": {
+            "message": "Use specific <code>lat, long</code> attributes instead.",
+            "since": "1.2.0"
+          }
+        },
+        "continent": {
+          "type": "string_t",
+          "description": "The name of the continent.",
+          "requirement": "recommended",
+          "caption": "Continent",
+          "type_name": "String"
+        },
+        "aerial_height": {
+          "type": "string_t",
+          "description": "Expressed as either height above takeoff location or height above ground level (AGL) for a UAS current location. This value is provided in meters and must have a minimum resolution of 1 m. Special Values: <code>Invalid</code>, <code>No Value</code>, or <code>Unknown: -1000 m</code>.",
+          "requirement": "optional",
+          "caption": "Aerial Height",
+          "type_name": "String"
+        },
+        "geodetic_altitude": {
+          "type": "string_t",
+          "description": "The aircraft distance above or below the ellipsoid as measured along a line that passes through the aircraft and is normal to the surface of the WGS-84 ellipsoid. This value is provided in meters and must have a minimum resolution of 1 m. Special Values: <code>Invalid</code>, <code>No Value</code>, or <code>Unknown: -1000 m</code>.",
+          "requirement": "optional",
+          "caption": "Geodetic Altitude",
+          "type_name": "String"
+        },
+        "geodetic_vertical_accuracy": {
+          "type": "string_t",
+          "description": "Provides quality/containment on geodetic altitude. This is based on ADS-B Geodetic Vertical Accuracy (GVA). Measured in meters.",
+          "requirement": "optional",
+          "caption": "Geodetic Vertical Accuracy",
+          "type_name": "String"
+        },
+        "geohash": {
+          "type": "string_t",
+          "description": "<p>Geohash of the geo-coordinates (latitude and longitude).</p><a target='_blank' href='https://en.wikipedia.org/wiki/Geohash'>Geohashing</a> is a geocoding system used to encode geographic coordinates in decimal degrees, to a single string.",
+          "requirement": "optional",
+          "caption": "Geohash",
+          "type_name": "String"
+        },
+        "horizontal_accuracy": {
+          "type": "string_t",
+          "description": "Provides quality/containment on horizontal position. This is based on ADS-B NACp. Measured in meters.",
+          "requirement": "optional",
+          "caption": "Horizontal Accuracy",
+          "type_name": "String"
+        },
+        "is_on_premises": {
+          "type": "boolean_t",
+          "description": "Indicates whether the location is on-premises.",
+          "requirement": "optional",
+          "caption": "On-Premises",
+          "type_name": "Boolean"
+        },
+        "isp": {
+          "type": "string_t",
+          "description": "The name of the Internet Service Provider (ISP).",
+          "requirement": "optional",
+          "caption": "ISP Name",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Utilize <code>isp</code> attribute available in <code>network_endpoint, whois</code> objects according to your use-case.",
+            "since": "1.5.0"
+          }
+        },
+        "lat": {
+          "type": "float_t",
+          "description": "The geographical Latitude coordinate represented in Decimal Degrees (DD). For example: <code>42.361145</code>.",
+          "requirement": "optional",
+          "caption": "Latitude",
+          "type_name": "Float"
+        },
+        "postal_code": {
+          "type": "string_t",
+          "description": "The postal code of the location.",
+          "requirement": "optional",
+          "caption": "Postal Code",
+          "type_name": "String"
+        },
+        "pressure_altitude": {
+          "type": "string_t",
+          "description": "The uncorrected barometric pressure altitude (based on reference standard 29.92 inHg, 1013.25 mb) provides a reference for algorithms that utilize 'altitude deltas' between aircraft. This value is provided in meters and must have a minimum resolution of 1 m.. Special Values: <code>Invalid</code>, <code>No Value</code>, or <code>Unknown: -1000 m</code>.",
+          "requirement": "optional",
+          "caption": "Pressure Altitude",
+          "type_name": "String"
+        },
+        "provider": {
+          "type": "string_t",
+          "description": "The provider of the geographical location data.",
+          "requirement": "optional",
+          "caption": "Provider",
+          "type_name": "String"
+        },
+        "region": {
+          "type": "string_t",
+          "description": "The alphanumeric code that identifies the principal subdivision (e.g. province or state) of the country. For example, 'CH-VD' for the Canton of Vaud, Switzerland",
+          "references": [
+            {
+              "description": "ISO Region Codes",
+              "url": "https://www.iso.org/iso-3166-country-codes.html"
+            },
+            {
+              "description": "U.S. Region Codes",
+              "url": "https://www.iso.org/obp/ui/#iso:code:3166:US"
+            }
+          ],
+          "requirement": "optional",
+          "caption": "Region",
+          "type_name": "String"
+        }
+      },
+      "name": "location",
+      "description": "The Geo Location object describes a geographical location, usually associated with an IP address.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "city",
+          "country",
+          "postal_code",
+          "region"
+        ]
+      },
+      "caption": "Geo Location",
+      "observable": 26
+    },
+    "image": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The image name. For example: <code>elixir</code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "tag": {
+          "type": "string_t",
+          "description": "The image tag. For example: <code>1.11-alpine</code>.",
+          "requirement": "optional",
+          "caption": "Image Tag",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Use the <code>labels or tags</code> attribute instead.",
+            "since": "1.4.0"
+          }
+        },
+        "path": {
+          "type": "file_path_t",
+          "description": "The full path to the image file.",
+          "requirement": "optional",
+          "caption": "Path",
+          "type_name": "File Path"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique image ID. For example: <code>77af4d6b9913</code>.",
+          "requirement": "required",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "labels": {
+          "type": "string_t",
+          "description": "The list of labels associated to the image.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Labels",
+          "type_name": "String"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the image.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        },
+        "uid_numeric": {
+          "type": "long_t",
+          "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+          "requirement": "optional",
+          "caption": "Numeric Unique ID",
+          "type_name": "Long"
+        }
+      },
+      "name": "image",
+      "description": "The Image object provides a description of a specific Virtual Machine (VM) or Container image.",
+      "extends": "_entity",
+      "constraints": {},
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:ContainerImage",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:ContainerImage/"
+        }
+      ],
+      "caption": "Image"
+    },
+    "fingerprint": {
+      "attributes": {
+        "value": {
+          "type": "file_hash_t",
+          "description": "The fingerprint value.<p><b>Note:</b> This uses type <code>file_hash_t</code> (&quot;Hash&quot;), which has been generalized for all fingerprints but retains the same name and caption for backwards compatibility.</p>",
+          "requirement": "required",
+          "caption": "Value",
+          "type_name": "Hash"
+        },
+        "algorithm": {
+          "type": "string_t",
+          "description": "The algorithm or scheme used to create the fingerprint, normalized to the caption of <code>algorithm_id</code>. In the case of <code>Other</code>, it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Algorithm",
+          "type_name": "String"
+        },
+        "algorithm_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Secure Hash Algorithm 2 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-256"
+            },
+            "6": {
+              "description": "The TLSH fuzzy hashing algorithm.",
+              "caption": "TLSH"
+            },
+            "0": {
+              "description": "The algorithm is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "MD5 message-digest algorithm producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "RFC 1321",
+                  "url": "https://www.rfc-editor.org/rfc/rfc1321"
+                }
+              ],
+              "caption": "MD5"
+            },
+            "2": {
+              "description": "Secure Hash Algorithm 1 producing a 160-bit (20-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-1"
+            },
+            "99": {
+              "description": "The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512"
+            },
+            "5": {
+              "description": "The ssdeep generated fuzzy checksum. Also known as Context Triggered Piecewise Hash (CTPH).",
+              "caption": "CTPH"
+            },
+            "7": {
+              "description": "Microsoft simple non-cryptographic hash algorithm that works by XORing the bytes in a circular-shifting fashion.",
+              "caption": "quickXorHash"
+            },
+            "8": {
+              "description": "Secure Hash Algorithm 2 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-224"
+            },
+            "9": {
+              "description": "Secure Hash Algorithm 2 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-384"
+            },
+            "10": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/224"
+            },
+            "11": {
+              "description": "Secure Hash Algorithm 2 producing a 512-bit (64-byte) hash value truncated to a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 180",
+                  "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+                }
+              ],
+              "caption": "SHA-512/256"
+            },
+            "12": {
+              "description": "Secure Hash Algorithm 3 producing a 224-bit (28-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-224"
+            },
+            "14": {
+              "description": "Secure Hash Algorithm 3 producing a 384-bit (48-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-384"
+            },
+            "15": {
+              "description": "Secure Hash Algorithm 3 producing a 512-bit (64-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-512"
+            },
+            "16": {
+              "description": "xxHash H3 producing a 64-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 64-bit"
+            },
+            "17": {
+              "description": "xxHash H3 producing a 128-bit hash value.",
+              "references": [
+                {
+                  "description": "xxHASH H3",
+                  "url": "https://xxhash.com/doc/v0.8.3/group___x_x_h3__family.html"
+                }
+              ],
+              "caption": "xxHash H3 128-bit"
+            },
+            "18": {
+              "description": "Import hash (imphash) based on the import table of a Portable Executable (PE) file producing a 128-bit (16-byte) hash value.",
+              "references": [
+                {
+                  "description": "Tracking Malware with Import Hashing",
+                  "url": "https://cloud.google.com/blog/topics/threat-intelligence/tracking-malware-import-hashing/"
+                }
+              ],
+              "caption": "Imphash"
+            },
+            "20": {
+              "description": "HASSH is a network fingerprinting standard which can be used to identify specific SSH client and server implementations.",
+              "caption": "HASSH"
+            },
+            "13": {
+              "description": "Secure Hash Algorithm 3 producing a 256-bit (32-byte) hash value.",
+              "references": [
+                {
+                  "description": "FIPS 202",
+                  "url": "https://csrc.nist.gov/pubs/fips/202/final"
+                }
+              ],
+              "caption": "SHA3-256"
+            },
+            "19": {
+              "description": "Network Protocol Fingerprint (NPF) used to identify network protocols and applications.",
+              "references": [
+                {
+                  "description": "Mercury Network Protocol Fingerprint Documentation",
+                  "url": "https://github.com/cisco/mercury/blob/main/doc/npf.md"
+                }
+              ],
+              "caption": "NPF"
+            }
+          },
+          "description": "The identifier of the normalized algorithm or scheme, which was used to create the fingerprint.",
+          "requirement": "required",
+          "caption": "Algorithm ID",
+          "sibling": "algorithm",
+          "type_name": "Integer"
+        }
+      },
+      "name": "fingerprint",
+      "description": "The Fingerprint object provides detailed information about a fingerprint, which is a compact representation of data used to identify a longer piece of information, such as a public key, file content, or application implementation. It contains the algorithm or scheme and value of the fingerprint, enabling efficient and reliable identification of the associated data.",
+      "extends": "object",
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:DigitalFingerprint.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:DigitalFingerprint/"
+        }
+      ],
+      "caption": "Fingerprint",
+      "observable": 30
+    },
+    "account": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the account (e.g. <code> GCP Project name </code>, <code> Linux Account name </code> or <code> AWS Account name</code>).",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String",
+          "observable": 34
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The account type, normalized to the caption of 'account_type_id'. In the case of 'Other', it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the account (e.g. <code> AWS Account ID </code>, <code> OCID </code>, <code> GCP Project ID </code>, <code> Azure Subscription ID </code>, <code> Google Workspace Customer ID </code>, or <code> M365 Tenant UID</code>).",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String",
+          "observable": 35
+        },
+        "labels": {
+          "type": "string_t",
+          "description": "The list of labels associated to the account.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Labels",
+          "type_name": "String"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the account.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "caption": "AWS IAM User",
+              "@deprecated": {
+                "message": "Utilize <code>user.type_id</code> to represent this information.",
+                "since": "1.6.0"
+              }
+            },
+            "6": {
+              "description": "Note: The new product name for Azure AD is Microsoft Entra ID.",
+              "caption": "Azure AD Account"
+            },
+            "0": {
+              "description": "The account type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "caption": "LDAP Account"
+            },
+            "2": {
+              "caption": "Windows Account"
+            },
+            "99": {
+              "description": "The account type is not mapped.",
+              "caption": "Other"
+            },
+            "4": {
+              "caption": "AWS IAM Role",
+              "@deprecated": {
+                "message": "Utilize <code>user.type_id</code> to represent this information.",
+                "since": "1.6.0"
+              }
+            },
+            "5": {
+              "caption": "GCP Account"
+            },
+            "7": {
+              "caption": "Mac OS Account"
+            },
+            "8": {
+              "caption": "Apple Account"
+            },
+            "9": {
+              "caption": "Linux Account"
+            },
+            "10": {
+              "caption": "AWS Account"
+            },
+            "11": {
+              "caption": "GCP Project"
+            },
+            "12": {
+              "caption": "OCI Compartment"
+            },
+            "14": {
+              "caption": "Salesforce Account"
+            },
+            "15": {
+              "caption": "Google Workspace"
+            },
+            "16": {
+              "caption": "Servicenow Instance"
+            },
+            "17": {
+              "caption": "M365 Tenant"
+            },
+            "18": {
+              "caption": "Email Account"
+            },
+            "13": {
+              "caption": "Azure Subscription"
+            },
+            "19": {
+              "caption": "ActiveDirectory Account"
+            }
+          },
+          "description": "The normalized account type identifier.",
+          "requirement": "recommended",
+          "caption": "Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "is_disabled": {
+          "type": "boolean_t",
+          "description": "Indicates if the account is disabled.",
+          "requirement": "optional",
+          "caption": "Disabled",
+          "type_name": "Boolean"
+        },
+        "is_locked": {
+          "type": "boolean_t",
+          "description": "Indicates if the account is locked. For example, due to the amount of failed logins.",
+          "requirement": "optional",
+          "caption": "Locked",
+          "type_name": "Boolean"
+        },
+        "is_on_premises_sync_enabled": {
+          "type": "boolean_t",
+          "description": "Indicates whether synchronization with an on-premises directory service is enabled. For example, Microsoft Entra Connect.",
+          "requirement": "optional",
+          "caption": "On-Premises Sync Enabled",
+          "type_name": "Boolean"
+        },
+        "uid_numeric": {
+          "type": "long_t",
+          "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+          "requirement": "optional",
+          "caption": "Numeric Unique ID",
+          "type_name": "Long"
+        }
+      },
+      "name": "account",
+      "description": "The Account object contains details about the account that initiated or performed a specific activity within a system or application. Additionally, the Account object refers to logical Cloud and Software-as-a-Service (SaaS) based containers such as AWS Accounts, Azure Subscriptions, Oracle Cloud Compartments, Google Cloud Projects, and otherwise.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:UserAccount.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:UserAccount/"
+        },
+        {
+          "description": "D3FEND\u2122 Ontology d3f:CloudUserAccount.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:CloudUserAccount/"
+        }
+      ],
+      "caption": "Account"
+    },
+    "agent": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the agent or sensor. For example: <code>AWS SSM Agent</code>.",
+          "requirement": "recommended",
+          "caption": "Agent Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The normalized caption of the type_id value for the agent or sensor. In the case of 'Other' or 'Unknown', it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Agent Type",
+          "type_name": "String"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The semantic version of the agent or sensor, e.g., <code>7.101.50.0</code>.",
+          "requirement": "optional",
+          "caption": "Agent Version",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The UID of the agent or sensor, sometimes known as a Sensor ID or <code>aid</code>.",
+          "requirement": "recommended",
+          "caption": "Agent ID",
+          "type_name": "String"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Any agent or sensor that provides backups, archival, or recovery capabilities. E.g., Azure Backup, AWS Backint Agent.",
+              "caption": "Backup & Recovery"
+            },
+            "6": {
+              "description": "Any agent or sensor that forwards logs to a 3rd party storage system such as a data lake or SIEM. E.g., Splunk Universal Forwarder, Tenzir, FluentBit, Amazon CloudWatch Agent, Amazon Kinesis Agent.",
+              "caption": "Log Forwarding"
+            },
+            "0": {
+              "description": "The type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "Any EDR sensor or agent. Or any tool that provides similar threat detection, anti-malware, anti-ransomware, or similar capabilities. E.g., Crowdstrike Falcon, Microsoft Defender for Endpoint, Wazuh.",
+              "caption": "Endpoint Detection and Response"
+            },
+            "2": {
+              "description": "Any DLP sensor or agent. Or any tool that provides similar data classification, data loss detection, and/or data loss prevention capabilities. E.g., Forcepoint DLP, Microsoft Purview, Symantec DLP.",
+              "caption": "Data Loss Prevention"
+            },
+            "99": {
+              "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Any agent or sensor that provides Application Performance Monitoring (APM), active tracing, profiling, or other observability use cases and optionally forwards the logs. E.g., New Relic Agent, Datadog Agent, Azure Monitor Agent.",
+              "caption": "Performance Monitoring & Observability"
+            },
+            "5": {
+              "description": "Any agent or sensor that provides vulnerability management or scanning capabilities. E.g., Qualys VMDR, Microsoft Defender for Endpoint, Crowdstrike Spotlight, Amazon Inspector Agent.",
+              "caption": "Vulnerability Management"
+            },
+            "7": {
+              "description": "Any agent or sensor responsible for providing Mobile Device Management (MDM) or Mobile Enterprise Management (MEM) capabilities. E.g., JumpCloud Agent, Esper Agent, Jamf Pro binary.",
+              "caption": "Mobile Device Management"
+            },
+            "8": {
+              "description": "Any agent or sensor that provides configuration management of a device, such as scanning for software, license management, or applying configurations. E.g., AWS Systems Manager Agent, Flexera, ServiceNow MID Server.",
+              "caption": "Configuration Management"
+            },
+            "9": {
+              "description": "Any agent or sensor that provides remote access capabilities to a device. E.g., BeyondTrust, Amazon Systems Manager Agent, Verkada Agent.",
+              "caption": "Remote Access"
+            }
+          },
+          "description": "The normalized representation of an agent or sensor. E.g., EDR, vulnerability management, APM, backup & recovery, etc.",
+          "requirement": "recommended",
+          "caption": "Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "policies": {
+          "type": "object_t",
+          "description": "Describes the various policies that may be applied or enforced by an agent or sensor. E.g., Conditional Access, prevention, auto-update, tamper protection, destination configuration, etc.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Agent Policies",
+          "object_type": "policy",
+          "object_name": "Policy"
+        },
+        "uid_alt": {
+          "type": "string_t",
+          "description": "An alternative or contextual identifier for the agent or sensor, such as a configuration, organization, or license UID.",
+          "requirement": "optional",
+          "caption": "Alternate Agent ID",
+          "type_name": "String"
+        },
+        "vendor_name": {
+          "type": "string_t",
+          "description": "The company or author who created the agent or sensor. For example: <code>Crowdstrike</code>.",
+          "requirement": "optional",
+          "caption": "Vendor Name",
+          "type_name": "String"
+        }
+      },
+      "name": "agent",
+      "description": "An Agent (also known as a Sensor) is typically installed on an Operating System (OS) and serves as a specialized software component that can be designed to monitor, detect, collect, archive, or take action. These activities and possible actions are defined by the upstream system controlling the Agent and its intended purpose. For instance, an Agent can include Endpoint Detection & Response (EDR) agents, backup/disaster recovery sensors, Application Performance Monitoring or profiling sensors, and similar software.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "uid",
+          "name"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:Sensor.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:Sensor/"
+        }
+      ],
+      "caption": "Agent"
+    },
+    "container": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The container name.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "runtime": {
+          "type": "string_t",
+          "description": "The backend running the container, such as containerd or cri-o.",
+          "requirement": "optional",
+          "caption": "Runtime",
+          "type_name": "String"
+        },
+        "size": {
+          "type": "long_t",
+          "description": "The size of the container image.",
+          "requirement": "recommended",
+          "caption": "Size",
+          "type_name": "Long"
+        },
+        "tag": {
+          "type": "string_t",
+          "description": "The tag used by the container. It can indicate version, format, OS.",
+          "requirement": "optional",
+          "caption": "Image Tag",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Use the <code>labels or tags</code> attribute instead.",
+            "since": "1.4.0"
+          }
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The full container unique identifier for this instantiation of the container. For example: <code>ac2ea168264a08f9aaca0dfc82ff3551418dfd22d02b713142a6843caa2f61bf</code>.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "image": {
+          "type": "object_t",
+          "description": "The container image used as a template to run the container.",
+          "requirement": "recommended",
+          "caption": "Image",
+          "object_type": "image",
+          "object_name": "Image"
+        },
+        "hash": {
+          "type": "object_t",
+          "description": "Commit hash of image created for docker or the SHA256 hash of the container. For example: <code>13550340a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de</code>.",
+          "requirement": "recommended",
+          "caption": "Hash",
+          "object_type": "fingerprint",
+          "object_name": "Fingerprint"
+        },
+        "labels": {
+          "type": "string_t",
+          "description": "The list of labels associated to the container.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Labels",
+          "type_name": "String"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the container.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        },
+        "network_driver": {
+          "type": "string_t",
+          "description": "The network driver used by the container. For example, bridge, overlay, host, none, etc.",
+          "requirement": "optional",
+          "caption": "Network Driver",
+          "type_name": "String"
+        },
+        "orchestrator": {
+          "type": "string_t",
+          "description": "The orchestrator managing the container, such as ECS, EKS, K8s, or OpenShift.",
+          "requirement": "optional",
+          "caption": "Orchestrator",
+          "type_name": "String"
+        },
+        "pod_uuid": {
+          "type": "uuid_t",
+          "description": "The unique identifier of the pod (or equivalent) that the container is executing on.",
+          "requirement": "optional",
+          "caption": "Pod UUID",
+          "type_name": "UUID"
+        }
+      },
+      "name": "container",
+      "description": "The Container object describes an instance of a specific container. A container is a prepackaged, portable system image that runs isolated on an existing system using a container runtime like containerd.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "uid",
+          "name"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:ContainerProcess.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:ContainerProcess/"
+        }
+      ],
+      "caption": "Container",
+      "observable": 27
+    },
+    "keyboard_info": {
+      "attributes": {
+        "function_keys": {
+          "type": "integer_t",
+          "description": "The number of function keys on client keyboard.",
+          "requirement": "optional",
+          "caption": "Function Keys",
+          "type_name": "Integer"
+        },
+        "ime": {
+          "type": "string_t",
+          "description": "The Input Method Editor (IME) file name.",
+          "requirement": "optional",
+          "caption": "IME",
+          "type_name": "String"
+        },
+        "keyboard_layout": {
+          "type": "string_t",
+          "description": "The keyboard locale identifier name (e.g., en-US).",
+          "requirement": "optional",
+          "caption": "Keyboard Layout",
+          "type_name": "String"
+        },
+        "keyboard_subtype": {
+          "type": "integer_t",
+          "description": "The keyboard numeric code.",
+          "requirement": "optional",
+          "caption": "Keyboard Subtype",
+          "type_name": "Integer"
+        },
+        "keyboard_type": {
+          "type": "string_t",
+          "description": "The keyboard type (e.g., xt, ico).",
+          "requirement": "optional",
+          "caption": "Keyboard Type",
+          "type_name": "String"
+        }
+      },
+      "name": "keyboard_info",
+      "description": "The Keyboard Information object contains details and attributes related to a computer or device keyboard. It encompasses information that describes the characteristics, capabilities, and configuration of the keyboard.",
+      "extends": "object",
+      "caption": "Keyboard Information"
+    },
+    "ldap_person": {
+      "attributes": {
+        "location": {
+          "type": "object_t",
+          "description": "The geographical location associated with a user. This is typically the user's usual work location.",
+          "requirement": "optional",
+          "caption": "Geo Location",
+          "object_type": "location",
+          "object_name": "Geo Location"
+        },
+        "labels": {
+          "type": "string_t",
+          "description": "The labels associated with the user. For example in AD this could be the <code>userType</code>, <code>employeeType</code>. For example: <code>Member, Employee</code>.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Labels",
+          "type_name": "String"
+        },
+        "manager": {
+          "type": "object_t",
+          "description": "The user's manager. This helps in understanding an org hierarchy. This should only ever be populated once in an event. I.e. there should not be a manager's manager in an event.",
+          "requirement": "optional",
+          "caption": "Manager",
+          "object_type": "user",
+          "object_name": "User"
+        },
+        "tags": {
+          "type": "object_t",
+          "description": "The list of tags; <code>{key:value}</code> pairs associated to the user.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Tags",
+          "object_type": "key_value_object",
+          "object_name": "Key:Value object"
+        },
+        "cost_center": {
+          "type": "string_t",
+          "description": "The cost center associated with the user.",
+          "requirement": "optional",
+          "caption": "Cost Center",
+          "type_name": "String"
+        },
+        "created_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when the user was created.",
+          "requirement": "optional",
+          "caption": "Created Time",
+          "type_name": "Timestamp"
+        },
+        "deleted_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when the user was deleted. In Active Directory (AD), when a user is deleted they are moved to a temporary container and then removed after 30 days. So, this field can be populated even after a user is deleted for the next 30 days.",
+          "requirement": "optional",
+          "caption": "Deleted Time",
+          "type_name": "Timestamp"
+        },
+        "department": {
+          "type": "string_t",
+          "description": "The name of the department in which the user works.",
+          "requirement": "optional",
+          "caption": "Department",
+          "type_name": "String"
+        },
+        "display_name": {
+          "type": "string_t",
+          "description": "The display name of the LDAP person. According to RFC 2798, this is the preferred name of a person to be used when displaying entries.",
+          "references": [
+            {
+              "description": "RFC 2798",
+              "url": "https://www.rfc-editor.org/rfc/rfc2798.html#section-2.3"
+            },
+            {
+              "description": "Microsoft AD Schema",
+              "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-displayname"
+            }
+          ],
+          "requirement": "optional",
+          "caption": "Display Name",
+          "type_name": "String"
+        },
+        "email_addrs": {
+          "type": "email_t",
+          "description": "A list of additional email addresses for the user.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Email Addresses",
+          "type_name": "Email Address"
+        },
+        "employee_uid": {
+          "type": "string_t",
+          "description": "The employee identifier assigned to the user by the organization.",
+          "requirement": "optional",
+          "caption": "Employee ID",
+          "type_name": "String"
+        },
+        "given_name": {
+          "type": "string_t",
+          "description": "The given or first name of the user.",
+          "requirement": "optional",
+          "caption": "Given Name",
+          "type_name": "String"
+        },
+        "hire_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when the user was or will be hired by the organization.",
+          "requirement": "optional",
+          "caption": "Hire Time",
+          "type_name": "Timestamp"
+        },
+        "job_title": {
+          "type": "string_t",
+          "description": "The user's job title.",
+          "requirement": "optional",
+          "caption": "Job Title",
+          "type_name": "String"
+        },
+        "last_login_time": {
+          "type": "timestamp_t",
+          "description": "The last time when the user logged in.",
+          "requirement": "optional",
+          "caption": "Last Login",
+          "type_name": "Timestamp"
+        },
+        "ldap_cn": {
+          "type": "string_t",
+          "description": "The LDAP and X.500 <code>commonName</code> attribute, typically the full name of the person. For example, <code>John Doe</code>.",
+          "requirement": "optional",
+          "caption": "LDAP Common Name",
+          "type_name": "String"
+        },
+        "ldap_dn": {
+          "type": "string_t",
+          "description": "The X.500 Distinguished Name (DN) is a structured string that uniquely identifies an entry, such as a user, in an X.500 directory service For example, <code>cn=John Doe,ou=People,dc=example,dc=com</code>.",
+          "requirement": "optional",
+          "caption": "LDAP Distinguished Name",
+          "type_name": "String"
+        },
+        "leave_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when the user left or will be leaving the organization.",
+          "requirement": "optional",
+          "caption": "Leave Time",
+          "type_name": "Timestamp"
+        },
+        "modified_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when the user entry was last modified.",
+          "requirement": "optional",
+          "caption": "Modified Time",
+          "type_name": "Timestamp"
+        },
+        "office_location": {
+          "type": "string_t",
+          "description": "The primary office location associated with the user. This could be any string and isn't a specific address. For example, <code>South East Virtual</code>.",
+          "requirement": "optional",
+          "caption": "Office Location",
+          "type_name": "String"
+        },
+        "phone_number": {
+          "type": "string_t",
+          "description": "The telephone number of the user. Corresponds to the LDAP <code>Telephone-Number</code> CN.",
+          "requirement": "optional",
+          "caption": "Telephone Number",
+          "type_name": "String"
+        },
+        "surname": {
+          "type": "string_t",
+          "description": "The last or family name for the user.",
+          "requirement": "optional",
+          "caption": "Surname",
+          "type_name": "String"
+        },
+        "created_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when the user was created.",
+          "requirement": "optional",
+          "caption": "Created Time",
+          "profiles": [
+            "datetime"
+          ],
+          "type_name": "Datetime"
+        },
+        "deleted_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when the user was deleted. In Active Directory (AD), when a user is deleted they are moved to a temporary container and then removed after 30 days. So, this field can be populated even after a user is deleted for the next 30 days.",
+          "requirement": "optional",
+          "caption": "Deleted Time",
+          "profiles": [
+            "datetime"
+          ],
+          "type_name": "Datetime"
+        },
+        "hire_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when the user was or will be hired by the organization.",
+          "requirement": "optional",
+          "caption": "Hire Time",
+          "profiles": [
+            "datetime"
+          ],
+          "type_name": "Datetime"
+        },
+        "last_login_time_dt": {
+          "type": "datetime_t",
+          "description": "The last time when the user logged in.",
+          "requirement": "optional",
+          "caption": "Last Login",
+          "profiles": [
+            "datetime"
+          ],
+          "type_name": "Datetime"
+        },
+        "leave_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when the user left or will be leaving the organization.",
+          "requirement": "optional",
+          "caption": "Leave Time",
+          "profiles": [
+            "datetime"
+          ],
+          "type_name": "Datetime"
+        },
+        "modified_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when the user entry was last modified.",
+          "requirement": "optional",
+          "caption": "Modified Time",
+          "profiles": [
+            "datetime"
+          ],
+          "type_name": "Datetime"
+        }
+      },
+      "name": "ldap_person",
+      "description": "The additional LDAP attributes that describe a person.",
+      "extends": "object",
+      "caption": "LDAP Person",
+      "profiles": [
+        "datetime"
+      ]
+    },
+    "peripheral_device": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the peripheral device.",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The Peripheral Device type, normalized to the caption of the <code>type_id</code> value. In the case of 'Other', it is defined by the source.",
+          "requirement": "optional",
+          "caption": "Peripheral Device Type",
+          "type_name": "String"
+        },
+        "class": {
+          "type": "string_t",
+          "description": "The class of the peripheral device.",
+          "requirement": "optional",
+          "caption": "Class",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the peripheral device.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "The peripheral device is a mouse.",
+              "caption": "Mouse"
+            },
+            "6": {
+              "description": "The peripheral device is a microphone.",
+              "caption": "Microphone"
+            },
+            "0": {
+              "description": "The peripheral device type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "The peripheral device is an external storage device.",
+              "caption": "External Storage"
+            },
+            "2": {
+              "description": "The peripheral device is a keyboard.",
+              "caption": "Keyboard"
+            },
+            "99": {
+              "description": "The peripheral device type is not mapped. See the <code>type</code> attribute which contains an event source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "The peripheral device is a printer.",
+              "caption": "Printer"
+            },
+            "5": {
+              "description": "The peripheral device is a monitor.",
+              "caption": "Monitor"
+            },
+            "7": {
+              "description": "The peripheral device is a webcam.",
+              "caption": "Webcam"
+            }
+          },
+          "description": "The normalized peripheral device type ID.",
+          "requirement": "recommended",
+          "caption": "Peripheral Device Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "model": {
+          "type": "string_t",
+          "description": "The peripheral device model.",
+          "requirement": "recommended",
+          "caption": "Model",
+          "type_name": "String"
+        },
+        "serial_number": {
+          "type": "string_t",
+          "description": "The peripheral device serial number.",
+          "requirement": "recommended",
+          "caption": "Serial Number",
+          "type_name": "String",
+          "observable": 37
+        },
+        "uid_numeric": {
+          "type": "long_t",
+          "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+          "requirement": "optional",
+          "caption": "Numeric Unique ID",
+          "type_name": "Long"
+        },
+        "vendor_id_list": {
+          "type": "string_t",
+          "description": "The list of vendor IDs for the peripheral device.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Vendor ID List",
+          "type_name": "String"
+        },
+        "vendor_name": {
+          "type": "string_t",
+          "description": "The primary vendor name for the peripheral device.",
+          "requirement": "recommended",
+          "caption": "Vendor Name",
+          "type_name": "String"
+        }
+      },
+      "name": "peripheral_device",
+      "description": "The peripheral device object describes the properties of external, connectable, and detachable hardware.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Peripheral Device"
+    },
+    "policy": {
+      "attributes": {
+        "data": {
+          "type": "json_t",
+          "description": "Additional data about the policy such as the underlying JSON policy itself or other details.",
+          "requirement": "optional",
+          "caption": "Data",
+          "type_name": "JSON"
+        },
+        "name": {
+          "type": "string_t",
+          "description": "The policy name. For example: <code>AdministratorAccess Policy</code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The policy type. For example: <code>Identity Policy, Resource Policy, Service Control Policy, etc.</code>.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "version": {
+          "type": "string_t",
+          "description": "The policy version number.",
+          "requirement": "recommended",
+          "caption": "Version",
+          "type_name": "String"
+        },
+        "group": {
+          "type": "object_t",
+          "description": "The policy group.",
+          "requirement": "optional",
+          "caption": "Group",
+          "object_type": "group",
+          "object_name": "Group"
+        },
+        "desc": {
+          "type": "string_t",
+          "description": "The description of the policy.",
+          "requirement": "optional",
+          "caption": "Description",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "A unique identifier of the policy instance.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "is_applied": {
+          "type": "boolean_t",
+          "description": "A determination if the content of a policy was applied to a target or request, or not.",
+          "requirement": "recommended",
+          "caption": "Applied",
+          "type_name": "Boolean"
+        },
+        "uid_numeric": {
+          "type": "long_t",
+          "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+          "requirement": "optional",
+          "caption": "Numeric Unique ID",
+          "type_name": "Long"
+        }
+      },
+      "name": "policy",
+      "description": "The Policy object describes the policies that are applicable. <p>Policy attributes provide traceability to the operational state of the security product at the time that the event was captured, facilitating forensics, troubleshooting, and policy tuning/adjustments.</p>",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "type",
+          "uid"
+        ]
+      },
+      "caption": "Policy"
+    },
+    "device_hw_info": {
+      "attributes": {
+        "uuid": {
+          "type": "uuid_t",
+          "description": "The device manufacturer assigned universally unique hardware identifier. For SMBIOS compatible devices such as those running Linux and Windows, it is the UUID member of the System Information structure in the SMBIOS information. For macOS devices, it is the Hardware UUID (also known as IOPlatformUUID in the I/O Registry).",
+          "references": [
+            {
+              "description": "SMBIOS Specification",
+              "url": "https://www.dmtf.org/standards/smbios"
+            },
+            {
+              "description": "Linux DMI Table Decoder documentation",
+              "url": "https://linux.die.net/man/8/dmidecode"
+            },
+            {
+              "description": "Windows Win32_ComputerSystemProduct documentation",
+              "url": "https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-computersystemproduct"
+            },
+            {
+              "description": "Apple Wiki (Mac Hardware UUID)",
+              "url": "https://theapplewiki.com/wiki/UDID#Mac"
+            },
+            {
+              "description": "macOS I/O Registry source code reference to IOPlatformUUID",
+              "url": "https://github.com/apple-oss-distributions/xnu/blob/8d741a5de7ff4191bf97d57b9f54c2f6d4a15585/iokit/IOKit/IOKitKeys.h#L264-L265"
+            }
+          ],
+          "requirement": "optional",
+          "caption": "UUID",
+          "type_name": "UUID"
+        },
+        "bios_date": {
+          "type": "string_t",
+          "description": "The BIOS date. For example: <code>03/31/16</code>.",
+          "requirement": "optional",
+          "caption": "BIOS Date",
+          "type_name": "String"
+        },
+        "bios_manufacturer": {
+          "type": "string_t",
+          "description": "The BIOS manufacturer. For example: <code>LENOVO</code>.",
+          "requirement": "optional",
+          "caption": "BIOS Manufacturer",
+          "type_name": "String"
+        },
+        "bios_ver": {
+          "type": "string_t",
+          "description": "The BIOS version. For example: <code>LENOVO G5ETA2WW (2.62)</code>.",
+          "requirement": "optional",
+          "caption": "BIOS Version",
+          "type_name": "String"
+        },
+        "chassis": {
+          "type": "string_t",
+          "description": "The chassis type describes the system enclosure or physical form factor. Such as the following examples for Windows <a target='_blank' href='https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-systemenclosure'>Windows Chassis Types</a>",
+          "requirement": "optional",
+          "caption": "Chassis",
+          "type_name": "String"
+        },
+        "cores": {
+          "type": "integer_t",
+          "description": "The total number of processor cores across all installed CPUs on the system. For per-CPU core detail, use <code>cpu_info_list</code>.",
+          "requirement": "optional",
+          "caption": "Cores",
+          "type_name": "Integer"
+        },
+        "cpu_architecture": {
+          "type": "string_t",
+          "description": "The CPU architecture, normalized to the caption of the <code>cpu_architecture_id</code> value. In the case of <code>Other</code>, it is defined by the source.",
+          "requirement": "optional",
+          "caption": "CPU Architecture",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Use <code>cpu_info_list[*].cpu_architecture</code> instead.",
+            "since": "1.9.0"
+          }
+        },
+        "cpu_architecture_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "CPU uses the RISC-V ISA. For bitness, refer to <code>cpu_bits</code>.",
+              "caption": "RISC-V"
+            },
+            "0": {
+              "description": "The CPU architecture is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "CPU uses the x86 ISA. For bitness, refer to <code>cpu_bits</code>.",
+              "caption": "x86"
+            },
+            "2": {
+              "description": "CPU uses the ARM ISA. For bitness, refer to <code>cpu_bits</code>.",
+              "caption": "ARM"
+            },
+            "99": {
+              "description": "The CPU architecture is not mapped. See the <code>cpu_architecture</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            }
+          },
+          "description": "The normalized identifier of the CPU architecture.",
+          "requirement": "optional",
+          "caption": "CPU Architecture ID",
+          "sibling": "cpu_architecture",
+          "type_name": "Integer",
+          "@deprecated": {
+            "message": "Use <code>cpu_info_list[*].cpu_architecture_id</code> instead.",
+            "since": "1.9.0"
+          }
+        },
+        "cpu_bits": {
+          "type": "integer_t",
+          "description": "The cpu architecture, the number of bits used for addressing in memory. For example: <code>32</code> or <code>64</code>.",
+          "requirement": "optional",
+          "caption": "CPU Bits",
+          "type_name": "Integer",
+          "@deprecated": {
+            "message": "Use <code>cpu_info_list[*].cpu_bits</code> instead.",
+            "since": "1.9.0"
+          }
+        },
+        "cpu_cores": {
+          "type": "integer_t",
+          "description": "The number of processor cores in all installed processors. For Example: <code>42</code>.",
+          "requirement": "optional",
+          "caption": "CPU Cores",
+          "type_name": "Integer",
+          "@deprecated": {
+            "message": "Use <code>cpu_info_list[*].cores</code> instead.",
+            "since": "1.9.0"
+          }
+        },
+        "cpu_count": {
+          "type": "integer_t",
+          "description": "The number of physical processors on a system. For per-CPU detail, use <code>cpu_info_list</code>.",
+          "requirement": "optional",
+          "caption": "CPU Count",
+          "type_name": "Integer"
+        },
+        "cpu_info_list": {
+          "type": "object_t",
+          "description": "A list of <code>cpu_info</code> objects, each describing a physical CPU package installed in the device. Use with <code>cpu_count</code>.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "CPU Information",
+          "object_type": "cpu_info",
+          "object_name": "CPU Information"
+        },
+        "cpu_speed": {
+          "type": "integer_t",
+          "description": "The speed of the processor in Mhz. For Example: <code>4200</code>.",
+          "requirement": "optional",
+          "caption": "Processor Speed",
+          "type_name": "Integer",
+          "@deprecated": {
+            "message": "Use <code>cpu_info_list[*].speed_mhz</code> instead.",
+            "since": "1.9.0"
+          }
+        },
+        "cpu_type": {
+          "type": "string_t",
+          "description": "The processor type. For example: <code>x86 Family 6 Model 37 Stepping 5</code>.",
+          "requirement": "optional",
+          "caption": "Processor Type",
+          "type_name": "String",
+          "@deprecated": {
+            "message": "Use <code>cpu_info_list[*].model</code> and <code>cpu_info_list[*].vendor_name</code> instead.",
+            "since": "1.9.0"
+          }
+        },
+        "desktop_display": {
+          "type": "object_t",
+          "description": "The desktop display affiliated with the event",
+          "requirement": "optional",
+          "caption": "Desktop Display",
+          "object_type": "display",
+          "object_name": "Display"
+        },
+        "gpu_count": {
+          "type": "integer_t",
+          "description": "The number of graphics processors on a system. For per-GPU detail, use <code>gpu_info_list</code>.",
+          "requirement": "optional",
+          "caption": "GPU Count",
+          "type_name": "Integer"
+        },
+        "gpu_info_list": {
+          "type": "object_t",
+          "description": "A list of GPU objects describing the hardware properties of each graphics processor installed on the device. Use with <code>gpu_count</code>.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "GPU information",
+          "object_type": "gpu_info",
+          "object_name": "GPU Information"
+        },
+        "keyboard_info": {
+          "type": "object_t",
+          "description": "The keyboard detailed information.",
+          "requirement": "optional",
+          "caption": "Keyboard Information",
+          "object_type": "keyboard_info",
+          "object_name": "Keyboard Information"
+        },
+        "ram_size": {
+          "type": "integer_t",
+          "description": "The total amount of installed RAM, in Megabytes. For example: <code>2048</code>.",
+          "requirement": "optional",
+          "caption": "RAM Size",
+          "type_name": "Integer"
+        },
+        "serial_number": {
+          "type": "string_t",
+          "description": "The device manufacturer serial number.",
+          "requirement": "optional",
+          "caption": "Serial Number",
+          "type_name": "String",
+          "observable": 37
+        },
+        "vendor_name": {
+          "type": "string_t",
+          "description": "The device manufacturer.",
+          "requirement": "optional",
+          "caption": "Vendor Name",
+          "type_name": "String"
+        }
+      },
+      "name": "device_hw_info",
+      "description": "The Device Hardware Information object contains details and specifications of the physical components that make up a device. This information provides an overview of the hardware capabilities, configuration, and characteristics of the device.",
+      "extends": "object",
+      "caption": "Device Hardware Info"
+    },
+    "network_interface": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the network interface.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "type": {
+          "type": "string_t",
+          "description": "The type of network interface.",
+          "requirement": "optional",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "ip": {
+          "type": "ip_t",
+          "description": "The IP address associated with the network interface.",
+          "requirement": "recommended",
+          "caption": "IP Address",
+          "type_name": "IP Address"
+        },
+        "hostname": {
+          "type": "hostname_t",
+          "description": "The hostname associated with the network interface.",
+          "requirement": "recommended",
+          "caption": "Hostname",
+          "type_name": "Hostname"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier for the network interface.",
+          "requirement": "optional",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "mac": {
+          "type": "mac_t",
+          "description": "The MAC address of the network interface.",
+          "requirement": "recommended",
+          "caption": "MAC Address",
+          "type_name": "MAC Address"
+        },
+        "namespace": {
+          "type": "string_t",
+          "description": "The namespace is useful in merger or acquisition situations. For example, when similar entities exist that you need to keep separate.",
+          "requirement": "optional",
+          "caption": "Namespace",
+          "type_name": "String"
+        },
+        "type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "caption": "Mobile"
+            },
+            "0": {
+              "description": "The type is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "caption": "Wired"
+            },
+            "2": {
+              "caption": "Wireless"
+            },
+            "99": {
+              "description": "The type is not mapped. See the <code>type</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            },
+            "4": {
+              "caption": "Tunnel"
+            }
+          },
+          "description": "The network interface type identifier.",
+          "requirement": "recommended",
+          "caption": "Type ID",
+          "sibling": "type",
+          "type_name": "Integer"
+        },
+        "open_ports": {
+          "type": "object_t",
+          "description": "The list of open ports on a network interface, including port numbers and associated protocol information.",
+          "is_array": true,
+          "requirement": "optional",
+          "caption": "Open Ports",
+          "object_type": "port_info",
+          "object_name": "Port Information"
+        },
+        "subnet_prefix": {
+          "type": "integer_t",
+          "description": "The subnet prefix length determines the number of bits used to represent the network part of the IP address. The remaining bits are reserved for identifying individual hosts within that subnet.",
+          "requirement": "optional",
+          "caption": "Subnet Prefix Length",
+          "type_name": "Integer"
+        },
+        "uid_numeric": {
+          "type": "long_t",
+          "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+          "requirement": "optional",
+          "caption": "Numeric Unique ID",
+          "type_name": "Long"
+        }
+      },
+      "name": "network_interface",
+      "description": "The Network Interface object describes the type and associated attributes of a physical or virtual network interface.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "ip",
+          "mac",
+          "name",
+          "hostname",
+          "uid"
+        ]
+      },
+      "references": [
+        {
+          "description": "D3FEND\u2122 Ontology d3f:NetworkInterfaceCard.",
+          "url": "https://d3fend.mitre.org/dao/artifact/d3f:NetworkInterfaceCard/"
+        }
+      ],
+      "caption": "Network Interface"
+    },
+    "key_value_object": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the key.",
+          "requirement": "required",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "value": {
+          "type": "string_t",
+          "description": "The value associated to the key.",
+          "requirement": "recommended",
+          "caption": "Value",
+          "type_name": "String"
+        },
+        "values": {
+          "type": "string_t",
+          "description": "Optional, the values associated to the key. You can populate this attribute, when you have multiple values for the same key.",
+          "is_array": true,
+          "requirement": "recommended",
+          "caption": "Values",
+          "type_name": "String"
+        }
+      },
+      "name": "key_value_object",
+      "description": "A generic object allowing to define a <code>{key:value}</code> pair.",
+      "extends": "object",
+      "constraints": {
+        "at_least_one": [
+          "value",
+          "values"
+        ]
+      },
+      "caption": "Key:Value object"
+    },
+    "programmatic_credential": {
+      "attributes": {
+        "type": {
+          "type": "string_t",
+          "description": "The type or category of programmatic credential, normalized to the caption of the type_id value. In the case of 'Other', it is defined by the event source. Examples include 'API Key', 'Service Account Key', 'Access Token', 'Client Certificate', 'OAuth Token', 'Personal Access Token', etc.",
+          "requirement": "recommended",
+          "caption": "Type",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the programmatic credential. This could be an API key ID, service account key ID, access token identifier, certificate serial number, or other unique identifier that distinguishes this credential from others. Examples: AWS Access Key ID, GCP Service Account Key ID, Azure Application ID, or OAuth2 token identifier.",
+          "requirement": "required",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "last_used_time": {
+          "type": "timestamp_t",
+          "description": "The timestamp when this programmatic credential was last used for authentication or API access. This helps track credential usage patterns, identify dormant credentials that may pose security risks, and support credential lifecycle management. The timestamp should reflect the most recent successful authentication or API call using this credential.",
+          "requirement": "optional",
+          "caption": "Last Used Time",
+          "type_name": "Timestamp"
+        },
+        "last_used_time_dt": {
+          "type": "datetime_t",
+          "description": "The timestamp when this programmatic credential was last used for authentication or API access. This helps track credential usage patterns, identify dormant credentials that may pose security risks, and support credential lifecycle management. The timestamp should reflect the most recent successful authentication or API call using this credential.",
+          "requirement": "optional",
+          "caption": "Last Used Time",
+          "profiles": [
+            "datetime"
+          ],
+          "type_name": "Datetime"
+        }
+      },
+      "name": "programmatic_credential",
+      "description": "The Programmatic Credential object describes service-specific credentials used for direct API access and system integration. These credentials are typically issued by individual services or platforms for accessing their APIs and resources, focusing on credential lifecycle management and usage tracking. Examples include API keys, service account keys, client certificates, and vendor-specific access tokens.",
+      "extends": "object",
+      "caption": "Programmatic Credential",
+      "profiles": [
+        "datetime"
+      ]
+    },
+    "organization": {
+      "attributes": {
+        "name": {
+          "type": "string_t",
+          "description": "The name of the organization, Oracle Cloud Tenancy, Google Cloud Organization, or AWS Organization. For example, <code> Widget, Inc. </code> or the <code> AWS Organization name </code>.",
+          "requirement": "recommended",
+          "caption": "Name",
+          "type_name": "String"
+        },
+        "uid": {
+          "type": "string_t",
+          "description": "The unique identifier of the organization, Oracle Cloud Tenancy, Google Cloud Organization, or AWS Organization. For example, an <code> AWS Org ID </code> or <code> Oracle Cloud Domain ID </code>.",
+          "requirement": "recommended",
+          "caption": "Unique ID",
+          "type_name": "String"
+        },
+        "ou_name": {
+          "type": "string_t",
+          "description": "The name of an organizational unit, Google Cloud Folder, or AWS Org Unit. For example, the <code> GCP Project Name </code>, or <code> Dev_Prod_OU </code>.",
+          "requirement": "recommended",
+          "caption": "Org Unit Name",
+          "type_name": "String"
+        },
+        "ou_uid": {
+          "type": "string_t",
+          "description": "The unique identifier of an organizational unit, Google Cloud Folder, or AWS Org Unit. For example, an  <code> Oracle Cloud Tenancy ID </code>, <code> AWS OU ID </code>, or <code> GCP Folder ID </code>.",
+          "requirement": "optional",
+          "caption": "Org Unit ID",
+          "type_name": "String"
+        },
+        "uid_numeric": {
+          "type": "long_t",
+          "description": "The <code>uid</code> attribute in numeric form where applicable.<br><strong>Note:</strong> Producers may populate <code>uid_numeric</code> only in addition to <code>uid</code> and not as an alternative to it.",
+          "requirement": "optional",
+          "caption": "Numeric Unique ID",
+          "type_name": "Long"
+        }
+      },
+      "name": "organization",
+      "description": "The Organization object describes characteristics of an organization or company and its division if any. Additionally, it also describes cloud and Software-as-a-Service (SaaS) logical hierarchies such as AWS Organizations, Google Cloud Organizations, Oracle Cloud Tenancies, and similar constructs.",
+      "extends": "_entity",
+      "constraints": {
+        "at_least_one": [
+          "name",
+          "uid"
+        ]
+      },
+      "caption": "Organization"
+    },
+    "cpu_info": {
+      "attributes": {
+        "cores": {
+          "type": "integer_t",
+          "description": "The number of processing cores or compute units for the component.",
+          "requirement": "optional",
+          "caption": "Cores",
+          "type_name": "Integer"
+        },
+        "cpu_architecture": {
+          "type": "string_t",
+          "description": "The CPU architecture, normalized to the caption of the <code>cpu_architecture_id</code> value. In the case of <code>Other</code>, it is defined by the source.",
+          "requirement": "optional",
+          "caption": "CPU Architecture",
+          "type_name": "String"
+        },
+        "cpu_architecture_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "CPU uses the RISC-V ISA. For bitness, refer to <code>cpu_bits</code>.",
+              "caption": "RISC-V"
+            },
+            "0": {
+              "description": "The CPU architecture is unknown.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "CPU uses the x86 ISA. For bitness, refer to <code>cpu_bits</code>.",
+              "caption": "x86"
+            },
+            "2": {
+              "description": "CPU uses the ARM ISA. For bitness, refer to <code>cpu_bits</code>.",
+              "caption": "ARM"
+            },
+            "99": {
+              "description": "The CPU architecture is not mapped. See the <code>cpu_architecture</code> attribute, which contains a data source specific value.",
+              "caption": "Other"
+            }
+          },
+          "description": "The normalized identifier of the CPU architecture.",
+          "requirement": "optional",
+          "caption": "CPU Architecture ID",
+          "sibling": "cpu_architecture",
+          "type_name": "Integer"
+        },
+        "cpu_bits": {
+          "type": "integer_t",
+          "description": "The number of bits used by the CPU for memory addressing.",
+          "requirement": "optional",
+          "caption": "CPU Bits",
+          "type_name": "Integer"
+        },
+        "model": {
+          "type": "string_t",
+          "description": "The model name of the CPU. For example: <code>Intel Xeon Gold 6348</code>, <code>AMD EPYC 7763</code>, or <code>Apple M3 Max</code>.",
+          "requirement": "recommended",
+          "caption": "Model",
+          "type_name": "String"
+        },
+        "speed_mhz": {
+          "type": "integer_t",
+          "description": "The nominal clock speed of the unit, expressed in megahertz.",
+          "requirement": "optional",
+          "caption": "Compute Unit Speed (MHz)",
+          "type_name": "Integer"
+        },
+        "vendor_name": {
+          "type": "string_t",
+          "description": "The name of the vendor of the CPU. For example: <code>Intel</code>, <code>AMD</code>, or <code>Apple</code>.",
+          "requirement": "recommended",
+          "caption": "Vendor Name",
+          "type_name": "String"
+        }
+      },
+      "name": "cpu_info",
+      "description": "The CPU information object contains attributes describing a physical CPU package installed in the device.",
+      "extends": "object",
+      "caption": "CPU Information"
+    },
+    "gpu_info": {
+      "attributes": {
+        "bus_type": {
+          "type": "string_t",
+          "description": "The attachment bus or interface standard, normalized to the caption of the bus_type_id value. In the case of 'Other', it is defined by the event source.",
+          "requirement": "optional",
+          "caption": "Bus Type",
+          "type_name": "String"
+        },
+        "bus_type_id": {
+          "type": "integer_t",
+          "enum": {
+            "3": {
+              "description": "Peripheral Component Interconnect Express slot with 8 lanes; common for high\u2011performance NICs, storage controllers, and accelerators.",
+              "caption": "PCIe x8"
+            },
+            "6": {
+              "description": "M.2 (NGFF) internal module form factor/connector exposing PCIe (and/or SATA/USB) for SSDs and add\u2011in modules.",
+              "caption": "M.2"
+            },
+            "0": {
+              "description": "The bus type is unknown or not reported.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "The device is attached directly on the motherboard or SoC (often referred to as 'integrated' or 'onboard').",
+              "caption": "Onboard"
+            },
+            "2": {
+              "description": "Peripheral Component Interconnect Express slot with 16 lanes, typically used for high\u2011bandwidth add\u2011in devices.",
+              "caption": "PCIe x16"
+            },
+            "99": {
+              "description": "A bus or interface standard not covered by the defined values; the exact value is reported by the event source.",
+              "caption": "Other"
+            },
+            "4": {
+              "description": "Mobile PCI Express Module (MXM) Type A form factor (compact laptop/embedded GPU module).",
+              "caption": "MXM Type A"
+            },
+            "5": {
+              "description": "Mobile PCI Express Module (MXM) Type B form factor (larger laptop/embedded GPU module).",
+              "caption": "MXM Type B"
+            },
+            "7": {
+              "description": "Compute Express Link (CXL), an open cache\u2011coherent interconnect for processors, memory expansion, and accelerators built on the PCIe physical layer.",
+              "caption": "CXL"
+            }
+          },
+          "description": "The normalized identifier of the attachment bus or interface standard.",
+          "requirement": "optional",
+          "caption": "Bus Type ID",
+          "sibling": "bus_type",
+          "type_name": "Integer"
+        },
+        "cores": {
+          "type": "integer_t",
+          "description": "The number of processing cores or compute units for the component.",
+          "requirement": "optional",
+          "caption": "Cores",
+          "type_name": "Integer"
+        },
+        "model": {
+          "type": "string_t",
+          "description": "The model name of the GPU. For example: <code>GeForce RTX A6000</code>, <code>Radeon PRO W7900</code>, or <code>Intel Data Center GPU Max 1550</code>.",
+          "requirement": "recommended",
+          "caption": "Model",
+          "type_name": "String"
+        },
+        "vendor_name": {
+          "type": "string_t",
+          "description": "The name of the vendor of the GPU. For example: <code>NVIDIA</code>, <code>AMD</code>, or <code>Intel</code>.",
+          "requirement": "recommended",
+          "caption": "Vendor Name",
+          "type_name": "String"
+        },
+        "vram_mode": {
+          "type": "string_t",
+          "description": "The video memory attachment mode, indicating how the VRAM hardware is integrated with the system (e.g., shared or dedicated), normalized to the caption of the vram_mode_id value. For 'Other', the exact attachment mode is defined by the event source.",
+          "requirement": "recommended",
+          "caption": "VRAM Mode",
+          "type_name": "String"
+        },
+        "vram_mode_id": {
+          "type": "integer_t",
+          "enum": {
+            "0": {
+              "description": "The VRAM mode is unknown or not reported.",
+              "caption": "Unknown"
+            },
+            "1": {
+              "description": "Video memory is allocated from system memory.",
+              "caption": "Shared"
+            },
+            "2": {
+              "description": "Video memory is physically separate from system memory.",
+              "caption": "Dedicated"
+            },
+            "99": {
+              "description": "A VRAM mode not covered by the defined values; the exact value is reported by the event source.",
+              "caption": "Other"
+            }
+          },
+          "description": "The normalized identifier of the video memory attachment mode.",
+          "requirement": "recommended",
+          "caption": "VRAM Mode ID",
+          "sibling": "vram_mode",
+          "type_name": "Integer"
+        },
+        "vram_size": {
+          "type": "integer_t",
+          "description": "The total amount of installed video RAM.",
+          "requirement": "recommended",
+          "caption": "VRAM Size",
+          "type_name": "Integer"
+        }
+      },
+      "name": "gpu_info",
+      "description": "The GPU information object contains attributes describing graphical processing hardware.",
+      "extends": "object",
+      "caption": "GPU Information"
+    }
+  },
+  "constraints": {
+    "at_least_one": [
+      "ip",
+      "uid",
+      "name",
+      "hostname",
+      "instance_uid",
+      "interface_uid",
+      "interface_name"
+    ]
+  },
+  "references": [
+    {
+      "description": "D3FEND\u2122 Ontology d3f:Host.",
+      "url": "https://d3fend.mitre.org/dao/artifact/d3f:Host/"
+    }
+  ],
+  "caption": "Device",
+  "profiles": [
+    "container",
+    "datetime"
+  ],
+  "observable": 20
+}

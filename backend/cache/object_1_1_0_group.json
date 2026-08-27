@@ -1,0 +1,75 @@
+{
+  "attributes": [
+    {
+      "name": {
+        "type": "string_t",
+        "description": "The group name.",
+        "requirement": "recommended",
+        "caption": "Name",
+        "type_name": "String",
+        "_source": "group"
+      }
+    },
+    {
+      "type": {
+        "type": "string_t",
+        "description": "The type of the group or account.",
+        "requirement": "optional",
+        "caption": "Account Type",
+        "type_name": "String",
+        "_source": "group"
+      }
+    },
+    {
+      "domain": {
+        "type": "string_t",
+        "description": "The domain where the group is defined. For example: the LDAP or Active Directory domain.",
+        "requirement": "optional",
+        "caption": "Domain",
+        "type_name": "String",
+        "_source": "group"
+      }
+    },
+    {
+      "desc": {
+        "type": "string_t",
+        "description": "The group description.",
+        "requirement": "optional",
+        "caption": "Description",
+        "type_name": "String",
+        "_source": "group"
+      }
+    },
+    {
+      "uid": {
+        "type": "string_t",
+        "description": "The unique identifier of the group. For example, for Windows events this is the security identifier (SID) of the group.",
+        "requirement": "recommended",
+        "caption": "Unique ID",
+        "type_name": "String",
+        "_source": "group"
+      }
+    },
+    {
+      "privileges": {
+        "type": "string_t",
+        "description": "The group privileges.",
+        "is_array": true,
+        "requirement": "optional",
+        "caption": "Privileges",
+        "type_name": "String",
+        "_source": "group"
+      }
+    }
+  ],
+  "name": "group",
+  "description": "The Group object represents a collection or association of entities, such as users, policies, or devices. It serves as a logical grouping mechanism to organize and manage entities with similar characteristics or permissions within a system or organization.",
+  "extends": "_entity",
+  "constraints": {
+    "at_least_one": [
+      "name",
+      "uid"
+    ]
+  },
+  "caption": "Group"
+}
